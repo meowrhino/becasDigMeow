@@ -8,6 +8,7 @@
 // importar theme.js: arrastra data.js, que cambiaría el <html lang> de la ficha.
 
 import { montarFila } from "./fila.js";
+import { emojiAlCentro } from "./pegatinas.js";
 import { ZOOMS, modoActual, ponerModo, cerrarAlClicarFuera } from "./controles.js";
 
 document.querySelectorAll(".controles [data-modo]").forEach(boton => {
@@ -43,3 +44,17 @@ cerrarAlClicarFuera();
 // La galería de la ficha, en la fila de la portada. Sin la rueda: aquí la
 // página baja, y la fila la atraparía al pasar el ratón por encima.
 document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => montarFila(p, { rueda: false }));
+
+// Los emojis de la web (`emoji`, en proyectos.json), de pegatinas en el hueco
+// de la derecha del texto, como en las páginas de texto del lienzo.
+const cabecera = document.querySelector(".proy-cabecera");
+if (cabecera?.querySelector("[data-emoji]")) {
+  emojiAlCentro(cabecera, cabecera);
+  // En móvil la pegatina va fija en la línea de la barra, y dentro de <main>
+  // la tapaba el velo que funde los bordes (.easy-mode::after): cuelga del body.
+  const pegatinas = cabecera.querySelector(".bloque-emoji");
+  const movil = matchMedia("(max-width: 1024px)");
+  const colocar = () => (movil.matches ? document.body : cabecera).appendChild(pegatinas);
+  colocar();
+  movil.addEventListener("change", colocar);
+}

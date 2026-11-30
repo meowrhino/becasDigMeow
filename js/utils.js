@@ -28,6 +28,25 @@ export function escapeHTML(str) {
 }
 
 /**
+ * El atributo que apunta el emoji (o los emojis) de un bloque de texto; las
+ * pegatinas las pone js/pegatinas.js. `e` es un emoji o una lista.
+ */
+export const emojiHTML = (e) => e?.length ? ` data-emoji="${escapeHTML([e].flat().join(" "))}"` : "";
+
+/**
+ * La llamada que cierra una página: la pregunta en pequeño y debajo el correo
+ * en grande, como en el about (.about-contacto, .contacto-email). Es la misma
+ * en fichas, landings, metodología y statement (manu, 30 nov 2026): antes cada
+ * una pedía que le escribieras a su manera, o no lo pedía.
+ * La pregunta va en <span>: las páginas de texto dan letra y márgenes a sus <p>.
+ */
+export const llamadaHTML = (pregunta, asunto, email = "hola@meowrhino.studio") => `
+      <div class="about-contacto">${pregunta ? `
+        <span class="llamada-pregunta">${escapeHTML(pregunta)}</span>` : ""}
+        <a class="contacto-email" href="mailto:${escapeHTML(email)}?subject=${encodeURIComponent(asunto || "")}">${escapeHTML(email)}</a>
+      </div>`;
+
+/**
  * Fetch JSON con captura de error y log. Devuelve null si falla.
  *
  * El chequeo de `res.ok` es importante: sin él, un 404 intenta parsear la

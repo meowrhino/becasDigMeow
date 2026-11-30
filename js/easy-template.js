@@ -221,10 +221,18 @@ export function metodologiaHTML(data, lang) {
       <h1 class="easy-h">${esc(titularCelda("metodología", lang))}</h1>
       <ol class="easy-steps">${items}</ol>
       ${importante}
+      ${llamadaPrerender(data, lang)}
     </section>`;
 }
 
 
+
+/** La llamada que cierra metodología y statement (llamadaHTML, en utils.js), sin JS. */
+function llamadaPrerender(data, lang) {
+  const co = data.contacto || {};
+  const pregunta = (data.about?.[lang] || data.about?.es)?.pregunta || "";
+  return `<p class="easy-about-contacto">${esc(pregunta)} <a href="mailto:${esc(co.email)}?subject=${encodeURIComponent(co.asunto?.[lang] || co.asunto?.es || "")}">${esc(co.email)}</a></p>`;
+}
 
 /**
  * El about, pre-renderizado.
@@ -275,6 +283,7 @@ export function statementHTML(data, lang) {
       ${(d.secciones || []).map(sec => `
       <h2 class="easy-h3">${esc(sec.titular)}</h2>
       ${(sec.parrafos || []).map(p).join("")}`).join("")}
+      ${llamadaPrerender(data, lang)}
     </section>`;
 }
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#000" stroke-width="3.5">
+  <!-- ⌖, el indicador de posición: los dos ejes de su web y una pieza en el mapa. Dibujado y no como letra: el signo no está en todos los móviles. -->
+  <circle cx="32" cy="32" r="13"/>
+  <path d="M32 3v58M3 32h58"/>
+</svg>

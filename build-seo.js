@@ -447,7 +447,7 @@ function fichasDeProyecto(doc) {
       throw new Error(`proyectos.json: "${seo.nombre}" no tiene su portada ` +
         `(${seo.imagen ?? "falta el campo imagen"}).`);
     }
-    const { slug, keyword, title, description, resumen, texto, ...proyecto } = seo;
+    const { slug, keyword, title, description, resumen, texto, emoji, ...proyecto } = seo;
     // Las fotos de más no se apuntan en el JSON: se cuentan en la carpeta.
     proyecto.imagenesSecundarias = contarSecundarias(seo.imagen);
     // El vídeo de la portada tampoco: está si hay video.webm junto a la portada (y video.mov para Safari).

@@ -15,6 +15,7 @@
 // /img/…). Con rutas relativas el navegador las buscaría en /portfolio/.
 
 import { esc, pickLang } from "./easy-template.js";
+import { emojiHTML, llamadaHTML } from "./utils.js";
 import { filaHTML } from "./fila.js";
 // `slugify` se mudó a rutas.js (lo necesita también easy-template.js, y tenerlo
 // aquí montaba un import circular). Se re-exporta para no romper a quien lo pida.
@@ -114,32 +115,37 @@ export function renderProyectoHTML(proyecto, seo, lang = "es", rutas = {}, medir
     : imagenes.map((src, i) => `
         ${img(src, i)}`).join("");
 
-  // Los dos enlaces van juntos y DESPUÉS de la galería: antes, «visitar» salía
-  // encima de las capturas (te echaba de la página antes de enseñártela). En
-  // texto y sin flechas, como los del about: ver esa web, o
-  // pedir la tuya.
-  // Anterior y siguiente iban en la barra de arriba; desde que es la misma en
-  // toda la web (BARRA, js/controles.js) van aquí, al acabar la ficha.
+  // El pie va DESPUÉS de la galería: antes, «visitar» salía encima de las
+  // capturas (te echaba de la página antes de enseñártela). Todo con la misma
+  // forma, una etiqueta gris pequeña y el enlace debajo (manu, 30 nov 2026:
+  // tres filas grises, cada una a su manera, «no terminan de funcionar»):
+  // ver esa web, pedir la tuya (la llamada, el más grande) y, al final, la
+  // anterior y la siguiente, que iban en la barra de arriba hasta que pasó a
+  // ser la misma en toda la web (BARRA, js/controles.js).
+  const par = (etiqueta, enlacesHTML) => `
+        <div class="pie-par"><span class="llamada-pregunta">${esc(etiqueta)}</span>${enlacesHTML}</div>`;
+  const visitar = enlaces.length ? par(t.visitar, enlaces.map(e => `
+          <a class="pie-enlace pie-fuera" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.nombre)}</a>`).join("")) : "";
   const vecinos = [["prev", t.anterior, rutas.anterior], ["next", t.siguiente, rutas.siguiente]]
     .filter(([, , r]) => r)
-    .map(([rel, texto, r]) => `
-        <a href="${esc(r.href)}" rel="${rel}">${esc(texto)}: ${esc(r.nombre)}</a>`).join("");
+    .map(([rel, texto, r]) => par(texto, `
+          <a class="pie-enlace" href="${esc(r.href)}" rel="${rel}">${esc(r.nombre)}</a>`)).join("");
   const acciones = `
-      <p class="about-enlaces">${enlaces.map(e => `
-        <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t.visitar)} ${esc(e.nombre)}</a>`
-        ).join("")}
-        <a href="mailto:hola@meowrhino.studio?subject=${encodeURIComponent(t.asunto)}">${esc(t.ctaBoton)}</a>
-      </p>${vecinos ? `
-      <p class="about-enlaces">${vecinos}</p>` : ""}`;
+      <div class="proy-pie">${visitar}${llamadaHTML(t.ctaBoton, t.asunto)}${vecinos ? `
+        <div class="pie-vecinos">${vecinos}
+        </div>` : ""}
+      </div>`;
 
   // La misma maqueta que el about (about-content): el nombre grande desde el
   // margen, el resumen y el texto debajo, en una sola columna. La barra (la de toda la web, modo e
   // idioma) la pone el esqueleto de la página, en build-seo.js.
   return `
     <article class="proy proy-ficha about-content">
-      <h1 class="proy-title about-pregunta">${esc(proyecto.nombre)}</h1>
-      <p class="proy-resumen">${esc(pickLang(seo.resumen, lang))}</p>
-      <div class="about-entrada"><p class="proy-texto">${esc(pickLang(seo.texto, lang))}</p></div>
+      <div class="proy-cabecera">
+        <h1 class="proy-title about-pregunta">${esc(proyecto.nombre)}</h1>
+        <p class="proy-resumen">${esc(pickLang(seo.resumen, lang))}</p>
+        <div class="about-entrada"${emojiHTML(seo.emoji)}><p class="proy-texto">${esc(pickLang(seo.texto, lang))}</p></div>
+      </div>
       <div class="proy-galeria${enFila ? " proy-fila" : ""}">${galeria}
       </div>${acciones}
     </article>`;

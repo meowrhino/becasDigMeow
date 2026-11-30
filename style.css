@@ -810,14 +810,41 @@ p, h1, h2, h3 {
   gap: 1em;
 }
 
+/* Subrayado, como los enlaces de dentro del texto: sin él, el correo del about
+   y «escribir la reseña en google» se leían como un subtítulo (30 nov 2026). */
 .contacto-email {
   font-size: clamp(1rem, 2dvw, 1.6rem);
   font-weight: 400;
   letter-spacing: 0.03em;
   color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
   transition: color 0.3s ease;
 }
+/* La pregunta de encima del correo (llamadaHTML, js/utils.js): como .about-enlaces. */
+.llamada-pregunta { font-size: 0.9rem; color: var(--text-secondary); }
+
+/* El pie de una ficha (js/proyecto-template.js): tres cosas con la misma forma,
+   la etiqueta gris y el enlace debajo. La web y el correo, subrayados; la
+   anterior y la siguiente, lado a lado y sin subrayar, como los nombres de la
+   lista del portfolio. El correo es el más grande. */
+.pie-par { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; margin-top: 2.4rem; }
+.pie-enlace { font-size: 1rem; color: var(--text); text-decoration: none; transition: color 0.3s ease; }
+.pie-enlace:hover { color: var(--text-secondary); }
+.pie-fuera { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.pie-vecinos { display: flex; flex-wrap: wrap; gap: 0 3rem; }
+
+/* Las pegatinas de una ficha (js/ficha.js) van en el hueco de la derecha del
+   texto y se van con él al bajar: así nunca pisan las capturas. En móvil, como
+   en el lienzo, una sola en la línea de la barra, que aquí es fija. */
+.about-content > .proy-cabecera { position: relative; grid-column: 1 / -1; max-width: none; }   /* a todo el ancho: el hueco de las pegatinas es suyo */
+@media (min-width: 1025px) { .proy-cabecera .bloque-emoji { top: 0; bottom: 0; } }
+/* La pegatina que es una imagen (el navicon de esa web), del alto de un emoji.
+   Los dibujos en negro (`-tinta` en el nombre), en blanco en los modos oscuros. */
+.bloque-emoji img { display: block; height: 1em; width: auto; }
+[data-theme="dark"] .bloque-emoji img[src*="-tinta."] { filter: invert(1); }
+.easy-mode > .bloque-emoji { position: fixed; }   /* la de móvil, que ficha.js cuelga del body */
 
 .contacto-email:hover {
   color: var(--text-secondary);
@@ -1782,7 +1809,7 @@ html.js #seo-prerender {
 .about-contacto { align-items: flex-start; }
 /* El email en una línea, sin partirlo nunca: si no cabe (móvil), baja de
    tamaño. Las redes, seguidas en otra línea debajo. */
-.about-contacto .contacto-email { white-space: nowrap; font-size: min(clamp(1rem, 2dvw, 1.6rem), 5.6dvw); }
+.about-contacto .contacto-email { white-space: nowrap; font-size: min(clamp(1.2rem, 2dvw, 1.6rem), 5.6dvw); }   /* desde 1.2rem: en móvil sigue siendo lo más grande del pie de una ficha */
 .about-contacto .contacto-row { justify-content: flex-start; }
 @media (max-width: 768px) {
   .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular { margin-bottom: 0.6rem; }

@@ -12,6 +12,7 @@
 
 import { esc, escConEnlaces, pickLang } from "./easy-template.js";
 import { tarjetaProyectoHTML } from "./proyecto-template.js";
+import { llamadaHTML } from "./utils.js";
 
 /** Textos de interfaz propios de estas páginas, por idioma. */
 const UI_LANDING = {
@@ -53,7 +54,7 @@ export function renderLandingHTML(landing, fichas, lang = "es", rutas = {}, medi
   const cierre = fichas.cierre?.length
     ? seccion(pickLang(landing.rejillaTitular, lang), rejillaInline(fichas.cierre)) : "";
 
-  // Al final, en texto como los del about: escribirnos, todo el portfolio y
+  // Al final, la llamada (escribirnos) y, en texto como los del about, todo el portfolio y
   // las demás landings (la otra búsqueda que puede estar haciendo quien llega).
   const otras = (rutas.otras || []).map(o => `
         <a href="${esc(o.href)}">${esc(o.texto)}</a>`).join("");
@@ -66,9 +67,8 @@ export function renderLandingHTML(landing, fichas, lang = "es", rutas = {}, medi
         ${intro}
       </div>
       <div class="about-texto">${secciones}${cierre}
-      </div>
+      </div>${llamadaHTML(pickLang(landing.cta, lang), pickLang(landing.asunto, lang))}
       <p class="about-enlaces">
-        <a href="mailto:hola@meowrhino.studio?subject=${encodeURIComponent(pickLang(landing.asunto, lang))}">${esc(pickLang(landing.cta, lang))}</a>
         <a href="${esc(rutas.portfolio || "/portfolio")}">${esc(tl.verPortfolio)}</a>${otras}
       </p>
     </article>`;

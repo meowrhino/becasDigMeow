@@ -1,9 +1,10 @@
 {
-  "_comment": "Un bloque por web del portfolio, en el orden en que salen. Arriba, lo que pintan la rejilla, la lista y la portada (imagen, url, año, tipo, y sector, que en la lista es la columna «descripción»); abajo, lo que escribe su ficha (/portfolio/<slug> y sus variantes /en y /ca). Los textos van por idioma, {es,en,cat}. `slug` tiene que ser el que sale de `nombre` (el build lo comprueba). Las fotos de más (2.webp, 3.webp…) no se apuntan: el build las cuenta en la carpeta de `imagen`. Al navegador solo le llega la parte de arriba, dentro de data.json.",
+  "_comment": "Un bloque por web del portfolio, en el orden en que salen. Arriba, lo que pintan la rejilla, la lista y la portada (imagen, url, año, tipo, y sector, que en la lista es la columna «descripción»); abajo, lo que escribe su ficha (/portfolio/<slug> y sus variantes /en y /ca). Los textos van por idioma, {es,en,cat}. `slug` tiene que ser el que sale de `nombre` (el build lo comprueba). `emoji` es la pegatina del hueco de la derecha de su ficha: el navicon de esa web, que es un emoji o, si es un dibujo suyo, la ruta de su imagen (img/<carpeta>/navicon.webp o .svg; con `-tinta` en el nombre si es un dibujo en negro, para que en los modos oscuros salga en blanco). Las fotos de más (2.webp, 3.webp…) no se apuntan: el build las cuenta en la carpeta de `imagen`. Al navegador solo le llega la parte de arriba, dentro de data.json.",
   "proyectos": [
     {
       "nombre": "oriol colomer",
       "slug": "oriol-colomer",
+      "emoji": ["img/oriolcolomer/navicon.svg"],
       "imagen": "img/oriolcolomer/1.webp",
       "url": "https://oriolcolomerdelgado.com",
       "año": "2026",
@@ -46,6 +47,7 @@
     {
       "nombre": "pol roig",
       "slug": "pol-roig",
+      "emoji": ["img/polroig/navicon-tinta.svg"],
       "imagen": "img/polroig/1.webp",
       "url": "https://polroigvalldosera.com",
       "año": "2026",
@@ -88,6 +90,7 @@
     {
       "nombre": "almudena gonzalez",
       "slug": "almudena-gonzalez",
+      "emoji": ["img/almarbra/navicon.svg"],
       "imagen": "img/almarbra/1.webp",
       "url": "https://almarbra.com",
       "año": "2026",
@@ -130,6 +133,7 @@
     {
       "nombre": "la diegol",
       "slug": "la-diegol",
+      "emoji": ["img/ladiegol/navicon.webp"],
       "imagen": "img/ladiegol/1.webp",
       "url": "https://ladiegol.com",
       "año": "2026",
@@ -172,6 +176,7 @@
     {
       "nombre": "tat ara",
       "slug": "tat-ara",
+      "emoji": ["img/tatara/navicon-tinta.svg"],
       "imagen": "img/tatara/1.webp",
       "url": "https://tatara.cat",
       "año": "2026",
@@ -214,6 +219,7 @@
     {
       "nombre": "quien no corre, vuela",
       "slug": "quien-no-corre-vuela",
+      "emoji": ["🕊️"],
       "imagen": "img/quiennocorrevuela/1.webp",
       "url": "https://quiennocorrevuela.com",
       "año": "2026",
@@ -256,6 +262,7 @@
     {
       "nombre": "rikamichie",
       "slug": "rikamichie",
+      "emoji": ["img/rikamichie/navicon-tinta.webp"],
       "imagen": "img/rikamichie/1.webp",
       "url": "https://rikamichie.com",
       "año": "2025",
@@ -298,6 +305,7 @@
     {
       "nombre": "andrea carilla",
       "slug": "andrea-carilla",
+      "emoji": ["☁️"],
       "imagen": "img/andreacarilla/1.webp",
       "url": "https://andreacarilla.work",
       "año": "2025",
@@ -340,6 +348,7 @@
     {
       "nombre": "diego san marcos",
       "slug": "diego-san-marcos",
+      "emoji": ["img/diegosanmarcos/navicon.webp"],
       "imagen": "img/diegosanmarcos/1.webp",
       "url": "https://diegosanmarcos.com",
       "año": "2026",
@@ -382,6 +391,7 @@
     {
       "nombre": "mike bros",
       "slug": "mike-bros",
+      "emoji": ["img/mikebros/navicon.webp"],
       "imagen": "img/mikebros/1.webp",
       "url": "https://mikebros.com",
       "año": "2025",
@@ -424,6 +434,7 @@
     {
       "nombre": "miranda",
       "slug": "miranda",
+      "emoji": ["🎆"],
       "imagen": "img/miranda/1.webp",
       "url": "https://mirandaperezhita.com",
       "año": "2025",
@@ -466,6 +477,7 @@
     {
       "nombre": "la diega",
       "slug": "la-diega",
+      "emoji": ["💠"],
       "imagen": "img/ladiega/1.webp",
       "url": "https://ladiega.com",
       "año": "2026",
@@ -508,6 +520,7 @@
     {
       "nombre": "930blurberrie",
       "slug": "930blurberrie",
+      "emoji": ["🦇"],
       "imagen": "img/blurberrie/1.webp",
       "url": "https://930blurberrie.com",
       "año": "2026",
@@ -550,6 +563,7 @@
     {
       "nombre": "barbara wong",
       "slug": "barbara-wong",
+      "emoji": ["🌿"],
       "imagen": "img/barbarawong/1.webp",
       "url": "https://barbarawong.info",
       "año": "2025",
@@ -590,19 +604,11 @@
       }
     },
     {
-      "nombre": "mokakopaTwins",
-      "slug": "mokakopa-twins",
-      "imagen": "img/mokakopatwins/1.webp",
-      "urls": [
-        {
-          "nombre": "ana lópez",
-          "url": "https://analopezserrano.com"
-        },
-        {
-          "nombre": "mokakopa",
-          "url": "https://mokakopa.com"
-        }
-      ],
+      "nombre": "ana lópez",
+      "slug": "ana-lopez",
+      "emoji": ["🐕"],
+      "imagen": "img/analopez/1.webp",
+      "url": "https://analopezserrano.com",
       "año": "2026",
       "tipo": {
         "es": "portfolio",
@@ -610,39 +616,83 @@
         "cat": "portfolio"
       },
       "sector": {
-        "es": "pintura y grabado",
-        "en": "painting and printmaking",
-        "cat": "pintura i gravat"
+        "es": "grabado, óleo y acuarela",
+        "en": "printmaking, oil and watercolour",
+        "cat": "gravat, oli i aquarel·la"
       },
       "keyword": {
-        "es": "webs para pintoras / artistas plásticas",
-        "en": "websites for painters and visual artists",
-        "cat": "webs per a pintores i artistes plàstiques"
+        "es": "web para artistas del grabado y la pintura",
+        "en": "website for printmakers and painters",
+        "cat": "web per a artistes del gravat i la pintura"
       },
       "title": {
-        "es": "dos webs gemelas para dos pintoras — analopezserrano.com y mokakopa.com · meowrhino studio",
-        "en": "two twin websites for two painters — analopezserrano.com and mokakopa.com · meowrhino studio",
-        "cat": "dues webs bessones per a dues pintores — analopezserrano.com i mokakopa.com · meowrhino studio"
+        "es": "una web gemela para grabado, óleo y acuarela — analopezserrano.com · meowrhino studio",
+        "en": "a twin website for printmaking, oil and watercolour — analopezserrano.com · meowrhino studio",
+        "cat": "una web bessona per a gravat, oli i aquarel·la — analopezserrano.com · meowrhino studio"
       },
       "description": {
-        "es": "dos artistas plásticas, dos webs hermanas: ana lópez (grabado, óleo, acuarela) y monica kopatschek (pintura figurativa). diseñadas a la vez, a medida, en barcelona.",
-        "en": "two visual artists, two sister websites: ana lópez (printmaking, oil, watercolour) and monica kopatschek (figurative painting). designed together in barcelona.",
-        "cat": "dues artistes plàstiques, dues webs germanes: ana lópez (gravat, oli, aquarel·la) i monica kopatschek (pintura figurativa). dissenyades alhora, a mida, a barcelona."
+        "es": "la web de ana lópez, artista del grabado, el óleo y la acuarela. una de dos webs gemelas, hecha a medida en barcelona, sin plantillas ni cuotas mensuales.",
+        "en": "the website of ana lópez, an artist working in printmaking, oil and watercolour. one of two twin websites, custom-made in barcelona, with no monthly fees.",
+        "cat": "la web de l'ana lópez, artista del gravat, l'oli i l'aquarel·la. una de dues webs bessones, feta a mida a barcelona, sense plantilles ni quotes mensuals."
       },
       "resumen": {
-        "es": "dos webs gemelas para dos pintoras",
-        "en": "two twin websites for two painters",
-        "cat": "dues webs bessones per a dues pintores"
+        "es": "una web gemela para grabado, óleo y acuarela",
+        "en": "a twin website for printmaking, oil and watercolour",
+        "cat": "una web bessona per a gravat, oli i aquarel·la"
       },
       "texto": {
-        "es": "un encargo doble: ana lópez investiga la imagen desde el grabado al aguafuerte, el óleo y la acuarela; monica kopatschek pinta figuración donde se cruzan poder, intimidad y ficción. hicimos dos webs gemelas — misma estructura, personalidad distinta — para que cada obra respire sola sin perder el aire de familia. y lo de espejo es literal: la de ana va alineada a la derecha y la de monica a la izquierda, el mismo código con el css volteado. lo bonito de un encargo así es que la decisión de diseño la tomas dos veces, y las dos tienen que ser la correcta. añadir obra nueva es arrastrar las fotos a una carpeta: la web las encuentra sola.",
-        "en": "a double commission: ana lópez investigates the image from printmaking and etching through to oil and watercolour; monica kopatschek paints figuration where power, intimacy and fiction cross. we made two twin websites — same structure, different personality — so each body of work could breathe on its own without losing the family resemblance. and the mirror is literal: ana's is aligned to the right and monica's to the left, the same code with the css flipped. the lovely thing about a commission like this is that you make every design decision twice, and both times it has to be the right one. adding new work means dragging the photos into a folder: the site finds them on its own.",
-        "cat": "un encàrrec doble: l'ana lópez investiga la imatge des del gravat a l'aiguafort, l'oli i l'aquarel·la; la monica kopatschek pinta figuració on es creuen poder, intimitat i ficció. vam fer dues webs bessones — mateixa estructura, personalitat diferent — perquè cada obra respirés sola sense perdre l'aire de família. i el de mirall és literal: la de l'ana va alineada a la dreta i la de la monica a l'esquerra, el mateix codi amb el css girat. el bonic d'un encàrrec així és que la decisió de disseny la prens dues vegades, i totes dues han de ser la correcta. afegir obra nova és arrossegar les fotos a una carpeta: la web les troba sola."
+        "es": "ana lópez investiga la imagen desde el grabado al aguafuerte, el óleo y la acuarela. su web es una de dos gemelas: llegó en un encargo doble con la de monica kopatschek, y las dos tienen la misma estructura y distinta personalidad, para que cada obra respire sola sin perder el aire de familia. lo de espejo es literal: la de ana va alineada a la derecha y la de monica a la izquierda, el mismo código con el css volteado. en la suya el nombre está arriba a la derecha y debajo la lista de sus series, de «sobre el agua» a «por siglos en eros»; la que estás mirando se marca en amarillo, y sus obras pasan en fila, una al lado de otra, sobre blanco. añadir obra nueva es arrastrar las fotos a una carpeta: la web las encuentra sola.",
+        "en": "ana lópez investigates the image from printmaking and etching through to oil and watercolour. her website is one of two twins: it came as a double commission with monica kopatschek's, and the two share a structure and differ in personality, so each body of work can breathe on its own without losing the family resemblance. the mirror is literal: ana's is aligned to the right and monica's to the left, the same code with the css flipped. on hers the name sits top right with the list of her series below it, from «sobre el agua» to «por siglos en eros»; the one you are looking at is marked in yellow, and its works pass in a row, side by side, on white. adding new work means dragging the photos into a folder: the site finds them on its own.",
+        "cat": "l'ana lópez investiga la imatge des del gravat a l'aiguafort, l'oli i l'aquarel·la. la seva web és una de dues bessones: va arribar en un encàrrec doble amb la de la monica kopatschek, i totes dues tenen la mateixa estructura i una personalitat diferent, perquè cada obra respiri sola sense perdre l'aire de família. el de mirall és literal: la de l'ana va alineada a la dreta i la de la monica a l'esquerra, el mateix codi amb el css girat. a la seva, el nom és a dalt a la dreta i a sota hi ha la llista de les seves sèries, de «sobre el agua» a «por siglos en eros»; la que estàs mirant es marca en groc, i les obres passen en fila, l'una al costat de l'altra, sobre blanc. afegir obra nova és arrossegar les fotos a una carpeta: la web les troba sola."
+      }
+    },
+    {
+      "nombre": "mokakopa",
+      "slug": "mokakopa",
+      "emoji": ["🦆"],
+      "imagen": "img/mokakopa/1.webp",
+      "url": "https://mokakopa.com",
+      "año": "2026",
+      "tipo": {
+        "es": "portfolio",
+        "en": "portfolio",
+        "cat": "portfolio"
+      },
+      "sector": {
+        "es": "pintura figurativa",
+        "en": "figurative painting",
+        "cat": "pintura figurativa"
+      },
+      "keyword": {
+        "es": "web para pintoras / artistas plásticas",
+        "en": "website for painters and visual artists",
+        "cat": "web per a pintores i artistes plàstiques"
+      },
+      "title": {
+        "es": "una web gemela para pintura figurativa — mokakopa.com · meowrhino studio",
+        "en": "a twin website for figurative painting — mokakopa.com · meowrhino studio",
+        "cat": "una web bessona per a pintura figurativa — mokakopa.com · meowrhino studio"
+      },
+      "description": {
+        "es": "la web de monica kopatschek, mokakopa: pintura figurativa entre poder, intimidad y ficción. una de dos webs gemelas, hecha a medida en barcelona.",
+        "en": "the website of monica kopatschek, mokakopa: figurative painting between power, intimacy and fiction. one of two twin websites, custom-made in barcelona.",
+        "cat": "la web de la monica kopatschek, mokakopa: pintura figurativa entre poder, intimitat i ficció. una de dues webs bessones, feta a mida a barcelona."
+      },
+      "resumen": {
+        "es": "una web gemela para pintura figurativa",
+        "en": "a twin website for figurative painting",
+        "cat": "una web bessona per a pintura figurativa"
+      },
+      "texto": {
+        "es": "monica kopatschek, mokakopa, pinta figuración donde se cruzan poder, intimidad y ficción. su web es una de dos gemelas: llegó en un encargo doble con la de ana lópez, y las dos tienen la misma estructura y distinta personalidad. lo de espejo es literal: la de monica va alineada a la izquierda y la de ana a la derecha, el mismo código con el css volteado. en la suya el nombre está arriba a la izquierda y debajo la lista de sus series, de «speeches for the future» a «por siglos en eros»; la que estás mirando se marca en rosa, y sus piezas, de la pintura a la cerámica, pasan en fila sobre blanco. lo bonito de un encargo así es que la decisión de diseño la tomas dos veces, y las dos tienen que ser la correcta. añadir obra nueva es arrastrar las fotos a una carpeta: la web las encuentra sola.",
+        "en": "monica kopatschek, mokakopa, paints figuration where power, intimacy and fiction cross. her website is one of two twins: it came as a double commission with ana lópez's, and the two share a structure and differ in personality. the mirror is literal: monica's is aligned to the left and ana's to the right, the same code with the css flipped. on hers the name sits top left with the list of her series below it, from «speeches for the future» to «por siglos en eros»; the one you are looking at is marked in pink, and its pieces, from painting to ceramics, pass in a row on white. the lovely thing about a commission like this is that you make every design decision twice, and both times it has to be the right one. adding new work means dragging the photos into a folder: the site finds them on its own.",
+        "cat": "la monica kopatschek, mokakopa, pinta figuració on es creuen poder, intimitat i ficció. la seva web és una de dues bessones: va arribar en un encàrrec doble amb la de l'ana lópez, i totes dues tenen la mateixa estructura i una personalitat diferent. el de mirall és literal: la de la monica va alineada a l'esquerra i la de l'ana a la dreta, el mateix codi amb el css girat. a la seva, el nom és a dalt a l'esquerra i a sota hi ha la llista de les seves sèries, de «speeches for the future» a «por siglos en eros»; la que estàs mirant es marca en rosa, i les peces, de la pintura a la ceràmica, passen en fila sobre blanc. el bonic d'un encàrrec així és que la decisió de disseny la prens dues vegades, i totes dues han de ser la correcta. afegir obra nova és arrossegar les fotos a una carpeta: la web les troba sola."
       }
     },
     {
       "nombre": "vicios torpes",
       "slug": "vicios-torpes",
+      "emoji": ["img/viciostorpes/navicon.webp"],
       "imagen": "img/viciostorpes/1.webp",
       "url": "https://viciostorpes.com",
       "año": "2026",
@@ -685,6 +735,7 @@
     {
       "nombre": "valentin",
       "slug": "valentin",
+      "emoji": ["⚪"],
       "imagen": "img/valentin/1.webp",
       "url": "https://valentinbarrio.com",
       "año": "2026",
@@ -727,6 +778,7 @@
     {
       "nombre": "conor",
       "slug": "conor",
+      "emoji": ["img/conor/navicon.webp"],
       "imagen": "img/conor/1.webp",
       "url": "https://conorashlee.com",
       "año": "2026",
@@ -769,6 +821,7 @@
     {
       "nombre": "maxito",
       "slug": "maxito",
+      "emoji": ["🌳"],
       "imagen": "img/maxito/1.webp",
       "url": "https://maxazemar.com",
       "año": "2026",
@@ -811,6 +864,7 @@
     {
       "nombre": "jaume clotet",
       "slug": "jaume-clotet",
+      "emoji": ["img/jaumeclotet/navicon.webp"],
       "imagen": "img/jaumeclotet/1.webp",
       "url": "https://jaumeclotet.com",
       "año": "2025",
@@ -853,6 +907,7 @@
     {
       "nombre": "berta esteve",
       "slug": "berta-esteve",
+      "emoji": ["🎀"],
       "imagen": "img/bertaesteve/1.webp",
       "url": "https://bertaesteve.cat",
       "año": "2025",
@@ -895,6 +950,7 @@
     {
       "nombre": "noan cittadino",
       "slug": "noan-cittadino",
+      "emoji": ["🎮"],
       "imagen": "img/noan/1.webp",
       "url": "https://noancittadino.com",
       "año": "2026",
@@ -937,6 +993,7 @@
     {
       "nombre": "estructuras3000",
       "slug": "estructuras3000",
+      "emoji": ["🔨"],
       "imagen": "img/estructuras3000/1.webp",
       "url": "https://estructuras3000.com",
       "año": "2024",
@@ -979,6 +1036,7 @@
     {
       "nombre": "paula barjau",
       "slug": "paula-barjau",
+      "emoji": ["💝"],
       "imagen": "img/paulabarjau/1.webp",
       "url": "https://paulabarjau.studio",
       "año": "2025",
@@ -1021,6 +1079,7 @@
     {
       "nombre": "el mundo de las jordis",
       "slug": "el-mundo-de-las-jordis",
+      "emoji": ["img/elmundodelasjordis/navicon-tinta.webp"],
       "imagen": "img/elmundodelasjordis/1.webp",
       "url": "https://elmundodelasjordis.com",
       "año": "2025",
@@ -1063,6 +1122,7 @@
     {
       "nombre": "christine",
       "slug": "christine",
+      "emoji": ["img/christine/pegatina-tinta.svg"],
       "imagen": "img/christine/1.webp",
       "url": "https://meowrhino.github.io/christine/",
       "urlLabel": "christine",
@@ -1106,6 +1166,7 @@
     {
       "nombre": "villagranota",
       "slug": "villagranota",
+      "emoji": ["🐸"],
       "imagen": "img/villagranota/1.webp",
       "url": "https://meowrhino.github.io/villagranota/",
       "urlLabel": "villagranota",
