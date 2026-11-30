@@ -1411,7 +1411,6 @@ html.js #seo-prerender {
 [data-tinte="ada"] .desplegable-opciones .menu-btn:hover { color: #6e1c05; }
 [data-tinte="ada"] body > .welcome-content .welcome-title,
 [data-tinte="ada"] .about-pregunta,
-[data-tinte="ada"] .footer-seccion-titular { color: #cae776; }
 [data-tinte="ada"] body > .welcome-content .welcome-tagline { color: #18181b; }
 [data-tinte="papel"] {
   --bg: #f3eee2;
@@ -1755,9 +1754,9 @@ html.js #seo-prerender {
 }
 .metodologia-num { color: var(--text-muted); }
 /* Los títulos, grandes: salen del margen izquierdo e invaden la columna del
-   texto, que empieza debajo. Dos tamaños: el de la página (o el de cada parte
-   de condiciones) y el de cada apartado. */
-.about-pregunta, .footer-seccion-titular,
+   texto, que empieza debajo. Dos tamaños: el de la página y el de cada
+   apartado. */
+.about-pregunta,
 .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular {
   grid-column: 1 / -1;
   max-width: none;
@@ -1766,7 +1765,7 @@ html.js #seo-prerender {
   letter-spacing: 0;
   color: var(--text);
 }
-.about-pregunta, .footer-seccion-titular { font-size: clamp(1.7rem, 3.2dvw, 2.8rem); line-height: 1.15; margin: 0 0 1.6rem; }
+.about-pregunta { font-size: clamp(1.7rem, 3.2dvw, 2.8rem); line-height: 1.15; margin: 0 0 1.6rem; }
 .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular {
   font-size: clamp(1.2rem, 1.9dvw, 1.7rem); line-height: 1.25; margin-bottom: 0.7rem;
 }
@@ -1784,7 +1783,7 @@ html.js #seo-prerender {
   padding-top: 1.1rem;
   margin-top: 2.6rem;
 }
-.about-pregunta + .metodologia-paso, .footer-seccion-titular + .footer-apartado > .footer-apartado-titular { margin-top: 0; }
+.about-pregunta + .metodologia-paso, .about-pregunta + .footer-seccion > .footer-apartado:first-child > .footer-apartado-titular { margin-top: 0; }
 /* La lista va de arriba abajo y se funde justo en el borde (manu, 21 nov
    2026): el degradado empieza en el mismo borde y acaba pasados los menús, así
    lo que pasa por debajo de ellos se ve medio transparente y el menú se lee. */

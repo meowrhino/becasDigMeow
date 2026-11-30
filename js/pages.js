@@ -256,9 +256,15 @@ export function renderCondiciones(data) {
       const frase = s.frase ? `<p class="footer-frase">${escapeHTML(s.frase)}</p>` : "";
       body = intro + logos + frase;
     }
-    return `<div class="footer-seccion"${emojiHTML(s.emoji)}><h2 class="footer-seccion-titular">${escapeHTML(s.label)}</h2>${body}</div>`;
+    // La página se titula «condiciones», como dice el menú: antes lo primero
+    // que se leía era «trabajo», el nombre de su primera parte, a tamaño de
+    // título de página (manu, 30 nov 2026). Ahora cada parte es un apartado
+    // más; la de trabajo no lleva rótulo porque sus apartados ya lo son.
+    const titular = s.apartados ? "" : `<h3 class="footer-apartado-titular">${escapeHTML(s.label)}</h3>`;
+    return `<div class="footer-seccion"${emojiHTML(s.emoji)}>${titular}${body}</div>`;
   };
   const buildContent = (lang) =>
+    `<h2 class="about-pregunta">${escapeHTML(tituloCelda(data, "condiciones", lang))}</h2>` +
     ((data.footer[lang] || data.footer.es)?.secciones || []).map(buildSeccion).join("");
 
   el.innerHTML = `

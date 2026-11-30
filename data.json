@@ -115,9 +115,9 @@
   "zoneLabels": {
     "_comment": "Texto VISIBLE de las etiquetas de celda por idioma (zone label, nav labels y minimapa). La clave es el identificador interno de la celda y NO cambia (hash/clase css). Solo se listan las celdas cuyo texto varía entre idiomas; las universales (portfolio, links, footer, statement) se muestran con su identificador.",
     "welcome": {
-      "es": "bienvenida",
-      "en": "welcome",
-      "cat": "benvinguda"
+      "es": "meowrhino",
+      "en": "meowrhino",
+      "cat": "meowrhino"
     },
     "metodología": {
       "es": "metodología",

@@ -25,11 +25,12 @@ export const MODOS = {
   ada:       { base: "light", tinte: "ada" },
 };
 
-// «ada» se dice igual en los tres idiomas.
+// El modo `ada` se llama «fa» desde el 30 nov 2026 (manu); por dentro sigue
+// siendo `ada` (data-tinte, style.css y lo que cada visitante tenga guardado).
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", papel: "papel", chicle: "chicle", cianotipo: "cianotipo", fosforo: "fósforo", ada: "ada" },
-  en:  { claro: "light", oscuro: "dark",   papel: "paper", chicle: "bubblegum", cianotipo: "cyanotype", fosforo: "phosphor", ada: "ada" },
-  cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "ada" },
+  es:  { claro: "claro", oscuro: "oscuro", papel: "papel", chicle: "chicle", cianotipo: "cianotipo", fosforo: "fósforo", ada: "fa" },
+  en:  { claro: "light", oscuro: "dark",   papel: "paper", chicle: "bubblegum", cianotipo: "cyanotype", fosforo: "phosphor", ada: "fa" },
+  cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "fa" },
 };
 
 /**
