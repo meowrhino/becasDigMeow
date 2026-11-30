@@ -1556,7 +1556,21 @@ html.js #seo-prerender {
   border: 0.32rem solid transparent;
   border-top-color: var(--text);
 }
+/* En móvil la cajita cuelga de la fila entera y no de su control: colgada de
+   «modo», que no es el último, los siete modos se salían por la izquierda
+   («claro» quedaba fuera de la pantalla en un iPhone). Sin la punta, que ya no
+   caería debajo del suyo: el que está abierto es el que queda en negro. */
+@media (max-width: 600px) {
+  .desplegable { position: static; }
+  .desplegable-opciones::after { content: none; }
+}
 .desplegable-opciones .menu-btn { color: var(--bg); line-height: normal; }   /* enlaces (idioma) y botones, a la misma altura */
+/* Los modos ocupan dos líneas en móvil: más juntas (con el interlineado
+   «normal» de la Inknut quedaba un hueco negro entre ellas). */
+@media (max-width: 600px) {
+  .desplegable-opciones { row-gap: 0; }
+  .desplegable-opciones .menu-btn { line-height: 1.7; }
+}
 .desplegable-opciones .menu-btn:hover { color: color-mix(in srgb, var(--bg) 60%, var(--text)); }
 .desplegable-opciones .menu-btn.is-active { text-decoration: underline; text-underline-offset: 0.25em; }
 /* La letra crece con la pantalla: 15 px hasta unos 1000 px de ancho (el móvil
