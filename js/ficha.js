@@ -8,10 +8,13 @@
 // importar theme.js: arrastra data.js, que cambiaría el <html lang> de la ficha.
 
 import { montarFila } from "./fila.js";
-import { emojiAlCentro } from "./pegatinas.js";
-import { ZOOMS, modoActual, ponerModo, cerrarAlClicarFuera } from "./controles.js";
+import { emojiAlCentro, enMovil } from "./pegatinas.js";
+import { ZOOMS, modoActual, ponerModo, modosVisibles, cerrarAlClicarFuera } from "./controles.js";
 
+// El modo secreto nace oculto en el HTML: sale si ya lo has desbloqueado.
+const visibles = modosVisibles();
 document.querySelectorAll(".controles [data-modo]").forEach(boton => {
+  boton.hidden = !visibles.includes(boton.dataset.modo);
   boton.addEventListener("click", () => { ponerModo(boton.dataset.modo); marcarModo(); });
 });
 
@@ -49,12 +52,13 @@ document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => montarFi
 // de la derecha del texto, como en las páginas de texto del lienzo.
 const cabecera = document.querySelector(".proy-cabecera");
 if (cabecera?.querySelector("[data-emoji]")) {
-  emojiAlCentro(cabecera, cabecera);
+  const pegatinas = emojiAlCentro(cabecera, cabecera);
   // En móvil la pegatina va fija en la línea de la barra, y dentro de <main>
   // la tapaba el velo que funde los bordes (.easy-mode::after): cuelga del body.
-  const pegatinas = cabecera.querySelector(".bloque-emoji");
-  const movil = matchMedia("(max-width: 1024px)");
-  const colocar = () => (movil.matches ? document.body : cabecera).appendChild(pegatinas);
+  const colocar = () => (enMovil.matches ? document.body : cabecera).appendChild(pegatinas);
   colocar();
-  movil.addEventListener("change", colocar);
+  enMovil.addEventListener("change", colocar);
 }
+
+// Los huevos de pascua (js/huevos/), aparte y al final: la página no los espera.
+import("./huevos/index.js");

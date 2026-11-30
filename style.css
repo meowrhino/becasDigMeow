@@ -16,7 +16,7 @@
    16 páginas lineales (easy-*) · skeleton · accesibilidad · pre-render SEO
    17 fichas de proyecto · transición · 19 landings · MODOS DE COLOR
    LA V3: barra, controles, mapa, páginas de texto, emoji, portada,
-   portfolio, fondo y entrada
+   portfolio, fondo y entrada · HUEVOS DE PASCUA (lo de js/huevos/)
    ============================================ */
 
 /* Inknut Antiqua self-hosted (400 + 600) — sin Google Fonts externo */
@@ -1410,7 +1410,7 @@ html.js #seo-prerender {
 [data-tinte="ada"] .desplegable-opciones .menu-btn { color: #18181b; }
 [data-tinte="ada"] .desplegable-opciones .menu-btn:hover { color: #6e1c05; }
 [data-tinte="ada"] body > .welcome-content .welcome-title,
-[data-tinte="ada"] .about-pregunta,
+[data-tinte="ada"] .about-pregunta { color: #cae776; }
 [data-tinte="ada"] body > .welcome-content .welcome-tagline { color: #18181b; }
 [data-tinte="papel"] {
   --bg: #f3eee2;
@@ -1422,6 +1422,19 @@ html.js #seo-prerender {
   --border: rgba(29, 26, 22, 0.14);
   --border-hover: rgba(29, 26, 22, 0.4);
   --overlay-bg: rgba(243, 238, 226, 0.97);
+}
+/* 1990: el gris de las ventanas de entonces. Es el modo secreto: no está en la
+   lista hasta que ganas al buscaminas (js/controles.js, js/huevos/modo-secreto.js). */
+[data-tinte="noventa"] {
+  --bg: #c0c0c0;
+  --bg-hover: #b2b2b2;
+  --text: #000000;
+  --text-content: #1a1a1a;
+  --text-secondary: #404040;
+  --text-muted: #454545;
+  --border: rgba(0, 0, 0, 0.3);
+  --border-hover: rgba(0, 0, 0, 0.6);
+  --overlay-bg: rgba(192, 192, 192, 0.97);
 }
 [data-tinte="chicle"] {
   --bg: #ffd9ea;
@@ -2061,4 +2074,75 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
 @media (prefers-reduced-motion: reduce) {
   .entrando .fondo, .entrando .welcome-content, .entrando .wp-escena,
   .entrando .scroll-wrapper, .entrando .header-topright { animation: none !important; }
+}
+
+/* ============================================
+   HUEVOS DE PASCUA — lo que pinta js/huevos/
+   Cada bloque es de un archivo de esa carpeta y no depende de los demás:
+   quitar un huevo es borrar su archivo, su línea en index.js y su bloque aquí.
+   (Las pegatinas sueltas, el buscaminas que juega solo y el título de la
+   pestaña no necesitan CSS.)
+   ============================================ */
+
+/* rinoceronte.js — cruza de derecha a izquierda; el CSS solo lo coloca y le da el paso. */
+.huevo-rino {
+  position: fixed;
+  left: 100%;
+  bottom: 16dvh;
+  z-index: calc(var(--z-header) - 1);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1;
+  pointer-events: none;
+}
+.huevo-rino span { display: block; animation: rino-paso 0.45s ease-in-out infinite alternate; }
+@keyframes rino-paso { to { translate: 0 -0.08em; rotate: -3deg; } }
+
+/* siesta.js — un velo de noche sobre la portada, que entra despacio y se va rápido, y tres «z». */
+.huevo-siesta {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-header) + 1);
+  background: rgba(6, 8, 20, 0.8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.huevo-siesta.dormida { opacity: 1; transition-duration: 4s; }
+.huevo-siesta i {
+  position: absolute;
+  left: 58%;
+  top: 30%;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  color: #fff;
+  opacity: 0;
+  animation: siesta-zeta 3.6s ease-in infinite;
+}
+.huevo-siesta i:nth-child(2) { animation-delay: 1.2s; }
+.huevo-siesta i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes siesta-zeta {
+  0%   { opacity: 0; translate: 0 0; scale: 0.6; }
+  20%  { opacity: 0.9; }
+  100% { opacity: 0; translate: 2.4rem -5.5rem; scale: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .huevo-siesta, .huevo-siesta.dormida { transition: none; }
+  .huevo-siesta i { animation: none; opacity: 0.8; }
+  .huevo-siesta i:nth-child(2) { translate: 1rem -1.6rem; }
+  .huevo-siesta i:nth-child(3) { translate: 2rem -3.2rem; }
+}
+
+/* modo-secreto.js — el aviso de que hay un modo nuevo: un enlace de texto, abajo en el centro. */
+.huevo-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--barra) + 3rem);
+  translate: -50% 0;
+  z-index: var(--z-header);
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  animation: aparece 0.6s ease both;
 }

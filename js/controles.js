@@ -23,14 +23,16 @@ export const MODOS = {
   cianotipo: { base: "dark",  tinte: "cianotipo" },
   fosforo:   { base: "dark",  tinte: "fosforo" },
   ada:       { base: "light", tinte: "ada" },
+  // Secreto: no sale en la lista hasta que ganas al buscaminas (js/huevos/modo-secreto.js).
+  noventa:   { base: "light", tinte: "noventa", secreto: true },
 };
 
 // El modo `ada` se llama «fa» desde el 30 nov 2026 (manu); por dentro sigue
 // siendo `ada` (data-tinte, style.css y lo que cada visitante tenga guardado).
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", papel: "papel", chicle: "chicle", cianotipo: "cianotipo", fosforo: "fósforo", ada: "fa" },
-  en:  { claro: "light", oscuro: "dark",   papel: "paper", chicle: "bubblegum", cianotipo: "cyanotype", fosforo: "phosphor", ada: "fa" },
-  cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "fa" },
+  es:  { claro: "claro", oscuro: "oscuro", papel: "papel", chicle: "chicle", cianotipo: "cianotipo", fosforo: "fósforo", ada: "fa", noventa: "1990" },
+  en:  { claro: "light", oscuro: "dark",   papel: "paper", chicle: "bubblegum", cianotipo: "cyanotype", fosforo: "phosphor", ada: "fa", noventa: "1990" },
+  cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "fa", noventa: "1990" },
 };
 
 /**
@@ -68,16 +70,27 @@ export function modoActual() {
 export function ponerModo(modo) {
   const raiz = document.documentElement;
   const { base, tinte } = MODOS[modo] || MODOS.claro;
-  if (tinte) {
-    raiz.dataset.tinte = tinte;
-    localStorage.setItem(TINTE, tinte);
-  } else {
-    delete raiz.dataset.tinte;
-    localStorage.removeItem(TINTE);
-  }
+  if (tinte) raiz.dataset.tinte = tinte;
+  else delete raiz.dataset.tinte;
   raiz.setAttribute("data-theme", base);
-  localStorage.setItem(TEMA, base);
+  try {
+    if (tinte) localStorage.setItem(TINTE, tinte);
+    else localStorage.removeItem(TINTE);
+    localStorage.setItem(TEMA, base);
+  } catch { /* con el almacenamiento bloqueado el modo se pone igual; solo no se recuerda */ }
 }
+
+// --- El modo secreto ---
+export const MODO_SECRETO = "noventa";
+const CANDADO = "meowrhino-secreto";
+export function hayModoSecreto() {
+  try { return !!localStorage.getItem(CANDADO); } catch { return false; }
+}
+export function desbloquearModoSecreto() {
+  try { localStorage.setItem(CANDADO, "1"); } catch { /* sin storage, dura lo que la visita no */ }
+}
+/** Los modos que se ofrecen: los secretos, solo a quien los ha desbloqueado. */
+export const modosVisibles = () => Object.keys(MODOS).filter(m => !MODOS[m].secreto || hayModoSecreto());
 
 /** Un clic fuera cierra el desplegable que esté abierto. */
 export function cerrarAlClicarFuera() {

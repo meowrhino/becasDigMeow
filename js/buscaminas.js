@@ -338,6 +338,7 @@ export function renderBuscaminas() {
   let modo = "abrir";       // en táctil: 'abrir' | 'marcar'
   let gano = false;
   let record = false;
+  let humano = true;        // todas las jugadas las dio una persona (no js/huevos/buscaminas-solo.js)
 
   el.innerHTML = `
     <h2 class="celda-h">buscaminas</h2>
@@ -491,6 +492,7 @@ export function renderBuscaminas() {
     segundos = 0;
     gano = false;
     record = false;
+    humano = true;
     modo = "abrir";
     sincronizarModos();
     sincronizarNiveles();
@@ -521,9 +523,11 @@ export function renderBuscaminas() {
     estado = "fin";
     gano = haGanado;
     pararReloj();
-    record = haGanado ? guardarMejor(nivel, segundos) : false;
+    record = haGanado && humano ? guardarMejor(nivel, segundos) : false;
     tablero.revelar(!haGanado);
     pintarMarcador();
+    // Para quien quiera hacer algo con el final (js/huevos/modo-secreto.js).
+    el.dispatchEvent(new CustomEvent("buscaminas:fin", { bubbles: true, detail: { gano: haGanado, humano } }));
     // El tablero final se ve antes que el cartel: al perder hay que dejar
     // tiempo a mirar dónde estaban las minas, y al ganar a ver el tablero
     // limpio. El cartel tapa las dos cosas.
@@ -557,6 +561,7 @@ export function renderBuscaminas() {
     if (!c || estado !== "jugando") return;
     const x = +c.dataset.x, y = +c.dataset.y;
     if (tactil() && modo === "marcar") { tablero.marcar(x, y); pintarMarcador(); return; }
+    if (!e.isTrusted) humano = false;
     arrancarReloj();
     const r = tablero.abrir(x, y);
     if (r === "mina") acabar(false);

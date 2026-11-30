@@ -216,3 +216,6 @@ renderizarContenido().then(() => {
   actualizarVista();
   if (llegaAlMenu) abrirMinimapExpandido();
 });
+
+// Los huevos de pascua (js/huevos/), aparte y al final: la página no los espera.
+import("./huevos/index.js");

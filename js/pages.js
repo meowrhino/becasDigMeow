@@ -6,10 +6,10 @@
 // Tools, Welcome, Statement, Metodología, Footer, Contacto.
 
 import { currentLang } from "./data.js";
-import { escapeHTML, emojiHTML, llamadaHTML, pintarLista, capturaAlPasar } from "./utils.js";
+import { escapeHTML, emojiHTML, pintarLista, capturaAlPasar } from "./utils.js";
 import { emojiAlCentro } from "./pegatinas.js";
 import { rutaProyectos, rutaCelda, slugify } from "./rutas.js";
-import { escConEnlaces, pickLang as pick } from "./easy-template.js";
+import { escConEnlaces, llamadaDe, pickLang as pick } from "./easy-template.js";
 import { filaHTML, montarFila } from "./fila.js";
 
 /** true si el viewport es táctil / móvil (mismo criterio que portfolio usa para hover/pointer). */
@@ -278,10 +278,6 @@ export function renderCondiciones(data) {
 }
 
 // --- About y statement ---
-
-/** La llamada de las páginas del lienzo: la pregunta del about y el correo. */
-const llamadaDe = (data, lang) =>
-  llamadaHTML((data.about?.[lang] || data.about?.es)?.pregunta, pick(data.contacto?.asunto, lang), data.contacto?.email);
 
 /**
  * La caja de texto con scroll que comparten about, statement y reseña: pinta

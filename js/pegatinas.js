@@ -25,7 +25,7 @@ import { escapeHTML } from "./utils.js";
 // del portfolio cuando es un dibujo suyo (proyectos.json, `emoji`).
 const ES_IMAGEN = /\.(svg|webp|png)$/;
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-const enMovil = matchMedia("(max-width: 1024px)");   // ahí solo se ve la primera, en la barra (style.css)
+export const enMovil = matchMedia("(max-width: 1024px)");   // ahí solo se ve la primera, en la barra (style.css)
 
 /**
  * Una pegatina en el hueco de la derecha (`caja`): sitio, tamaño y giro al
@@ -51,7 +51,7 @@ const pegatina = (emoji, caja, otras, retraso = 0) => {
 const ocupadas = (span, salvo) => [...span.children].filter(i => i !== salvo)
   .map(i => ({ x: +i.dataset.x, y: +i.dataset.y, r: +i.dataset.r }));
 
-/** Pone el emoji de la celda y devuelve la función que lo vuelve a mirar. */
+/** Pone el emoji de la celda y devuelve su caja (el .bloque-emoji). */
 export function emojiAlCentro(el, content) {
   const span = document.createElement("span");
   span.className = "bloque-emoji";
@@ -61,15 +61,16 @@ export function emojiAlCentro(el, content) {
   // Mientras se lee un bloque, cada poco una pegatina se va y sale en otro sitio.
   setInterval(() => {
     // En el lienzo, solo en la celda que se ve; en una ficha `el` no es una celda.
-    if (!actual || quieto.matches || el.matches(".celda:not(.activa)")) return;
+    if (!actual || quieto.matches || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (como en js/fila.js)
     const vieja = enMovil.matches ? span.children[0] : span.children[Math.floor(Math.random() * span.children.length)];
     if (!vieja || vieja.classList.contains("fuera")) return;
     vieja.classList.add("fuera");
     const otro = emojis[Math.floor(Math.random() * emojis.length)];
     setTimeout(() => {
-      const nueva = pegatina(otro, span.getBoundingClientRect(), ocupadas(span, vieja));
+      // Si en estos 300 ms le han puesto `data-quieta`, se queda la que había.
+      const nueva = span.dataset.quieta ? "" : pegatina(otro, span.getBoundingClientRect(), ocupadas(span, vieja));
       if (nueva) vieja.outerHTML = nueva;
-      else vieja.classList.remove("fuera");   // sin hueco para otra: vuelve la misma
+      else vieja.classList.remove("fuera");   // sin hueco para otra (o quietas): vuelve la misma
     }, 300);
   }, 900);
   const mirar = () => {
@@ -97,5 +98,5 @@ export function emojiAlCentro(el, content) {
   content.addEventListener("scroll", mirar, { passive: true });
   window.addEventListener("resize", mirar);
   requestAnimationFrame(mirar);
-  return mirar;
+  return span;
 }

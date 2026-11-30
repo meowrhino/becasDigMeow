@@ -8,9 +8,9 @@
 // inline en <head> (ver index.html) para evitar flash.
 
 import { currentLang } from "./data.js";
-import { MODOS, NOMBRES_MODO, modoActual, ponerModo } from "./controles.js";
+import { NOMBRES_MODO, modoActual, ponerModo } from "./controles.js";
 
-export { MODOS, modoActual };
+export { modoActual };
 
 /** El nombre de un modo en el idioma de la página. */
 export const nombreModo = (modo) => (NOMBRES_MODO[currentLang] || NOMBRES_MODO.es)[modo] || modo;

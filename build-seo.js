@@ -581,7 +581,7 @@ function barraHTML(idioma) {
 function controlesHTML(idioma, idiomas, zoom = true) {
   const nombres = NOMBRES_MODO[idioma.code] || NOMBRES_MODO.es;
   const modos = Object.keys(MODOS).map(m =>
-    `<button type="button" class="menu-btn" data-modo="${m}">${nombres[m] || m}</button>`
+    `<button type="button" class="menu-btn" data-modo="${m}"${MODOS[m].secreto ? " hidden" : ""}>${nombres[m] || m}</button>`
   ).join("");
   const langs = idiomas.map(i =>
     `<a class="menu-btn${i.activo ? " is-active" : ""}" href="${esc(i.href)}" hreflang="${esc(i.htmlLang)}"${i.activo ? ' aria-current="true"' : ""}>${esc(i.etiqueta)}</a>`

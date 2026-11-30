@@ -130,3 +130,6 @@ document.querySelector(".header-topright .menu-vecinos")?.after(studio);
 crearOverlay();
 leerHash();
 renderizarContenido().then(() => actualizarVista());
+
+// Los huevos de pascua (js/huevos/), aparte y al final: la página no los espera.
+import("./huevos/index.js");

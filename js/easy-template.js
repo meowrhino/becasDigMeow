@@ -9,7 +9,7 @@
 // que se desincronicen. Fuente única de contenido: data.json.
 
 import { rutaProyectos, rutaCelda, slugify } from "./rutas.js";
-import { escapeHTML as esc } from "./utils.js";
+import { escapeHTML as esc, llamadaHTML } from "./utils.js";
 
 // El mismo escape que el lienzo (utils.js), con su nombre corto de siempre.
 export { esc };
@@ -221,18 +221,18 @@ export function metodologiaHTML(data, lang) {
       <h1 class="easy-h">${esc(titularCelda("metodología", lang))}</h1>
       <ol class="easy-steps">${items}</ol>
       ${importante}
-      ${llamadaPrerender(data, lang)}
+      ${llamadaDe(data, lang)}
     </section>`;
 }
 
 
 
-/** La llamada que cierra metodología y statement (llamadaHTML, en utils.js), sin JS. */
-function llamadaPrerender(data, lang) {
-  const co = data.contacto || {};
-  const pregunta = (data.about?.[lang] || data.about?.es)?.pregunta || "";
-  return `<p class="easy-about-contacto">${esc(pregunta)} <a href="mailto:${esc(co.email)}?subject=${encodeURIComponent(co.asunto?.[lang] || co.asunto?.es || "")}">${esc(co.email)}</a></p>`;
-}
+/**
+ * La llamada que cierra metodología y statement: la pregunta del about y el
+ * correo (llamadaHTML, en utils.js). La misma en el lienzo (pages.js) y aquí.
+ */
+export const llamadaDe = (data, lang) =>
+  llamadaHTML((data.about?.[lang] || data.about?.es)?.pregunta, pickLang(data.contacto?.asunto, lang), data.contacto?.email);
 
 /**
  * El about, pre-renderizado.
@@ -283,7 +283,7 @@ export function statementHTML(data, lang) {
       ${(d.secciones || []).map(sec => `
       <h2 class="easy-h3">${esc(sec.titular)}</h2>
       ${(sec.parrafos || []).map(p).join("")}`).join("")}
-      ${llamadaPrerender(data, lang)}
+      ${llamadaDe(data, lang)}
     </section>`;
 }
 

@@ -5,9 +5,9 @@
 // Configurable: cada página (studio, archive) pasa su
 // propio grid, nombres y callbacks mediante configurarNavegacion().
 
-import { MODOS, modoActual, aplicarModo, nombreModo } from "./theme.js";
+import { modoActual, aplicarModo, nombreModo } from "./theme.js";
 import { normalizarRuta as normalizar } from "./rutas.js";
-import { ZOOMS, etiquetaModo, etiquetaIdioma, textosZoom, cerrarAlClicarFuera } from "./controles.js";
+import { ZOOMS, modosVisibles, etiquetaModo, etiquetaIdioma, textosZoom, cerrarAlClicarFuera } from "./controles.js";
 
 // --- Elemento raíz ---
 const app = document.getElementById("content");
@@ -374,7 +374,7 @@ function pintarVecinosHeader() {
   // modo(claro): claro, oscuro y los tintes (js/theme.js). En el mapa, solo
   // claro y oscuro, y de tercero el tinte que llevas, si llevas uno.
   const modo = modoActual();
-  const modos = abierto ? [...new Set(["claro", "oscuro", modo])] : Object.keys(MODOS);
+  const modos = abierto ? [...new Set(["claro", "oscuro", modo])] : modosVisibles();
   desplegable(`${etiquetaModo(document.documentElement.lang)}(${nombreModo(modo)})`, modos.map(m => ({
     texto: nombreModo(m),
     activa: m === modo,
@@ -426,6 +426,12 @@ export function crearHeader() {
   controlesEl.classList.add("controles");
   document.body.appendChild(controlesEl);
   cerrarAlClicarFuera();
+  // Para quien, desde fuera, cambie la lista de modos o quiera poner uno
+  // (`detail.modo`): se aplica entero y la barra se vuelve a pintar.
+  document.addEventListener("modos:cambian", (e) => {
+    if (e.detail?.modo) aplicarModo(e.detail.modo);
+    pintarVecinosHeader();
+  });
 }
 
 // --- El mapa de «menú»: la constelación ---
