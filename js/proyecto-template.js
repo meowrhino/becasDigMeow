@@ -118,15 +118,22 @@ export function renderProyectoHTML(proyecto, seo, lang = "es", rutas = {}, medir
   // encima de las capturas (te echaba de la página antes de enseñártela). En
   // texto y sin flechas, como los del about: ver esa web, o
   // pedir la tuya.
+  // Anterior y siguiente iban en la barra de arriba; desde que es la misma en
+  // toda la web (BARRA, js/controles.js) van aquí, al acabar la ficha.
+  const vecinos = [["prev", t.anterior, rutas.anterior], ["next", t.siguiente, rutas.siguiente]]
+    .filter(([, , r]) => r)
+    .map(([rel, texto, r]) => `
+        <a href="${esc(r.href)}" rel="${rel}">${esc(texto)}: ${esc(r.nombre)}</a>`).join("");
   const acciones = `
       <p class="about-enlaces">${enlaces.map(e => `
         <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t.visitar)} ${esc(e.nombre)}</a>`
         ).join("")}
         <a href="mailto:hola@meowrhino.studio?subject=${encodeURIComponent(t.asunto)}">${esc(t.ctaBoton)}</a>
-      </p>`;
+      </p>${vecinos ? `
+      <p class="about-enlaces">${vecinos}</p>` : ""}`;
 
   // La misma maqueta que el about (about-content): el nombre grande desde el
-  // margen, el resumen y el texto debajo, en una sola columna. La barra (vecinos, portfolio, modo e
+  // margen, el resumen y el texto debajo, en una sola columna. La barra (la de toda la web, modo e
   // idioma) la pone el esqueleto de la página, en build-seo.js.
   return `
     <article class="proy proy-ficha about-content">

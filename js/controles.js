@@ -32,6 +32,17 @@ export const NOMBRES_MODO = {
   cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "ada" },
 };
 
+/**
+ * La barra de arriba, la misma en todas las páginas (manu, 30 nov 2026): la
+ * portada con el nombre del estudio y las tres que busca quien llega de fuera
+ * (qué hacemos, quiénes somos, cómo funciona). El resto está en «menú». Antes
+ * eran las páginas vecinas, distintas en cada una, y en una landing solo
+ * «portfolio». `nombre` es la celda; sin `texto`, su nombre traducido;
+ * `soloAncho`, la que en un móvil no sale (style.css, .solo-ancho).
+ */
+export const BARRA = [{ nombre: "welcome", texto: "meowrhino", soloAncho: true }, { nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
+export const etiquetaMenu = (lang) => (lang === "en" ? "menu" : "menú");
+
 /** Los pasos de `zoom(…)`, en %. La letra la escala `--zoom` (style.css). */
 export const ZOOMS = [85, 100, 115, 130];
 

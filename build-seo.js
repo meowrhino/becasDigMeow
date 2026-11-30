@@ -36,7 +36,7 @@ import {
 import { slugify, RUTA_CELDAS } from "./js/rutas.js";
 import { renderArchivePrerenderHTML } from "./js/archive-pages.js";
 import { renderLandingHTML } from "./js/landing-template.js";
-import { MODOS, NOMBRES_MODO, etiquetaModo, etiquetaIdioma, textosZoom } from "./js/controles.js";
+import { MODOS, NOMBRES_MODO, BARRA, etiquetaMenu, etiquetaModo, etiquetaIdioma, textosZoom } from "./js/controles.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 // Cada servidor de desarrollo puede escribir en su propia carpeta
@@ -503,11 +503,11 @@ function scriptLdHTML(schema) {
  * botones sin duplicar reglas. Lo propio vive en la sección 18 de style.css.
  *
  * Lleva la misma barra que el lienzo, escrita aquí en HTML: arriba a la derecha
- * las páginas a las que se va desde esta (`barra`), abajo a la derecha modo e
+ * las de toda la web y «menú» (barraHTML), abajo a la derecha modo e
  * idioma, y la trama de puntos de fondo. Los modos los mueve js/ficha.js.
  */
 function paginaProyectoHTML({ title, description, url, imagen, jsonLd, cuerpo, idioma, hreflang,
-                             ogType = "article", barra = [], idiomas = [], noindex = false, zoom = true }) {
+                             ogType = "article", idiomas = [], noindex = false, zoom = true }) {
   return `<!DOCTYPE html>
 <html lang="${idioma.htmlLang}" class="easy">
 <head>
@@ -544,8 +544,7 @@ ${scriptTemaHTML()}
 <body class="easy-mode">
   <div class="fondo" aria-hidden="true"></div>
   <div class="header-topright">
-    <nav class="menu-vecinos">${barra.map(b =>
-      `<a class="menu-btn barra-pagina" href="${esc(b.href)}"${b.rel ? ` rel="${b.rel}"` : ""}>${esc(b.texto)}</a>`).join("")}</nav>
+    ${barraHTML(idioma)}
   </div>
   <main id="easy" role="main">
 ${cuerpo}
@@ -555,6 +554,21 @@ ${controlesHTML(idioma, idiomas, zoom)}
 </body>
 </html>
 `;
+}
+
+/**
+ * La barra de arriba: las mismas páginas que en el lienzo (BARRA, en
+ * js/controles.js) como enlaces, y «menú», que aquí lleva a la portada con el
+ * mapa abierto (`#menu`, lo lee js/main.js): estas páginas no cargan el lienzo.
+ */
+let zonas = null;
+function barraHTML(idioma) {
+  zonas ??= leerJSON("data.json").zoneLabels || {};
+  const tabla = RUTA_CELDAS[idioma.code];
+  const paginas = BARRA.map(({ nombre, texto, soloAncho }) =>
+    `<a class="menu-btn barra-pagina${soloAncho ? " solo-ancho" : ""}" href="${esc(tabla[nombre])}">${esc(texto || pick(zonas[nombre], idioma.code) || nombre)}</a>`).join("");
+  return `<nav class="menu-vecinos">${paginas}</nav>
+    <a class="menu-btn" href="${esc(tabla.welcome)}#menu">${etiquetaMenu(idioma.code)}</a>`;
 }
 
 /**
@@ -597,7 +611,6 @@ function pagina404() {
     ogType: "website",
     noindex: true,
     zoom: false,   // tres frases: no hay nada que leer más grande
-    barra: [{ texto: "portfolio", href: idioma.proyBase }],
     cuerpo: `
     <article class="proy proy-ficha about-content">
       <h1 class="proy-title about-pregunta">404</h1>
@@ -647,12 +660,6 @@ function paginaProyecto({ proyecto, seo }, idioma, vecinos = {}) {
     jsonLd: jsonLdProyecto(proyecto, seo, idioma),
     cuerpo: renderProyectoHTML(proyecto, seo, idioma.code, rutas, medidasDe),
     idiomas: rutas.idiomas,
-    // La lista es circular, así que siempre hay anterior y siguiente.
-    barra: [
-      rutas.anterior && { texto: rutas.anterior.nombre, href: rutas.anterior.href, rel: "prev" },
-      rutas.siguiente && { texto: rutas.siguiente.nombre, href: rutas.siguiente.href, rel: "next" },
-      { texto: "portfolio", href: idioma.proyBase },
-    ].filter(Boolean),
   });
 }
 
@@ -736,7 +743,6 @@ function paginaLanding({ landing, url }, idioma, fichas, landingsDoc) {
     }),
     cuerpo: renderLandingHTML(landing, propias, idioma.code, rutas, medidasDe),
     idiomas: rutas.idiomas,
-    barra: [{ texto: "portfolio", href: idioma.proyBase }],
   });
 }
 

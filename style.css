@@ -1246,8 +1246,6 @@ html.js #seo-prerender {
 
 /* El contenido, por encima de la trama de puntos (.fondo es fixed, z-index 0). */
 .fondo ~ main { position: relative; z-index: 1; }
-/* En el lienzo detrás del último vecino va «menú»; aquí no hay nada. */
-.easy-mode .menu-vecinos .menu-btn:last-child::after { content: none; }
 
 .proy-ficha { max-width: none; margin: 0; padding-left: var(--margen); padding-right: var(--margen); }
 .proy-ficha .proy-texto { font-size: inherit; line-height: inherit; max-width: 33em; }   /* la misma columna que las páginas de texto */
@@ -1480,7 +1478,12 @@ html.js #seo-prerender {
   color: var(--fusion);
 }
 .menu-btn:hover { color: #999; }
-.menu-vecinos .menu-btn::after { content: ","; margin-right: 0.45em; }
+.menu-vecinos .menu-btn::after { content: ","; margin-right: 0.45em; display: inline-block; }   /* inline-block: el subrayado de la página en la que estás no coge la coma */
+.menu-vecinos [aria-current] { text-decoration: underline; text-underline-offset: 0.25em; }
+/* En un móvil la barra entera no cabe en una línea al lado del emoji de las
+   páginas de texto («menú» caía solo a la segunda): se va el nombre del
+   estudio, y a la portada se llega por «menú» (30 nov 2026). */
+@media (max-width: 480px) { .menu-vecinos .solo-ancho { display: none; } }
 
 /* --- Vista, zoom, modo e idioma, abajo a la derecha. Cada uno despliega sus opciones hacia
    arriba en una cajita, como un tooltip. Cerrados llevan el mismo `difference`

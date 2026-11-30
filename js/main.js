@@ -14,11 +14,13 @@ import {
   actualizarVista,
   pintarConstelacion,
   cerrarMinimapExpandido,
+  abrirMinimapExpandido,
   setTraductorNombres,
   getOverlayEl,
   irHacia,
   getNombrePagina,
 } from "./navigation.js";
+import { BARRA } from "./controles.js";
 import {
   renderTools,
   renderWelcome,
@@ -186,6 +188,7 @@ configurarNavegacion({
   conZoom: ["about", "statement", "reseña", "metodología", "condiciones"],
   // Cada idioma es una URL: cambiar de idioma es ir a esta celda en el otro.
   idioma: { idiomas: LANGS, actual: () => currentLang, ruta: rutaCelda },
+  barra: BARRA,
   onUpdate: () => { sincronizarCabecera(); cargarBuscaminas(); },
   rutas: {
     de: (nombre) => rutaCelda(nombre, currentLang),
@@ -196,6 +199,9 @@ configurarNavegacion({
 crearCeldas();
 crearHeader();
 crearOverlay();
+// «menú» en las fichas, las landings y la 404 (que no llevan el mapa) es un
+// enlace a la portada con `#menu`: se lee antes de que la URL se limpie.
+const llegaAlMenu = window.location.hash === "#menu";
 leerURL();
 renderizarContenido().then(() => {
   // Los nombres de las celdas, traducidos: los identificadores (ruta, clase
@@ -208,4 +214,5 @@ renderizarContenido().then(() => {
     return t ? (t[currentLang] ?? t.es ?? nombre) : nombre;
   });
   actualizarVista();
+  if (llegaAlMenu) abrirMinimapExpandido();
 });

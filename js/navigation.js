@@ -75,7 +75,7 @@ export function setTraductorNombres(fn) {
  * `redirects` mapea destino → [aliases]. Resuelve en cadena:
  * { macarrones: ["links"], links: ["tools"] } hace que #tools → #links → #macarrones.
  */
-export function configurarNavegacion({ grid, nombres, clasesCss, posInicial, onUpdate, redirects, rutas, editable, conZoom, idioma }) {
+export function configurarNavegacion({ grid, nombres, clasesCss, posInicial, onUpdate, redirects, rutas, editable, conZoom, idioma, barra }) {
   GRID = grid;
   NOMBRES_CELDAS = nombres;
   CLASE_CSS = clasesCss || {};
@@ -88,6 +88,7 @@ export function configurarNavegacion({ grid, nombres, clasesCss, posInicial, onU
   GUARDADO = editable || null;
   CON_ZOOM = new Set(conZoom || []);
   IDIOMA = idioma || null;
+  BARRA_FIJA = barra || null;
   FABRICA = deFabrica();
   ({ pos: POS, conex: CONEX } = leerConstelacion() || structuredClone(FABRICA));
 
@@ -244,6 +245,9 @@ export function getNombrePagina() {
 // --- La barra y los controles ---
 
 let vecinosEl = null;
+// Las páginas de la barra, si son siempre las mismas (el estudio); sin ella,
+// las unidas a esta (el archive).
+let BARRA_FIJA = null;
 let menuBtn = null;
 
 let zoomIdx = 1;
@@ -390,13 +394,15 @@ function pintarVecinosHeader() {
     })));
   }
 
-  // Las páginas unidas a esta. Con el mapa abierto sobran: están en el mapa.
+  // Las páginas de la barra. Con el mapa abierto sobran: están en el mapa.
   if (abierto) return;
-  conectadas().forEach(({ nombre }) => {
-    botonBarra(traducirNombre(nombre), "pagina", () => {
+  (BARRA_FIJA || conectadas()).forEach(({ nombre, texto, soloAncho }) => {
+    const boton = botonBarra(texto || traducirNombre(nombre), "pagina", () => {
       irACeldaLlamada(nombre);
       actualizarVista();
     });
+    if (BARRA_FIJA && nombre === getNombrePagina()) boton.setAttribute("aria-current", "page");
+    boton.classList.toggle("solo-ancho", !!soloAncho);
   });
 }
 
@@ -617,7 +623,7 @@ export function crearOverlay() {
   pintarConstelacion();
 }
 
-function abrirMinimapExpandido() {
+export function abrirMinimapExpandido() {
   overlayEl.classList.add("visible");
   document.body.classList.add("menu-abierto");
   pintarConstelacion();
