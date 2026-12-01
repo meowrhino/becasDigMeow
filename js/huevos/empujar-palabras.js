@@ -5,11 +5,13 @@
 // los otros huevos más que por lo que dejan en la página (EMPUJAN) y por el
 // aviso de un golpe (`huevo:golpe`), que hace saltar las de alrededor. El texto
 // sigue siendo el mismo: solo se envuelve cada palabra en un <span> la primera
-// vez que te vas, y se queda envuelto.
+// vez que te vas, y se queda envuelto. Las barras (el menú y los controles)
+// también reciben.
 
 import { alAusentarse, quieto } from "./ausencia.js";
 
-const TEXTOS = ".celda.about.activa .scroll-content";                 // dónde hay palabras que empujar
+const AQUI = ".celda.about.activa";                                   // en qué páginas pasa (de momento, una)
+const TEXTOS = ".celda.activa .scroll-content, .header-topright, .controles summary";   // dónde hay palabras que empujar: el texto y las barras
 const EMPUJAN = ".bloque-emoji[data-quieta] i, .huevo-rino span";     // quién las empuja
 const ALCANCE = 14;   // px alrededor de lo que pasa en los que toca una palabra
 const LEJOS = 46;     // px que una palabra puede acabar lejos de su sitio
@@ -19,8 +21,7 @@ const VUELO = 5;      // un golpe lanza la palabra a esta velocidad: su radio ×
 const FRENO = 150;    // ms que tarda en pararse la que sale volando
 const VUELTA = 220;   // ms: lo que tarda cada palabra en recolocarse cuando vuelves
 
-let palabras = [];    // { el, x, y, mitad, dx, dy, vx, vy, giro, seVe }: el centro en reposo, lo que está apartada, lo que vuela y hacia dónde se tuerce
-let lados = [0, 0];   // entre qué dos x cabe una palabra: fuera de la caja del texto se cortaría
+let palabras = [];    // { el, x, y, mitad, lados, dx, dy, vx, vy, giro, seVe }: el centro en reposo, entre qué dos x cabe, lo que está apartada, lo que vuela y hacia dónde se tuerce
 let ausente = false, andando = false, medidas = false, antes = 0;
 
 /** Cada palabra de `raiz`, en su <span class="empujable">; los espacios se quedan fuera. */
@@ -42,9 +43,11 @@ function envolver(raiz) {
 
 /** Dónde está cada palabra en reposo, y cuáles se ven (a las demás no llega nadie). */
 function medir() {
-  const caja = palabras[0]?.el.closest(TEXTOS)?.getBoundingClientRect();
-  if (caja) lados = [caja.left, caja.right];
+  const cajas = new Map();   // fuera de su caja con scroll una palabra se cortaría; las de las barras, hasta el borde de la pantalla
   palabras.forEach(p => {
+    const caja = p.el.closest(".scroll-content");
+    if (!cajas.has(caja)) { const c = caja?.getBoundingClientRect(); cajas.set(caja, c ? [c.left, c.right] : [0, innerWidth]); }
+    p.lados = cajas.get(caja);
     const r = p.el.getBoundingClientRect();   // girada sobre su centro: el centro no cambia
     p.x = r.left + r.width / 2 - p.dx;
     p.y = r.top + r.height / 2 - p.dy;
@@ -99,7 +102,8 @@ function cuadro(ahora) {
         const tope = Math.max(e.tope, estaba), ida = Math.hypot(p.dx, p.dy);
         if (ida > tope) { p.dx *= tope / ida; p.dy *= tope / ida; }
       });
-      p.dx = Math.max(Math.min(0, lados[0] + p.mitad - p.x), Math.min(Math.max(0, lados[1] - p.mitad - p.x), p.dx));   // sin salirse por los lados
+      p.dx = Math.max(Math.min(0, p.lados[0] + p.mitad - p.x), Math.min(Math.max(0, p.lados[1] - p.mitad - p.x), p.dx));   // sin salirse por los lados
+      p.dy = Math.max(Math.min(0, 10 - p.y), Math.min(Math.max(0, innerHeight - 10 - p.y), p.dy));                             // ni por arriba o por abajo (las de las barras, que están en el borde)
     }
     if (p.dx === dx && p.dy === dy) return;   // nadie la ha tocado: ni se escribe
     moviendose = true;
@@ -118,11 +122,11 @@ function cuadro(ahora) {
 }
 
 function irse() {
-  const raiz = !quieto.matches && document.querySelector(TEXTOS);
-  if (!raiz) return;
-  envolver(raiz);
+  if (quieto.matches || !document.querySelector(AQUI)) return;
+  const raices = [...document.querySelectorAll(TEXTOS)];
+  raices.forEach(envolver);
   palabras.forEach(p => { p.el.style.transform = ""; });   // las de otra página o de antes de cambiar de idioma
-  palabras = [...raiz.querySelectorAll(".empujable")].map(el => ({ el, x: 0, y: 0, mitad: 0, dx: 0, dy: 0, vx: 0, vy: 0, giro: (Math.random() * 2 - 1) * GIRO, seVe: false }));
+  palabras = raices.flatMap(raiz => [...raiz.querySelectorAll(".empujable")]).map(el => ({ el, x: 0, y: 0, mitad: 0, lados: [0, 0], dx: 0, dy: 0, vx: 0, vy: 0, giro: (Math.random() * 2 - 1) * GIRO, seVe: false }));
   medidas = false;
   ausente = true;
   if (andando) return;
@@ -133,13 +137,14 @@ function irse() {
   requestAnimationFrame(cuadro);
 }
 
-// Un golpe (lo avisa quien lo da, hoy pegatinas-sueltas.js): las palabras de alrededor salen despedidas.
+// Un golpe (golpe.js): las palabras de alrededor salen despedidas, y se le dice a cuántas ha dado.
 document.addEventListener("huevo:golpe", ({ detail: g }) => {
   if (!ausente) return;
   palabras.forEach(p => {
     if (!p.seVe) return;
     const hx = p.x + p.dx - g.x, hy = p.y + p.dy - g.y, lejos = Math.hypot(hx, hy) || 1;
     if (lejos >= g.radio) return;
+    g.tocadas++;
     const v = g.radio * VUELO * g.fuerza * (1 - lejos / g.radio) / lejos;
     p.vx += hx * v;
     p.vy += hy * v;

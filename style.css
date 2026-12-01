@@ -2267,17 +2267,22 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    pestaña no necesitan CSS.)
    ============================================ */
 
-/* rinoceronte.js — cruza de derecha a izquierda; el CSS solo lo coloca y le da el paso. */
+/* rinoceronte.js — cruzan de derecha a izquierda; el CSS solo los coloca y les da el paso.
+   El gato, delante, más pequeño y con el paso cambiado. */
 .huevo-rino {
   position: fixed;
   left: 100%;
   bottom: 16dvh;
-  z-index: calc(var(--z-header) - 1);
-  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  z-index: calc(var(--z-header) + 1);   /* por encima de todo, también de las barras: son los que mandan */
+  font-size: clamp(5.5rem, 15vw, 11rem);   /* mucho más grandes que cualquier pegatina */
   line-height: 1;
   pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35em;
 }
 .huevo-rino span { display: block; animation: rino-paso 0.45s ease-in-out infinite alternate; }
+.huevo-rino span:first-child { font-size: 0.55em; animation-duration: 0.3s; }
 @keyframes rino-paso { to { translate: 0 -0.08em; rotate: -3deg; } }
 
 /* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
@@ -2286,10 +2291,10 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
   .bloque-emoji[data-quieta] i:not(:first-child) { display: block; position: absolute; top: 0; left: 0; }
 }
 
-/* pegatinas-sueltas.js — la explosión de cuando una embiste contra el texto. */
+/* golpe.js — la explosión de cuando algo embiste contra el texto. */
 .huevo-pum {
   position: fixed;
-  z-index: calc(var(--z-header) - 1);
+  z-index: calc(var(--z-header) + 1);
   translate: -50% -50%;
   line-height: 1;
   pointer-events: none;

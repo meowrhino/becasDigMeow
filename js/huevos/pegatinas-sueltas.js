@@ -5,10 +5,10 @@
 // donde van. En móvil, donde solo se ve una, salen todas (style.css). En cuanto
 // vuelves, corren a su sitio.
 //
-// Cuando una le da a algo lo avisa con un evento, `huevo:golpe` ({ x, y, radio,
-// fuerza }), por si alguien quiere apartarse (empujar-palabras.js).
+// Cuando una le da a algo lo dice en golpe.js, por si alguien quiere apartarse.
 
 import { alAusentarse, quieto } from "./ausencia.js";
+import { golpe, algunTexto } from "./golpe.js";
 
 const PASO = 45;      // px por segundo cuando van de paseo
 const CARGA = 620;    // px por segundo cuando embisten
@@ -28,9 +28,7 @@ const porAhi = (p) => [azar(MARGEN, innerWidth - MARGEN) - p.casa[0], azar(MARGE
 
 /** Un punto encima de algún texto de los que se ven (contado desde su casa), o nada si no hay. */
 function enElTexto(p) {
-  const cajas = [...document.querySelectorAll(".celda.activa .scroll-content :is(p, h2)")]
-    .map(el => el.getBoundingClientRect()).filter(r => r.width && r.bottom > 0 && r.top < innerHeight);
-  const r = cajas[Math.floor(Math.random() * cajas.length)];
+  const r = algunTexto();
   return r && [azar(r.left, r.right) - p.casa[0], azar(r.top, r.bottom) - p.casa[1]];
 }
 
@@ -68,21 +66,6 @@ function tramo(p, desde, hasta, { ms, easing = "ease-in-out", espera = 0, arco =
   p.paseo.onfinish = () => luego(p, hasta);
 }
 
-/** El golpe: una explosión donde ha dado y el aviso para quien quiera apartarse. */
-function golpe(p, sitio, fuerza) {
-  const x = p.casa[0] + sitio[0], y = p.casa[1] + sitio[1];
-  if (fuerza === 1) {
-    const pum = document.createElement("span");
-    pum.className = "huevo-pum";
-    pum.setAttribute("aria-hidden", "true");
-    pum.textContent = "💥";
-    pum.style.cssText = `left:${x}px;top:${y}px;font-size:${Math.max(26, p.tam)}px`;
-    pum.onanimationend = () => pum.remove();
-    document.body.append(pum);
-  }
-  document.dispatchEvent(new CustomEvent("huevo:golpe", { detail: { x, y, radio: Math.max(45, 20 + p.tam * 0.5), fuerza } }));
-}
-
 // Lo que hace cada una. Todas reciben dónde está y acaban llamando a la siguiente.
 const MODOS = {
   // De paseo: la mitad de las veces se acerca al texto y se queda un rato encima.
@@ -100,7 +83,7 @@ const MODOS = {
     const atras = camino(desde, blanco, -18);
     tramo(p, desde, atras, { ms: 450, easing: "ease-out", espera: azar(700, 2600), cara: blanco }, () =>
       tramo(p, atras, blanco, { ms: Math.max(180, lejos(atras, blanco) / (CARGA * p.brio) * 1000), easing: "cubic-bezier(0.6, 0, 1, 0.7)" }, () => {
-        golpe(p, blanco, 1);
+        golpe(p.casa[0] + blanco[0], p.casa[1] + blanco[1], p.tam, 1);
         const rebote = camino(blanco, atras, 34);
         tramo(p, blanco, rebote, { ms: 320, easing: "ease-out", cara: blanco }, () => {
           const otro = porAhi(p);
@@ -116,7 +99,7 @@ const MODOS = {
     tramo(p, desde, hasta, { ms: 300 + salto * 1.2, arco: 14 + salto * 0.4, espera: p.descanso || azar(150, 650), cara: blanco }, () => {
       p.descanso = 0;
       if (salto < queda) return MODOS.salta(p, hasta, blanco);
-      golpe(p, hasta, 0.5);
+      golpe(p.casa[0] + hasta[0], p.casa[1] + hasta[1], p.tam, 0.5);
       p.descanso = azar(1200, 3200);
       MODOS.salta(p, hasta);
     });
