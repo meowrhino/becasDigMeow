@@ -11,19 +11,20 @@
 // se ejecuta al llamarlo.
 
 /**
- * Los modos de color (lista de manu, 1 dic 2026). Los dos de siempre son el
+ * Los modos de color (lista de manu, 1 dic 2026; lectura y colores se
+ * llaman ebook y contraste desde el mismo día). Los dos de siempre son el
  * tema (`data-theme`); los demás son un tinte (`data-tinte`, lo suyo está en
  * style.css) puesto encima de uno de los dos, del que heredan lo que no
- * cambian. Cada tinte sirve para algo: calma (nada se mueve), lectura (letra
- * legible y aire), colores (contraste alto), html (la web sin estilo) y hora
+ * cambian. Cada tinte sirve para algo: calma (nada se mueve), ebook (letra
+ * legible y aire), contraste (contraste alto), html (la web sin estilo) y hora
  * (el cielo de la hora de quien mira). La clave es también el `data-tinte`.
  */
 export const MODOS = {
   claro:   { base: "light" },
   oscuro:  { base: "dark" },
   calma:   { base: "light", tinte: "calma" },
-  lectura: { base: "light", tinte: "lectura" },
-  colores: { base: "dark",  tinte: "colores" },
+  ebook:   { base: "light", tinte: "ebook" },
+  contraste: { base: "dark", tinte: "contraste" },
   html:    { base: "light", tinte: "html" },
   hora:    { base: "light", tinte: "hora" },   // de noche cuelga del oscuro: ver ponerModo
   // Secreto: no sale en la lista hasta que ganas al buscaminas (js/huevos/modo-secreto.js).
@@ -31,9 +32,9 @@ export const MODOS = {
 };
 
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", lectura: "lectura", colores: "colores", html: "html", hora: "hora", noventa: "1990" },
-  en:  { claro: "light", oscuro: "dark",   calma: "calm",  lectura: "reading", colores: "colours", html: "html", hora: "hour", noventa: "1990" },
-  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", lectura: "lectura", colores: "colors",  html: "html", hora: "hora", noventa: "1990" },
+  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html", hora: "hora", noventa: "1990" },
+  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html", hora: "hour", noventa: "1990" },
+  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html", hora: "hora", noventa: "1990" },
 };
 
 /**
