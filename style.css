@@ -2306,10 +2306,11 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
   to { scale: 1.35; rotate: 12deg; opacity: 0; }
 }
 
-/* empujar-palabras.js — cada palabra en su caja, para poder apartarla con
-   `transform` (a un trozo de línea no se le puede). El subrayado de un enlace
-   no baja solo a una caja así: se lo copia de su padre. */
-.empujable { display: inline-block; text-decoration: inherit; }
+/* empujar-palabras.js — mientras dura la pelea (`.huevo-pelea` en <html>) cada
+   palabra es una caja, para poder apartarla y torcerla con `transform` (a un
+   trozo de línea no se le puede). El subrayado de un enlace no baja solo a una
+   caja así: se lo copia de su padre. Fuera de la pelea no hay cajas. */
+.huevo-pelea .empujable { display: inline-block; text-decoration: inherit; }
 
 /* siesta.js — un velo de noche sobre la portada, que entra despacio y se va rápido, y tres «z». */
 .huevo-siesta {

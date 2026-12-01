@@ -3,15 +3,19 @@
 // apartan y la dejan torcida donde cae: cuanto más rato faltas, más revuelto
 // está el texto. En cuanto vuelves, cada palabra corre a su sitio. No sabe de
 // los otros huevos más que por lo que dejan en la página (EMPUJAN) y por el
-// aviso de un golpe (`huevo:golpe`), que hace saltar las de alrededor. El texto
-// sigue siendo el mismo: solo se envuelve cada palabra en un <span> la primera
-// vez que te vas, y se queda envuelto. Las barras (el menú y los controles)
-// también reciben.
+// aviso de un golpe (`huevo:golpe`), que hace saltar las de alrededor. Las
+// barras (el menú y los controles) también reciben.
+//
+// El texto sigue siendo el mismo: solo mientras dura la pelea (PELEA) cada
+// palabra va envuelta en un <span> que es una caja que se puede mover. Si al
+// serlo alguna línea se parte por otro sitio, se corrige para que no se note
+// (`bx`, `by`). Al acabar se quitan los <span> y la página queda como estaba.
 
 import { alAusentarse, quieto } from "./ausencia.js";
 
-const AQUI = ".celda.about.activa";                                   // en qué páginas pasa (de momento, una)
+const AQUI = ".celda.activa:is(.about, .statement, .resena, .metodologia, .footer)";   // en qué páginas pasa: las de texto
 const TEXTOS = ".celda.activa .scroll-content, .header-topright, .controles summary";   // dónde hay palabras que empujar: el texto y las barras
+const PELEA = "huevo-pelea";                                             // la clase de <html> mientras dura (style.css)
 const EMPUJAN = ".bloque-emoji[data-quieta] i, .huevo-rino span";     // quién las empuja
 const ALCANCE = 14;   // px alrededor de lo que pasa en los que toca una palabra
 const LEJOS = 46;     // px que una palabra puede acabar lejos de su sitio
@@ -21,24 +25,79 @@ const VUELO = 5;      // un golpe lanza la palabra a esta velocidad: su radio ×
 const FRENO = 150;    // ms que tarda en pararse la que sale volando
 const VUELTA = 220;   // ms: lo que tarda cada palabra en recolocarse cuando vuelves
 
-let palabras = [];    // { el, x, y, mitad, lados, dx, dy, vx, vy, giro, seVe }: el centro en reposo, entre qué dos x cabe, lo que está apartada, lo que vuela y hacia dónde se tuerce
+let palabras = [];    // { el, estaba, x, y, mitad, lados, bx, by, dx, dy, vx, vy, giro, seVe }: el centro en reposo, entre qué dos x cabe, la corrección por ser caja, lo que está apartada, lo que vuela y hacia dónde se tuerce
 let ausente = false, andando = false, medidas = false, antes = 0;
 
-/** Cada palabra de `raiz`, en su <span class="empujable">; los espacios se quedan fuera. */
-function envolver(raiz) {
-  const paseo = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+/** Dónde está pintado un trozo de texto: lo mismo suelto en su línea que dentro de una caja. */
+function tinta(nodo, desde = 0, hasta = nodo.length) {
+  const trozo = document.createRange();
+  trozo.setStart(nodo, desde);
+  trozo.setEnd(nodo, hasta);
+  return trozo.getBoundingClientRect();
+}
+
+/**
+ * Envuelve cada palabra de `raices` en un <span class="empujable"> (los
+ * espacios se quedan fuera) y devuelve los <span> con dónde estaba cada
+ * palabra antes de tocar nada. Primero se mide todo y luego se cambia: así el
+ * navegador no recoloca la página a cada palabra.
+ */
+function envolver(raices) {
   const textos = [];
-  while (paseo.nextNode()) {
-    const t = paseo.currentNode;
-    if (/\S/.test(t.nodeValue) && !t.parentElement.classList.contains("empujable")) textos.push(t);
-  }
+  raices.forEach(raiz => {
+    const paseo = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (paseo.nextNode()) if (/\S/.test(paseo.currentNode.nodeValue)) textos.push(paseo.currentNode);
+  });
+  const estaban = textos.flatMap(t => [...t.nodeValue.matchAll(/\S+/g)].map(m => tinta(t, m.index, m.index + m[0].length)));
+  const cajas = [];
   textos.forEach(t => t.replaceWith(...t.nodeValue.split(/(\s+)/).filter(Boolean).map(trozo => {
     if (!/\S/.test(trozo)) return trozo;
     const palabra = document.createElement("span");
     palabra.className = "empujable";
     palabra.textContent = trozo;
+    cajas.push(palabra);
     return palabra;
   })));
+  return cajas.map((el, n) => ({ el, estaba: estaban[n] }));
+}
+
+/** Pone una palabra donde le toca: la corrección más lo que está apartada, y torcida según lo lejos que esté. */
+function pintar(p) {
+  const x = p.bx + p.dx, y = p.by + p.dy, ida = Math.hypot(p.dx, p.dy);
+  p.el.style.transform = !x && !y ? ""
+    : `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` + (ida ? ` rotate(${(ida / LEJOS * p.giro).toFixed(1)}deg)` : "");
+}
+
+/** Se acabó la pelea: fuera los <span>, y el texto queda tal como estaba antes de empezar. */
+function recoger() {
+  const padres = new Set();
+  palabras.forEach(({ el }) => {
+    if (!el.parentNode) return;   // la página se ha repintado (otro idioma) y ya no está
+    padres.add(el.parentNode);
+    el.replaceWith(...el.childNodes);
+  });
+  padres.forEach(padre => padre.normalize());   // los trozos, otra vez un solo texto
+  palabras = [];
+  document.documentElement.classList.remove(PELEA);
+}
+
+/** Empieza la pelea: las palabras de la página, hechas cajas sin que nada cambie de sitio. */
+function montar() {
+  recoger();   // lo de otra página o de otro tamaño de ventana
+  palabras = envolver([...document.querySelectorAll(TEXTOS)])
+    .map(caja => ({ ...caja, x: 0, y: 0, mitad: 0, lados: [0, 0], bx: 0, by: 0, dx: 0, dy: 0, vx: 0, vy: 0, giro: (Math.random() * 2 - 1) * GIRO, seVe: false }));
+  document.documentElement.classList.add(PELEA);
+  // Entre dos cajas el navegador puede partir la línea donde antes no podía («(» pegado a un
+  // enlace, una línea que cabía por un pelo): cada palabra se deja donde estaba.
+  const estan = palabras.map(p => tinta(p.el.firstChild));
+  palabras.forEach((p, n) => {
+    const bx = p.estaba.left - estan[n].left, by = p.estaba.top - estan[n].top;
+    if (Math.hypot(bx, by) < 0.5) return;   // lo que no se ve no se corrige
+    p.bx = bx;
+    p.by = by;
+    pintar(p);
+  });
+  medidas = false;
 }
 
 /** Dónde está cada palabra en reposo, y cuáles se ven (a las demás no llega nadie). */
@@ -48,7 +107,7 @@ function medir() {
     const caja = p.el.closest(".scroll-content");
     if (!cajas.has(caja)) { const c = caja?.getBoundingClientRect(); cajas.set(caja, c ? [c.left, c.right] : [0, innerWidth]); }
     p.lados = cajas.get(caja);
-    const r = p.el.getBoundingClientRect();   // girada sobre su centro: el centro no cambia
+    const r = p.el.getBoundingClientRect();   // girada sobre su centro: el centro no cambia. La corrección va dentro: es donde se ve en reposo
     p.x = r.left + r.width / 2 - p.dx;
     p.y = r.top + r.height / 2 - p.dy;
     p.mitad = p.el.offsetWidth / 2;
@@ -107,9 +166,7 @@ function cuadro(ahora) {
     }
     if (p.dx === dx && p.dy === dy) return;   // nadie la ha tocado: ni se escribe
     moviendose = true;
-    p.el.style.transform = p.dx || p.dy
-      ? `translate(${p.dx.toFixed(1)}px, ${p.dy.toFixed(1)}px) rotate(${(Math.hypot(p.dx, p.dy) / LEJOS * p.giro).toFixed(1)}deg)`
-      : "";
+    pintar(p);
   });
 
   if (moviendose || empujan.length) requestAnimationFrame(cuadro);
@@ -117,23 +174,25 @@ function cuadro(ahora) {
   else {
     andando = false;
     removeEventListener("scroll", desmedir, true);
-    removeEventListener("resize", desmedir);
+    removeEventListener("resize", alCambiar);
+    recoger();
   }
+}
+
+/** Si cambia el tamaño de la ventana el texto se parte de otra manera: se recoloca y la pelea empieza de cero. */
+function alCambiar() {
+  if (ausente) montar(); else recoger();
 }
 
 function irse() {
   if (quieto.matches || !document.querySelector(AQUI)) return;
-  const raices = [...document.querySelectorAll(TEXTOS)];
-  raices.forEach(envolver);
-  palabras.forEach(p => { p.el.style.transform = ""; });   // las de otra página o de antes de cambiar de idioma
-  palabras = raices.flatMap(raiz => [...raiz.querySelectorAll(".empujable")]).map(el => ({ el, x: 0, y: 0, mitad: 0, lados: [0, 0], dx: 0, dy: 0, vx: 0, vy: 0, giro: (Math.random() * 2 - 1) * GIRO, seVe: false }));
-  medidas = false;
+  montar();
   ausente = true;
   if (andando) return;
   andando = true;
   antes = performance.now();
   addEventListener("scroll", desmedir, { capture: true, passive: true });   // el scroll de la caja de texto no burbujea
-  addEventListener("resize", desmedir);
+  addEventListener("resize", alCambiar);
   requestAnimationFrame(cuadro);
 }
 
