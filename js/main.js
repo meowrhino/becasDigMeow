@@ -34,6 +34,7 @@ import { renderPortfolio } from "./portfolio.js";
 import { rutaCelda, celdaDeRuta, ORIGEN } from "./rutas.js";
 import { cabeceraCelda } from "./easy-template.js";
 import { setupKeyboardNav, setupResizeDebounce } from "./shell.js";
+import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
 
 // ============================================
 // Orquestador de renderizado

@@ -10,6 +10,7 @@
 import { montarFila } from "./fila.js";
 import { emojiAlCentro, enMovil } from "./pegatinas.js";
 import { ZOOMS, modoActual, ponerModo, modosVisibles, cerrarAlClicarFuera } from "./controles.js";
+import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
 
 // El modo secreto nace oculto en el HTML: sale si ya lo has desbloqueado.
 const visibles = modosVisibles();

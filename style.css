@@ -1573,7 +1573,8 @@ html.js #seo-prerender {
    fácil (8×8, 8 minas: 68 % de unos, 27 % de doses, 6 % de treses): azul casi
    todo lo que se pulsa, verde uno de cada cuatro enlaces, rojo solo en grande
    (el título de la página) y al pasar el ratón, que en letra pequeña no se
-   lee. shortcut: el reparto es fijo; al azar pide JS. */
+   lee. Aquí el reparto es fijo; en los títulos grandes va letra a letra y al
+   azar, y eso lo hace js/letras-1990.js (lo de aquí es lo que se ve sin él). */
 :root[data-tinte="noventa"] {
   --bg: #c0c0c0;
   --bg-hover: #b2b2b2;
