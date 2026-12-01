@@ -9,7 +9,7 @@
 // igual.
 // Su CSS está en style.css, sección HUEVOS DE PASCUA.
 
-import "./titulo.js";              // la pestaña te llama cuando te vas a otra
+import "./titulo.js";              // al irte a otra pestaña, el gato y el rinoceronte cruzan el título
 import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se sueltan y se pelean con el texto
 import "./buscaminas-solo.js";     // 1 espera: el buscaminas juega solo
 import "./rinoceronte.js";         // 2 esperas: un rinoceronte que embiste y un gato que acecha
