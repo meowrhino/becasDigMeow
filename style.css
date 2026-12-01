@@ -2177,6 +2177,32 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
 .huevo-rino span { display: block; animation: rino-paso 0.45s ease-in-out infinite alternate; }
 @keyframes rino-paso { to { translate: 0 -0.08em; rotate: -3deg; } }
 
+/* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
+   (`data-quieta`) salen todas, desde el sitio de esa. */
+@media (max-width: 1024px) {
+  .bloque-emoji[data-quieta] i:not(:first-child) { display: block; position: absolute; top: 0; left: 0; }
+}
+
+/* pegatinas-sueltas.js — la explosión de cuando una embiste contra el texto. */
+.huevo-pum {
+  position: fixed;
+  z-index: calc(var(--z-header) - 1);
+  translate: -50% -50%;
+  line-height: 1;
+  pointer-events: none;
+  animation: huevo-pum 0.5s ease-out forwards;
+}
+@keyframes huevo-pum {
+  from { scale: 0.3; rotate: -20deg; }
+  50% { scale: 1.2; opacity: 1; }
+  to { scale: 1.35; rotate: 12deg; opacity: 0; }
+}
+
+/* empujar-palabras.js — cada palabra en su caja, para poder apartarla con
+   `transform` (a un trozo de línea no se le puede). El subrayado de un enlace
+   no baja solo a una caja así: se lo copia de su padre. */
+.empujable { display: inline-block; text-decoration: inherit; }
+
 /* siesta.js — un velo de noche sobre la portada, que entra despacio y se va rápido, y tres «z». */
 .huevo-siesta {
   position: fixed;

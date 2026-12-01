@@ -9,8 +9,9 @@
 // Su CSS está en style.css, sección HUEVOS DE PASCUA.
 
 import "./titulo.js";              // la pestaña te llama cuando te vas a otra
-import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se pasean
+import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se sueltan y se pelean con el texto
 import "./buscaminas-solo.js";     // 1 espera: el buscaminas juega solo
 import "./rinoceronte.js";         // 2 esperas: cruza un rinoceronte
+import "./empujar-palabras.js";   // lo que pasea aparta las palabras del texto
 import "./siesta.js";              // 3 esperas: la portada se duerme
 import "./modo-secreto.js";        // ganar al buscaminas abre un modo de color
