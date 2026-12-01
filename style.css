@@ -2076,6 +2076,26 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
   .entrando .scroll-wrapper, .entrando .header-topright { animation: none !important; }
 }
 
+/* --- En pantallas táctiles, los enlaces pequeños (la barra, los controles, los
+   de cierre de cada página) se pulsan desde más lejos: la letra sigue a su
+   tamaño y la zona de toque crece hacia arriba y hacia abajo con un
+   pseudo-elemento invisible, sin mover nada. Medían 24 px de alto o menos y
+   ahora rondan los 44. Va antes de los huevos a propósito: `.huevo-aviso` es
+   un .menu-btn y tiene su propio `position`. --- */
+@media (pointer: coarse) {
+  .menu-btn, .contacto-link, .about-enlaces a, .pie-enlace { position: relative; }
+  .menu-btn::before, .contacto-link::before, .about-enlaces a::before, .pie-enlace::before {
+    content: "";
+    position: absolute;
+    inset: -0.65rem -0.2rem;
+  }
+  /* Donde hay dos filas de enlaces pegadas, las zonas no se pueden pisar: los
+     modos del desplegable (ya miden lo suyo) se quedan como están, y los
+     enlaces de cierre se separan lo que crece su zona. */
+  .desplegable-opciones .menu-btn::before { content: none; }
+  .about-enlaces { row-gap: 1.3rem; }
+}
+
 /* ============================================
    HUEVOS DE PASCUA — lo que pinta js/huevos/
    Cada bloque es de un archivo de esa carpeta y no depende de los demás:
