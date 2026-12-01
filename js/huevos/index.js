@@ -14,5 +14,5 @@ import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se sueltan y se pe
 import "./buscaminas-solo.js";     // 1 espera: el buscaminas juega solo
 import "./rinoceronte.js";         // 2 esperas: un gato y un rinoceronte cruzan embistiendo, una y otra vez
 import "./empujar-palabras.js";   // lo que pasea aparta las palabras del texto
-import "./siesta.js";              // 3 esperas: la portada se duerme
+import "./modos-solos.js";         // 3 esperas: en la portada, los modos se cambian solos
 import "./modo-secreto.js";        // ganar al buscaminas abre un modo de color

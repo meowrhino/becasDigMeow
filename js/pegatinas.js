@@ -61,7 +61,7 @@ export function emojiAlCentro(el, content) {
   // Mientras se lee un bloque, cada poco una pegatina se va y sale en otro sitio.
   setInterval(() => {
     // En el lienzo, solo en la celda que se ve; en una ficha `el` no es una celda.
-    if (!actual || quieto.matches || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (como en js/fila.js)
+    if (!actual || quieto.matches || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (js/huevos/pegatinas-sueltas.js)
     const vieja = enMovil.matches ? span.children[0] : span.children[Math.floor(Math.random() * span.children.length)];
     if (!vieja || vieja.classList.contains("fuera")) return;
     vieja.classList.add("fuera");

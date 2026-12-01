@@ -77,8 +77,11 @@ export function modoActual() {
   return MODOS[raiz.dataset.tinte]?.tinte || (raiz.getAttribute("data-theme") === "dark" ? "oscuro" : "claro");
 }
 
-/** Pone un modo y lo recuerda: su tinte, si lo tiene, y el tema del que cuelga. */
-export function ponerModo(modo) {
+/**
+ * Pone un modo y lo recuerda: su tinte, si lo tiene, y el tema del que cuelga.
+ * Con `recordar` a false solo se ve (js/huevos/modos-solos.js): lo guardado no cambia.
+ */
+export function ponerModo(modo, recordar = true) {
   const raiz = document.documentElement;
   let { base, tinte } = MODOS[modo] || MODOS.claro;
   if (tinte) raiz.dataset.tinte = tinte;
@@ -88,6 +91,7 @@ export function ponerModo(modo) {
     if (raiz.dataset.hora === "noche") base = "dark";
   }
   raiz.setAttribute("data-theme", base);
+  if (!recordar) return;
   try {
     if (tinte) localStorage.setItem(TINTE, tinte);
     else localStorage.removeItem(TINTE);

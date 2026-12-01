@@ -119,8 +119,6 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   // espera a que dé una vuelta (o 8 s, si no llega a cargar: al abrir la página aún bajan las capturas) antes de seguir. La misma consulta que
   // esMovil (pages.js), que no se importa: pages.js ya importa este archivo.
   const movil = matchMedia("(hover: none) and (pointer: coarse)").matches;
-  // Con `data-quieta` en la pista (la siesta de la portada, js/huevos/siesta.js) ni avanza ni suena.
-  const viva = () => activa() && !pista.dataset.quieta;
   const videos = webs.map(a => a.querySelector("video"));
   const red = navigator.connection;
   // El vídeo aparece (fundido, en el CSS) cuando ya pinta su primer fotograma, no antes.
@@ -136,7 +134,7 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
     esperar = false;
     videos.forEach((v, k) => {
       if (!v || v.dataset.bloqueado) return;
-      const toca = !lenta && viva() && webs[k].classList.contains("visible") && (!movil || Math.abs(alCentro(k)) < 12);
+      const toca = !lenta && activa() && webs[k].classList.contains("visible") && (!movil || Math.abs(alCentro(k)) < 12);
       if (toca && !v.toca) { v.desde = 0; v.centrada = t; }   // acaba de llegar
       v.toca = toca;
       // Si no deja o no puede, se reintenta cada 1,5 s (Safari dice que no si llega nada más cargar la
@@ -154,7 +152,7 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
     const dt = Math.min(100, t - antes);
     antes = t;
     sonar(t);
-    if (copia && t - tocada > 3000 && viva() && !esperar) {
+    if (copia && t - tocada > 3000 && activa() && !esperar) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
       pos += dt * 0.03;   // 30 px por segundo
       pista.scrollLeft = pos;

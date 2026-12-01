@@ -16,8 +16,8 @@ export { modoActual };
 export const nombreModo = (modo) => (NOMBRES_MODO[currentLang] || NOMBRES_MODO.es)[modo] || modo;
 
 /** Pone un modo (js/controles.js) y repinta lo que no se entera solo. */
-export function aplicarModo(modo) {
-  ponerModo(modo);
+export function aplicarModo(modo, recordar) {
+  ponerModo(modo, recordar);
   sincronizarLogosTema();
   forzarRepaintCapasCompuestas();
 }

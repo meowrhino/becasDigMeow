@@ -3,7 +3,7 @@
 // empezar. No sabe nada del juego por dentro: pulsa lo que pulsaría alguien.
 // Una partida a medias es de quien la dejó y no se toca. Al volver, tablero limpio.
 
-import { alAusentarse } from "./ausencia.js";
+import { alAusentarse, quieto } from "./ausencia.js";
 
 const RITMO = 700;        // ms entre jugadas
 const MIRAR = 3;          // jugadas que deja el cartel del final antes de repartir
@@ -28,8 +28,8 @@ function jugada() {
 
 function empezar() {
   const c = celda();
-  if (!c?.querySelector(".bm-casilla") || reloj) return;
-  if (c.querySelector(".bm-casilla.abierta") && !acabada(c)) return;   // partida a medias
+  if (quieto.matches || !c?.querySelector(".bm-casilla") || reloj) return;
+  if (c.querySelector(".bm-casilla:is(.abierta, .bandera)") && !acabada(c)) return;   // partida a medias (aunque solo haya banderas)
   c.querySelector('.bm-modo[data-modo="abrir"]')?.click();             // en táctil, que abra y no marque
   haJugado = true;
   mirando = 0;

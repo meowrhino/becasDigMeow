@@ -2264,9 +2264,14 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    HUEVOS DE PASCUA — lo que pinta js/huevos/
    Cada bloque es de un archivo de esa carpeta y no depende de los demás:
    quitar un huevo es borrar su archivo, su línea en index.js y su bloque aquí.
-   (Las pegatinas sueltas, el buscaminas que juega solo y el título de la
-   pestaña no necesitan CSS.)
+   (El buscaminas que juega solo y el título de la pestaña no necesitan CSS.)
    ============================================ */
+
+/* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
+   (`data-quieta`) salen todas, desde el sitio de esa. */
+@media (max-width: 1024px) {
+  .bloque-emoji[data-quieta] i:not(:first-child) { display: block; position: absolute; top: 0; left: 0; }
+}
 
 /* rinoceronte.js — el gato y el rinoceronte, que andan sueltos por la pantalla. El
    JS mueve cada <span> (`transform`); el CSS les da el tamaño y el paso, que va
@@ -2319,40 +2324,25 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    caja así: se lo copia de su padre. Fuera de la pelea no hay cajas. */
 .huevo-pelea .empujable { display: inline-block; text-decoration: inherit; }
 
-/* siesta.js — un velo de noche sobre la portada, que entra despacio y se va rápido, y tres «z». */
-.huevo-siesta {
-  position: fixed;
-  inset: 0;
-  z-index: calc(var(--z-header) + 1);
-  background: rgba(6, 8, 20, 0.8);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.huevo-siesta.dormida { opacity: 1; transition-duration: 4s; }
-.huevo-siesta i {
-  position: absolute;
-  left: 58%;
-  top: 30%;
-  font-family: var(--font-serif);
-  font-style: normal;
-  font-size: clamp(1.4rem, 3vw, 2.4rem);
-  color: #fff;
-  opacity: 0;
-  animation: siesta-zeta 3.6s ease-in infinite;
-}
-.huevo-siesta i:nth-child(2) { animation-delay: 1.2s; }
-.huevo-siesta i:nth-child(3) { animation-delay: 2.4s; }
-@keyframes siesta-zeta {
-  0%   { opacity: 0; translate: 0 0; scale: 0.6; }
-  20%  { opacity: 0.9; }
-  100% { opacity: 0; translate: 2.4rem -5.5rem; scale: 1.5; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .huevo-siesta, .huevo-siesta.dormida { transition: none; }
-  .huevo-siesta i { animation: none; opacity: 0.8; }
-  .huevo-siesta i:nth-child(2) { translate: 1rem -1.6rem; }
-  .huevo-siesta i:nth-child(3) { translate: 2rem -3.2rem; }
+/* modos-solos.js — los modos se funden uno en otro. Un color en una variable
+   normal salta; declarada como color (@property), el navegador sabe ir de uno
+   a otro. Son las que cambia un modo (:root, TEMA OSCURO y MODOS DE COLOR). El
+   fundido dura lo que diga `--modos-fundido`, que solo pone el huevo: sin él
+   son 0 s y elegir un modo a mano cambia en seco, como siempre. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #fff; }
+@property --bg-hover { syntax: "<color>"; inherits: true; initial-value: #f7f7f7; }
+@property --text { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --text-content { syntax: "<color>"; inherits: true; initial-value: #333; }
+@property --text-secondary { syntax: "<color>"; inherits: true; initial-value: #767676; }
+@property --text-muted { syntax: "<color>"; inherits: true; initial-value: #737373; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.12); }
+@property --border-hover { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.35); }
+@property --overlay-bg { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.97); }
+@property --scrollbar-thumb { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.2); }
+@property --fusion { syntax: "<color>"; inherits: true; initial-value: #fff; }
+:root {
+  transition: var(--modos-fundido, 0s) ease-in-out;
+  transition-property: --bg, --bg-hover, --text, --text-content, --text-secondary, --text-muted, --border, --border-hover, --overlay-bg, --scrollbar-thumb, --fusion;
 }
 
 /* modo-secreto.js — el aviso de que hay un modo nuevo: un enlace de texto, abajo en el centro. */

@@ -9,8 +9,9 @@
 const pedida = Number(new URLSearchParams(location.search).get("afk"));
 export const UNIDAD = (pedida > 0 ? pedida : 20) * 1000;
 
-/** Quien pide menos movimiento no ve los huevos que se mueven. */
-export const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+/** Quien pide menos movimiento (al sistema, o con el modo «calma») no ve los huevos que se mueven. */
+const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+export const quieto = { get matches() { return menosMovimiento.matches || document.documentElement.dataset.tinte === "calma"; } };
 
 const esperas = new Set();   // { ms, irse, volver, reloj, ido }
 let ultimoSitio = "";

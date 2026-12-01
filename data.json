@@ -504,7 +504,7 @@
             "no tenemos tarifa fija: el presupuesto lo cerramos contigo en esa reunión, según lo que necesita el proyecto.",
             "salimos con un primer boceto de lo que podría ser, una lista de lo que necesitamos de ti —textos, imágenes y tu identidad visual si la tienes— y una fecha para pasárnoslo."
           ],
-          "emoji": ["💬", "☕", "🗣️"]
+          "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
           "titular": "diseñamos",
@@ -513,7 +513,7 @@
             "en una o dos semanas tienes la primera entrega. la comentamos juntos y recoges todos tus cambios en una ronda: varios a la vez, sin problema, pero de una vez.",
             "tómate el tiempo que necesites para decidirte. es mucho más fácil cambiar de dirección aquí que cuando ya estamos programando."
           ],
-          "emoji": ["✏️", "📐", "🎨"]
+          "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
           "titular": "construimos",
@@ -522,7 +522,7 @@
             "el diseño evolucionará al adaptarlo a móvil y a otras resoluciones posibles: hay que hacerlo funcionar y resolver lo que aparece al construirlo. eso es parte del trabajo, no una ronda de cambios.",
             "aquí van la segunda y la tercera entrega —la web a medias y la web acabada—, cada una con su ronda. solemos tardar otras una o dos semanas: con el diseño y la programación seguidos, sale el mes."
           ],
-          "emoji": ["🧱", "🔨", "💻"]
+          "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
           "titular": "te la entregamos",
@@ -530,7 +530,7 @@
             "nos vemos una última vez delante de tu ordenador. sales de esa reunión sabiendo actualizar tu web por tu cuenta: ese es el objetivo, no un extra.",
             "la web se queda en tu cuenta de github, a tu nombre, con una copia entera del proyecto. y configuramos el dominio: lo mejor es que esperes a comprarlo en esa reunión —recomendamos cloudflare— y queda siempre a tu nombre."
           ],
-          "emoji": ["🎁", "📦", "🙌"]
+          "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
           "titular": "y después",
@@ -538,7 +538,7 @@
             "el código es tuyo. puedes seguir por tu cuenta o pedirnos ayuda cuando la necesites.",
             "no necesitas pagarnos una cuota mensual para tener una web funcionando."
           ],
-          "emoji": ["🌱", "🪴", "🌳"]
+          "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
       "importante": {
@@ -551,7 +551,7 @@
           "2 semanas después de la entrega para revisar la web con calma: si falla algo de lo que hemos entregado, lo arreglamos."
         ],
         "enlace": "todo esto, con más detalle, en condiciones",
-        "emoji": ["📌", "📅", "💶"]
+        "emoji": ["🐈‍⬛", "🦏", "‼️"]
       }
     },
     "en": {
@@ -564,7 +564,7 @@
             "we have no fixed rate: we settle the budget with you in that meeting, according to what the project needs.",
             "we leave with a first sketch of what it could be, a list of what we need from you —texts, images and your visual identity if you have one— and a date to send it over."
           ],
-          "emoji": ["💬", "☕", "🗣️"]
+          "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
           "titular": "we design",
@@ -573,7 +573,7 @@
             "in a week or two you have the first delivery. we go through it together and you gather all your changes in one round: several at once is fine, but in one go.",
             "take as long as you need to decide. it is much easier to change direction here than once we are already coding."
           ],
-          "emoji": ["✏️", "📐", "🎨"]
+          "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
           "titular": "we build",
@@ -582,7 +582,7 @@
             "the design will evolve as we adapt it to phones and other possible screens: it has to work, and whatever comes up while building it has to be solved. that is part of the job, not a round of changes.",
             "this is where the second and third deliveries happen —the half-built website and the finished one—, each with its round. it usually takes another week or two: design and code back to back, and there is your month."
           ],
-          "emoji": ["🧱", "🔨", "💻"]
+          "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
           "titular": "we hand it over",
@@ -590,7 +590,7 @@
             "we meet one last time, in front of your computer. you leave that meeting knowing how to update your website without us: that is the point, not an extra.",
             "the website stays in your github account, in your name, with a full copy of the project. and we set up the domain: it is best if you wait and buy it in that meeting —we recommend cloudflare— and it always stays in your name."
           ],
-          "emoji": ["🎁", "📦", "🙌"]
+          "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
           "titular": "and after that",
@@ -598,7 +598,7 @@
             "the code is yours. you can carry on by yourself or ask us for help whenever you need it.",
             "you don't need to pay us a monthly fee to keep a website running."
           ],
-          "emoji": ["🌱", "🪴", "🌳"]
+          "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
       "importante": {
@@ -611,7 +611,7 @@
           "2 weeks after delivery to check the website in your own time: if anything we delivered breaks, we fix it."
         ],
         "enlace": "all of this, in more detail, in terms",
-        "emoji": ["📌", "📅", "💶"]
+        "emoji": ["🐈‍⬛", "🦏", "‼️"]
       }
     },
     "cat": {
@@ -624,7 +624,7 @@
             "no tenim tarifa fixa: el pressupost el tanquem amb tu en aquella reunió, segons el que necessita el projecte.",
             "en sortim amb un primer esbós del que podria ser, una llista del que necessitem de tu —textos, imatges i la teva identitat visual si en tens— i una data per passar-nos-ho."
           ],
-          "emoji": ["💬", "☕", "🗣️"]
+          "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
           "titular": "dissenyem",
@@ -633,7 +633,7 @@
             "en una o dues setmanes tens el primer lliurament. el comentem junts i reculls tots els teus canvis en una ronda: diversos alhora, cap problema, però d'una vegada.",
             "pren-te el temps que necessitis per decidir-te. és molt més fàcil canviar de direcció aquí que quan ja estem programant."
           ],
-          "emoji": ["✏️", "📐", "🎨"]
+          "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
           "titular": "construïm",
@@ -642,7 +642,7 @@
             "el disseny evolucionarà en adaptar-lo al mòbil i a altres resolucions possibles: cal fer-lo funcionar i resoldre el que apareix en construir-lo. això forma part de la feina, no és una ronda de canvis.",
             "aquí van el segon i el tercer lliurament —la web a mitges i la web acabada—, cadascun amb la seva ronda. solem trigar una o dues setmanes més: amb el disseny i la programació seguits, surt el mes."
           ],
-          "emoji": ["🧱", "🔨", "💻"]
+          "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
           "titular": "te l'entreguem",
@@ -650,7 +650,7 @@
             "ens veiem una última vegada davant del teu ordinador. surts d'aquesta reunió sabent actualitzar la teva web pel teu compte: aquest és l'objectiu, no un extra.",
             "la web es queda al teu compte de github, al teu nom, amb una còpia sencera del projecte. i configurem el domini: el millor és que esperis a comprar-lo en aquella reunió —recomanem cloudflare— i queda sempre al teu nom."
           ],
-          "emoji": ["🎁", "📦", "🙌"]
+          "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
           "titular": "i després",
@@ -658,7 +658,7 @@
             "el codi és teu. pots seguir pel teu compte o demanar-nos ajuda quan la necessitis.",
             "no necessites pagar-nos una quota mensual per tenir una web funcionant."
           ],
-          "emoji": ["🌱", "🪴", "🌳"]
+          "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
       "importante": {
@@ -671,7 +671,7 @@
           "2 setmanes després del lliurament per revisar la web amb calma: si falla alguna cosa del que hem entregat, ho arreglem."
         ],
         "enlace": "tot això, amb més detall, a condicions",
-        "emoji": ["📌", "📅", "💶"]
+        "emoji": ["🐈‍⬛", "🦏", "‼️"]
       }
     }
   },
@@ -687,7 +687,7 @@
         "portfolio": "portfolio",
         "statement": "statement"
       },
-      "emoji": ["👋", "🐱", "🦏"]
+      "emoji": ["🐈‍⬛", "🦏", "👋"]
     },
     "en": {
       "pregunta": "want a website?",
@@ -700,7 +700,7 @@
         "portfolio": "portfolio",
         "statement": "statement"
       },
-      "emoji": ["👋", "🐱", "🦏"]
+      "emoji": ["🐈‍⬛", "🦏", "👋"]
     },
     "cat": {
       "pregunta": "vols una web?",
@@ -713,7 +713,7 @@
         "portfolio": "portfolio",
         "statement": "statement"
       },
-      "emoji": ["👋", "🐱", "🦏"]
+      "emoji": ["🐈‍⬛", "🦏", "👋"]
     }
   },
   "statement": {
@@ -734,7 +734,7 @@
             "nos interesa entender qué haces, qué necesitas y qué puede funcionar mejor para ti: una ilustradora que no quiere depender de instagram, un tatuador, un músico con tres discos, un colectivo, alguien que escribe y quiere un sitio donde leerle.",
             "queremos que cuando terminemos tengas una web de la que presumas."
           ],
-          "emoji": ["💭", "❤️", "✨"]
+          "emoji": ["🐈‍⬛", "🦏", "🏠"]
         },
         {
           "titular": "tu web es tuya",
@@ -744,7 +744,7 @@
             "una web puede ser mucho más sencilla de lo que parece: textos, imágenes y código. usamos una estructura que te permite actualizar el contenido sin tener que saber programar, y te enseñamos a hacerlo.",
             "y si algún día quieres cambiar de alojamiento, de estudio o de proveedor, puedes hacerlo: no tienes que seguir trabajando con nosotros para que tu web siga funcionando."
           ],
-          "emoji": ["🏡", "🔑", "🗝️"]
+          "emoji": ["🐈‍⬛", "🦏", "🧘"]
         },
         {
           "titular": "jardines digitales",
@@ -753,10 +753,10 @@
             "crecen despacio. cambian de forma. tienen cosas a medio hacer y cosas que llevan años ahí.",
             "no necesitan competir por nuestra atención, simplemente están. nos gusta pensar que tu web puede ser una de esas cosas, un pequeño lugar que existe porque tú has decidido que exista."
           ],
-          "emoji": ["🪴", "🌼", "🍄"]
+          "emoji": ["🐈‍⬛", "🦏", "🏡"]
         }
       ],
-      "emoji": ["🕸️", "🌍", "📄"]
+      "emoji": ["🐈‍⬛", "🦏", "🌐"]
     },
     "en": {
       "titulo": "the internet can be something else",
@@ -774,7 +774,7 @@
             "we want to understand what you do, what you need and what can work best for you: an illustrator who doesn't want to depend on instagram, a tattoo artist, a musician with three records, a collective, someone who writes and wants a place to be read.",
             "we want you to end up with a website you show off."
           ],
-          "emoji": ["💭", "❤️", "✨"]
+          "emoji": ["🐈‍⬛", "🦏", "🏠"]
         },
         {
           "titular": "your website is yours",
@@ -784,7 +784,7 @@
             "a website can be far simpler than it looks: text, images and code. we use a structure that lets you update the content without having to know how to program, and we show you how.",
             "and if one day you want to change hosting, studio or provider, you can: you don't have to keep working with us for your website to keep running."
           ],
-          "emoji": ["🏡", "🔑", "🗝️"]
+          "emoji": ["🐈‍⬛", "🦏", "🧘"]
         },
         {
           "titular": "digital gardens",
@@ -793,10 +793,10 @@
             "they grow slowly. they change shape. they have half-finished things and things that have been there for years.",
             "they don't need to compete for our attention, they are simply there. we like to think your website can be one of those, a small place that exists because you decided it should exist."
           ],
-          "emoji": ["🪴", "🌼", "🍄"]
+          "emoji": ["🐈‍⬛", "🦏", "🏡"]
         }
       ],
-      "emoji": ["🕸️", "🌍", "📄"]
+      "emoji": ["🐈‍⬛", "🦏", "🌐"]
     },
     "cat": {
       "titulo": "internet pot ser una altra cosa",
@@ -814,7 +814,7 @@
             "ens interessa entendre què fas, què necessites i què pot funcionar millor per a tu: una il·lustradora que no vol dependre d'instagram, un tatuador, un músic amb tres discos, un col·lectiu, algú que escriu i vol un lloc on llegir-lo.",
             "volem que quan acabem tinguis una web de la qual presumeixis."
           ],
-          "emoji": ["💭", "❤️", "✨"]
+          "emoji": ["🐈‍⬛", "🦏", "🏠"]
         },
         {
           "titular": "la teva web és teva",
@@ -824,7 +824,7 @@
             "una web pot ser molt més senzilla del que sembla: textos, imatges i codi. fem servir una estructura que et permet actualitzar el contingut sense haver de saber programar, i t'ensenyem a fer-ho.",
             "i si algun dia vols canviar d'allotjament, d'estudi o de proveïdor, pots fer-ho: no has de continuar treballant amb nosaltres perquè la teva web segueixi funcionant."
           ],
-          "emoji": ["🏡", "🔑", "🗝️"]
+          "emoji": ["🐈‍⬛", "🦏", "🧘"]
         },
         {
           "titular": "jardins digitals",
@@ -833,10 +833,10 @@
             "creixen a poc a poc. canvien de forma. tenen coses a mig fer i coses que fa anys que hi són.",
             "no necessiten competir per la nostra atenció, simplement hi són. ens agrada pensar que la teva web pot ser una d'aquestes coses, un petit lloc que existeix perquè tu has decidit que existeixi."
           ],
-          "emoji": ["🪴", "🌼", "🍄"]
+          "emoji": ["🐈‍⬛", "🦏", "🏡"]
         }
       ],
-      "emoji": ["🕸️", "🌍", "📄"]
+      "emoji": ["🐈‍⬛", "🦏", "🌐"]
     }
   },
   "reseña": {
@@ -849,7 +849,7 @@
         "¿qué puedes contar? qué web te hicimos y para qué la usas, cómo fue el proceso, los cambios y la entrega."
       ],
       "boton": "escribir la reseña en google",
-      "emoji": ["⭐", "📝", "🙏"]
+      "emoji": ["🐈‍⬛", "🦏", "⭐"]
     },
     "en": {
       "titulo": "would you leave us a review?",
@@ -858,7 +858,7 @@
         "what can you tell? which website we made for you and what you use it for, how the process went, the changes and the handover."
       ],
       "boton": "write the review on google",
-      "emoji": ["⭐", "📝", "🙏"]
+      "emoji": ["🐈‍⬛", "🦏", "⭐"]
     },
     "cat": {
       "titulo": "em poses una ressenya?",
@@ -867,7 +867,7 @@
         "què pots explicar? quina web et vam fer i per a què la fas servir, com va anar el procés, els canvis i l'entrega."
       ],
       "boton": "escriure la ressenya a google",
-      "emoji": ["⭐", "📝", "🙏"]
+      "emoji": ["🐈‍⬛", "🦏", "⭐"]
     }
   },
   "footer": {
@@ -882,7 +882,7 @@
               "parrafos": [
                 "diseñamos y desarrollamos webs a medida. son webs estáticas: archivos, sin servidor. el contenido vive en un archivo que aprendes a leer y modificar: textos, imágenes y archivos, sin depender de nadie."
               ],
-              "emoji": ["🛠️", "📐", "💻"]
+              "emoji": ["🐈‍⬛", "🦏", "🧑‍🤝‍🧑"]
             },
             {
               "titulo": "el código es tuyo",
@@ -890,7 +890,7 @@
                 "puedes usarlo, transformarlo, continuarlo o dárselo a quien quieras. trabajamos en nuestro repositorio y, al entregar, te pasamos una copia entera a tu cuenta de github, a tu nombre.",
                 "nosotros conservamos el original con todo el historial: es el registro de nuestro trabajo y lo que nos permite seguir enseñando el proyecto aunque algún día tu web deje de estar en línea. esa copia nuestra queda publicada, sin dominio, en una dirección de meowrhino, para poder enlazarla si algún día el dominio caduca o le pasa cualquier cosa a tu web. también nos quedamos como administradores de tu copia, para poder echarte una mano si lo necesitas; puedes quitarnos ese acceso cuando quieras."
               ],
-              "emoji": ["🔑", "📦", "🗝️"]
+              "emoji": ["🐈‍⬛", "🦏", "🎐"]
             },
             {
               "titulo": "el material",
@@ -898,7 +898,7 @@
                 "en la primera reunión fijamos la fecha en que nos pasas el material: textos, imágenes y una identidad visual mínima (logo, paleta de color, tipografía). si no la tienes, se puede presupuestar como parte del proyecto.",
                 "hasta esa fecha trabajamos sobre un boceto; el diseño final se hace con tu material real, no con rellenos, y el mes de trabajo empieza el día que llega."
               ],
-              "emoji": ["🖼️", "📷", "📝"]
+              "emoji": ["🐈‍⬛", "🦏", "📦"]
             },
             {
               "titulo": "entregas y rondas",
@@ -906,14 +906,14 @@
                 "cada proyecto incluye 3 entregas · 1 ronda de cambios por entrega: diseño, programación intermedia y programación final. en cada ronda puedes pedir varios cambios a la vez. los que lleguen después van a la ronda siguiente. lo que apruebas en una entrega queda cerrado: sobre eso construimos la siguiente.",
                 "las rondas de más se cobran por hora."
               ],
-              "emoji": ["🔁", "📬", "✅"]
+              "emoji": ["🐈‍⬛", "🦏", "✉️"]
             },
             {
               "titulo": "el pago",
               "parrafos": [
                 "en dos partes: una al confirmar el proyecto —reserva el mes de agenda y nos permite empezar— y otra antes de la entrega final, con la web terminada y antes de publicarla. el reparto lo eliges tú, entre el 40 y el 60 % en cada parte."
               ],
-              "emoji": ["💶", "🧾", "🪙"]
+              "emoji": ["🐈‍⬛", "🦏", "💰"]
             },
             {
               "titulo": "dominio y alojamiento",
@@ -921,14 +921,14 @@
                 "el dominio lo compras tú y queda a tu nombre, no al nuestro. te ayudamos a elegirlo y a configurarlo —recomendamos cloudflare—, pero la titularidad y la renovación anual son tuyas. si caduca, la web deja de verse; los archivos siguen siendo tuyos y se pueden volver a publicar cuando quieras.",
                 "la web se sirve como archivos estáticos, sin servidor propio ni base de datos, desde una cuenta de cloudflare —o github— que también es tuya y cuyo plan gratuito cubre de sobra un proyecto de este tamaño. el alojamiento no tiene coste mensual: el dominio es el único gasto recurrente. si el proyecto necesita algo más —una tienda, por ejemplo—, se presupuesta aparte y va igualmente en tus cuentas."
               ],
-              "emoji": ["🌐", "🏠", "☁️"]
+              "emoji": ["🐈‍⬛", "🦏", "🌐"]
             },
             {
               "titulo": "después de la entrega",
               "parrafos": [
                 "después de la entrega tienes dos semanas para revisar la web con calma: si falla algo de lo que hemos entregado, lo arreglamos. el presupuesto no incluye mantenimiento, así que después los arreglos y los cambios nuevos se cobran por hora. si aparece un fallo que es nuestro, escríbenos y lo vemos."
               ],
-              "emoji": ["🧰", "🔧", "🩹"]
+              "emoji": ["🐈‍⬛", "🦏", "🔧"]
             },
             {
               "titulo": "si el proyecto se para",
@@ -937,21 +937,21 @@
                 "cuando confirmas, te guardamos un mes de agenda. si el proyecto se queda parado más de dos semanas esperando material, ese hueco se pierde y hay que buscar otro: retomarlo cuesta un 10 % del presupuesto.",
                 "puedes parar el proyecto cuando quieras: pagas solo la parte que ya esté trabajada. si más adelante lo retomamos, hacemos un presupuesto nuevo."
               ],
-              "emoji": ["⏳", "📅", "✋"]
+              "emoji": ["🐈‍⬛", "🦏", "📅"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
                 "el proyecto puede aparecer en nuestro portfolio y en nuestras redes. al terminar la web, te proponemos un post conjunto en instagram."
               ],
-              "emoji": ["👀", "🖼️", "✨"]
+              "emoji": ["🐈‍⬛", "🦏", "👀"]
             },
             {
               "titulo": "nuestro compromiso",
               "parrafos": [
                 "diseñar una web que entiendas, que puedas mantener y que pueda crecer contigo."
               ],
-              "emoji": ["🤝", "💛", "🌱"]
+              "emoji": ["🐈‍⬛", "🦏", "🤝"]
             }
           ],
           "nota": "aceptar el presupuesto significa aceptar estas condiciones."
@@ -968,7 +968,7 @@
             "<strong>reclamación:</strong> si crees que no se respetan tus derechos, puedes presentar reclamación ante la <a href=\"https://www.aepd.es\" target=\"_blank\" rel=\"noopener\">aepd</a>.",
             "<em>última actualización: mayo 2026.</em>"
           ],
-          "emoji": ["🔒", "🙈", "🛡️"]
+          "emoji": ["🐈‍⬛", "🦏", "🔒"]
         },
         {
           "label": "financiación",
@@ -993,7 +993,7 @@
             }
           ],
           "frase": "Aquesta actuació està impulsada i subvencionada pel Departament d'Empresa i Treball i cofinançada per la Unió Europea mitjançant el Fons Social Europeu Plus.",
-          "emoji": ["🏛️", "💶", "📜"]
+          "emoji": ["🐈‍⬛", "🦏", "🏛️"]
         }
       ]
     },
@@ -1008,7 +1008,7 @@
               "parrafos": [
                 "we design and develop custom websites. they are static websites: files, no server. the content lives in a file you learn to read and edit: texts, images and files, without depending on anyone."
               ],
-              "emoji": ["🛠️", "📐", "💻"]
+              "emoji": ["🐈‍⬛", "🦏", "🧑‍🤝‍🧑"]
             },
             {
               "titulo": "the code is yours",
@@ -1016,7 +1016,7 @@
                 "you can use it, transform it, continue it or give it to whoever you want. we work in our own repository and, on delivery, we hand you a full copy in your github account, in your name.",
                 "we keep the original with its whole history: it is the record of our work and what lets us keep showing the project even if one day your website goes offline. that copy of ours stays published, without a domain, at a meowrhino address, so we can link to it if one day the domain expires or anything happens to your website. we also stay on as administrators of your copy, so we can give you a hand if you need it; you can remove that access whenever you want."
               ],
-              "emoji": ["🔑", "📦", "🗝️"]
+              "emoji": ["🐈‍⬛", "🦏", "🎐"]
             },
             {
               "titulo": "the material",
@@ -1024,7 +1024,7 @@
                 "in the first meeting we set the date on which you send us the material: texts, images and a minimal visual identity (logo, colour palette, typography). if you don't have one, it can be quoted as part of the project.",
                 "until that date we work on a sketch; the final design is made with your real material, not with placeholders, and the month of work starts the day it arrives."
               ],
-              "emoji": ["🖼️", "📷", "📝"]
+              "emoji": ["🐈‍⬛", "🦏", "📦"]
             },
             {
               "titulo": "deliveries and rounds",
@@ -1032,14 +1032,14 @@
                 "each project includes 3 deliveries · 1 round of changes per delivery: design, mid-stage development and final development. in each round you can ask for several changes at once. any that arrive later go into the next round. what you approve in one delivery is settled: we build the next one on it.",
                 "extra rounds are charged by the hour."
               ],
-              "emoji": ["🔁", "📬", "✅"]
+              "emoji": ["🐈‍⬛", "🦏", "✉️"]
             },
             {
               "titulo": "payment",
               "parrafos": [
                 "in two parts: one when the project is confirmed —it reserves the month in our calendar and lets us start— and one before the final delivery, with the website finished and before it goes live. you choose the split, between 40 and 60 % each."
               ],
-              "emoji": ["💶", "🧾", "🪙"]
+              "emoji": ["🐈‍⬛", "🦏", "💰"]
             },
             {
               "titulo": "domain and hosting",
@@ -1047,14 +1047,14 @@
                 "you buy the domain and it stays in your name, not ours. we help you choose it and set it up —we recommend cloudflare—, but ownership and the yearly renewal are yours. if it expires, the website stops being visible; the files are still yours and can be published again whenever you want.",
                 "the website is served as static files, with no server of its own and no database, from a cloudflare —or github— account that is also yours and whose free plan more than covers a project of this size. hosting has no monthly cost: the domain is the only recurring expense. if the project needs something more —a shop, for example—, it is quoted separately and also lives in your accounts."
               ],
-              "emoji": ["🌐", "🏠", "☁️"]
+              "emoji": ["🐈‍⬛", "🦏", "🌐"]
             },
             {
               "titulo": "after delivery",
               "parrafos": [
                 "after delivery you have two weeks to check the website in your own time: if anything we delivered breaks, we fix it. the quote doesn't include maintenance, so after that fixes and new changes are charged by the hour. if a fault turns up that is ours, write to us and we'll look at it."
               ],
-              "emoji": ["🧰", "🔧", "🩹"]
+              "emoji": ["🐈‍⬛", "🦏", "🔧"]
             },
             {
               "titulo": "if the project stops",
@@ -1063,21 +1063,21 @@
                 "when you confirm, we set aside a month of our calendar for you. if the project sits still for more than two weeks waiting for material, that slot is lost and we have to find another: picking it up again costs 10 % of the budget.",
                 "you can stop the project whenever you like: you pay only for the part already done. if we pick it up again later, we make a new quote."
               ],
-              "emoji": ["⏳", "📅", "✋"]
+              "emoji": ["🐈‍⬛", "🦏", "📅"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
                 "the project may appear in our portfolio and on our social media. once the website is finished, we propose a joint post on instagram."
               ],
-              "emoji": ["👀", "🖼️", "✨"]
+              "emoji": ["🐈‍⬛", "🦏", "👀"]
             },
             {
               "titulo": "our commitment",
               "parrafos": [
                 "to design a website you understand, that you can maintain and that can grow with you."
               ],
-              "emoji": ["🤝", "💛", "🌱"]
+              "emoji": ["🐈‍⬛", "🦏", "🤝"]
             }
           ],
           "nota": "accepting the quote means accepting these conditions."
@@ -1094,7 +1094,7 @@
             "<strong>complaint:</strong> you can lodge a complaint with the spanish dpa (<a href=\"https://www.aepd.es/en\" target=\"_blank\" rel=\"noopener\">aepd</a>).",
             "<em>last updated: may 2026.</em>"
           ],
-          "emoji": ["🔒", "🙈", "🛡️"]
+          "emoji": ["🐈‍⬛", "🦏", "🔒"]
         },
         {
           "label": "funding",
@@ -1119,7 +1119,7 @@
             }
           ],
           "frase": "Aquesta actuació està impulsada i subvencionada pel Departament d'Empresa i Treball i cofinançada per la Unió Europea mitjançant el Fons Social Europeu Plus.",
-          "emoji": ["🏛️", "💶", "📜"]
+          "emoji": ["🐈‍⬛", "🦏", "🏛️"]
         }
       ]
     },
@@ -1134,7 +1134,7 @@
               "parrafos": [
                 "dissenyem i desenvolupem webs a mida. són webs estàtiques: arxius, sense servidor. el contingut viu en un arxiu que aprens a llegir i modificar: textos, imatges i arxius, sense dependre de ningú."
               ],
-              "emoji": ["🛠️", "📐", "💻"]
+              "emoji": ["🐈‍⬛", "🦏", "🧑‍🤝‍🧑"]
             },
             {
               "titulo": "el codi és teu",
@@ -1142,7 +1142,7 @@
                 "pots fer-lo servir, transformar-lo, continuar-lo o donar-lo a qui vulguis. treballem al nostre repositori i, en entregar, et passem una còpia sencera al teu compte de github, al teu nom.",
                 "nosaltres conservem l'original amb tot l'historial: és el registre de la nostra feina i el que ens permet continuar ensenyant el projecte encara que algun dia la teva web deixi d'estar en línia. aquesta còpia nostra queda publicada, sense domini, en una adreça de meowrhino, per poder enllaçar-la si algun dia el domini caduca o li passa qualsevol cosa a la teva web. també ens quedem com a administradors de la teva còpia, per poder donar-te un cop de mà si ho necessites; ens pots treure aquest accés quan vulguis."
               ],
-              "emoji": ["🔑", "📦", "🗝️"]
+              "emoji": ["🐈‍⬛", "🦏", "🎐"]
             },
             {
               "titulo": "el material",
@@ -1150,7 +1150,7 @@
                 "a la primera reunió fixem la data en què ens passes el material: textos, imatges i una identitat visual mínima (logo, paleta de color, tipografia). si no en tens, es pot pressupostar com a part del projecte.",
                 "fins aquella data treballem sobre un esbós; el disseny final es fa amb el teu material real, no amb farciments, i el mes de feina comença el dia que arriba."
               ],
-              "emoji": ["🖼️", "📷", "📝"]
+              "emoji": ["🐈‍⬛", "🦏", "📦"]
             },
             {
               "titulo": "lliuraments i rondes",
@@ -1158,14 +1158,14 @@
                 "cada projecte inclou 3 lliuraments · 1 ronda de canvis per lliurament: disseny, programació intermèdia i programació final. a cada ronda pots demanar diversos canvis alhora. els que arribin després van a la ronda següent. el que aproves en un lliurament queda tancat: sobre això construïm el següent.",
                 "les rondes de més es cobren per hora."
               ],
-              "emoji": ["🔁", "📬", "✅"]
+              "emoji": ["🐈‍⬛", "🦏", "✉️"]
             },
             {
               "titulo": "el pagament",
               "parrafos": [
                 "en dues parts: una en confirmar el projecte —reserva el mes d'agenda i ens permet començar— i una altra abans del lliurament final, amb la web acabada i abans de publicar-la. el repartiment el tries tu, entre el 40 i el 60 % a cada part."
               ],
-              "emoji": ["💶", "🧾", "🪙"]
+              "emoji": ["🐈‍⬛", "🦏", "💰"]
             },
             {
               "titulo": "domini i allotjament",
@@ -1173,14 +1173,14 @@
                 "el domini el compres tu i queda al teu nom, no al nostre. t'ajudem a triar-lo i a configurar-lo —recomanem cloudflare—, però la titularitat i la renovació anual són teves. si caduca, la web deixa de veure's; els arxius continuen sent teus i es poden tornar a publicar quan vulguis.",
                 "la web se serveix com a arxius estàtics, sense servidor propi ni base de dades, des d'un compte de cloudflare —o github— que també és teu i el pla gratuït del qual cobreix de sobres un projecte d'aquesta mida. l'allotjament no té cost mensual: el domini és l'única despesa recurrent. si el projecte necessita alguna cosa més —una botiga, per exemple—, es pressuposta a part i va igualment als teus comptes."
               ],
-              "emoji": ["🌐", "🏠", "☁️"]
+              "emoji": ["🐈‍⬛", "🦏", "🌐"]
             },
             {
               "titulo": "després del lliurament",
               "parrafos": [
                 "després del lliurament tens dues setmanes per revisar la web amb calma: si falla alguna cosa del que hem entregat, ho arreglem. el pressupost no inclou manteniment, així que després els arranjaments i els canvis nous es cobren per hora. si apareix una fallada que és nostra, escriu-nos i ho mirem."
               ],
-              "emoji": ["🧰", "🔧", "🩹"]
+              "emoji": ["🐈‍⬛", "🦏", "🔧"]
             },
             {
               "titulo": "si el projecte s'atura",
@@ -1189,21 +1189,21 @@
                 "quan confirmes, et guardem un mes d'agenda. si el projecte es queda aturat més de dues setmanes esperant material, aquest forat es perd i cal buscar-ne un altre: reprendre'l costa un 10 % del pressupost.",
                 "pots aturar el projecte quan vulguis: pagues només la part que ja estigui treballada. si més endavant el reprenem, fem un pressupost nou."
               ],
-              "emoji": ["⏳", "📅", "✋"]
+              "emoji": ["🐈‍⬛", "🦏", "📅"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
                 "el projecte pot aparèixer al nostre portfolio i a les nostres xarxes. en acabar la web, et proposem un post conjunt a instagram."
               ],
-              "emoji": ["👀", "🖼️", "✨"]
+              "emoji": ["🐈‍⬛", "🦏", "👀"]
             },
             {
               "titulo": "el nostre compromís",
               "parrafos": [
                 "dissenyar una web que entenguis, que puguis mantenir i que pugui créixer amb tu."
               ],
-              "emoji": ["🤝", "💛", "🌱"]
+              "emoji": ["🐈‍⬛", "🦏", "🤝"]
             }
           ],
           "nota": "acceptar el pressupost significa acceptar aquestes condicions."
@@ -1220,7 +1220,7 @@
             "<strong>reclamació:</strong> si creus que no es respecten els teus drets, pots presentar reclamació davant l'<a href=\"https://www.aepd.es\" target=\"_blank\" rel=\"noopener\">aepd</a>.",
             "<em>última actualització: maig 2026.</em>"
           ],
-          "emoji": ["🔒", "🙈", "🛡️"]
+          "emoji": ["🐈‍⬛", "🦏", "🔒"]
         },
         {
           "label": "finançament",
@@ -1245,7 +1245,7 @@
             }
           ],
           "frase": "Aquesta actuació està impulsada i subvencionada pel Departament d'Empresa i Treball i cofinançada per la Unió Europea mitjançant el Fons Social Europeu Plus.",
-          "emoji": ["🏛️", "💶", "📜"]
+          "emoji": ["🐈‍⬛", "🦏", "🏛️"]
         }
       ]
     }

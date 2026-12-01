@@ -427,9 +427,10 @@ export function crearHeader() {
   document.body.appendChild(controlesEl);
   cerrarAlClicarFuera();
   // Para quien, desde fuera, cambie la lista de modos o quiera poner uno
-  // (`detail.modo`): se aplica entero y la barra se vuelve a pintar.
+  // (`detail.modo`; con `detail.recordar` a false, sin guardarlo): se aplica
+  // entero y la barra se vuelve a pintar.
   document.addEventListener("modos:cambian", (e) => {
-    if (e.detail?.modo) aplicarModo(e.detail.modo);
+    if (e.detail?.modo) aplicarModo(e.detail.modo, e.detail.recordar);
     pintarVecinosHeader();
   });
 }
