@@ -7,7 +7,8 @@
      hacer nada si la v3 ya la pisa (busca el selector en LA V3 primero).
    - MODOS DE COLOR va antes de LA V3 a propósito: `:root` y `[data-tinte]`
      pesan lo mismo, así que una variable que cambie algún tinte no puede ir
-     en el `:root` de la v3 (rompería ada y fósforo).
+     en el `:root` de la v3. Las que nacen allí (`--font-text`,
+     `--fondo-trama`) los modos las cambian con `:root[data-tinte]`.
 
    Fuentes · VARIABLES · TEMA OSCURO · 0 reset · 1 contenedor · 2 celdas
    4 la barra · 5 el mapa de «menú» · 6 bordes de celda · 7 scroll
@@ -65,8 +66,8 @@
   /* Text */
   --text: #000000;
   --text-content: #333333;
-  --text-secondary: #767676;
-  --text-muted: #737373;
+  --text-secondary: #595959;   /* 7:1 sobre blanco (antes #767676, 4,5:1) */
+  --text-muted: #595959;
 
   /* Borders */
   --border: rgba(0, 0, 0, 0.12);
@@ -1391,61 +1392,189 @@ html.js #seo-prerender {
 .proy-indice-landings a { margin-right: 0.3rem; }
 
 /* ============================================
-   MODOS DE COLOR — además de claro y oscuro, cuatro tintes. Cada uno va encima
-   de uno de los dos de siempre (js/theme.js dice cuál) y solo cambia el papel
-   y la tinta; lo demás (sombras, números del buscaminas, logos) lo hereda.
-   Fondos muy claros o muy oscuros a propósito: lo que va con `difference`
-   (barra, controles, marquee) sale del color contrario al fondo, y sobre un
-   tono medio no se leería. `--fusion` es la tinta de esos elementos.
+   MODOS DE COLOR — además de claro y oscuro, cinco tintes y uno secreto
+   (lista de manu, 1 dic 2026; js/controles.js). Cada uno va encima de uno de
+   los dos de siempre y cambia lo suyo; lo demás lo hereda. Tres sirven a
+   alguien: calma (nada se mueve solo), lectura (letra legible y aire, para
+   dislexia) y colores (contraste alto, para baja visión). Los otros son de
+   juego: html, hora y 1990.
+   Las variables van en `:root[data-tinte]` para ganar al `:root` de LA V3,
+   donde nacen `--font-text` y `--fondo-trama`.
+   `--fusion` es la tinta de lo que va con `difference` (barra, controles,
+   marquee): sale del color contrario al fondo, así que solo se lee sobre un
+   fondo muy claro o muy oscuro.
    ============================================ */
-:root { --fusion: #fff; }
+:root { --fusion: #fff; --ojo-inknut: 0.53; }   /* el ojo: lo que mide la x de la Inknut respecto al cuerpo */
 
-/* «ada»: la gama de Frente Amplio tal como la usa su web (frenteamplio.info,
-   nov 2026): fondo bermellón #F03C00, titulares grandes en lima #CAE776, letra
-   pequeña en su negro #18181b y botones lima con letra negra. El lima sobre
-   bermellón da 2,9:1, así que solo va en letra grande; la pequeña es negra
-   (4,5:1). Sobre un tono medio el `difference` no se lee, así que aquí la
-   barra, los controles y el marquee van con su color y sin fusión. */
-[data-tinte="ada"] {
-  --bg: #f03c00;
-  --bg-hover: #dc3700;
-  --text: #18181b;
-  --text-content: #18181b;
-  --text-secondary: #2a0d03;
-  --text-muted: #2a0d03;
-  --border: rgba(24, 24, 27, 0.25);
-  --border-hover: rgba(24, 24, 27, 0.55);
-  --overlay-bg: rgba(240, 60, 0, 0.97);
-  --fusion: #18181b;
+/* Sin fusión: en estos la barra, los controles y el marquee llevan su propio
+   color (el fondo es un tono medio, o `difference` les cambiaría el color). */
+:is([data-tinte="colores"], [data-tinte="html"], [data-tinte="hora"], [data-tinte="noventa"]) :is(.header-topright, .controles, .contacto-portada, body > .welcome-content) { mix-blend-mode: normal; }
+
+/* calma: ni blanco ni negro, fondo liso y los textos que pasan, quietos.
+   shortcut: la fila de webs de la portada la mueve js/fila.js y sigue andando;
+   pararla es tocar ese archivo. */
+:root[data-tinte="calma"] {
+  --bg: #cfd8cd;
+  --bg-hover: #c3cdc1;
+  --text: #27302c;
+  --text-content: #323c37;
+  --text-secondary: #4a554f;
+  --text-muted: #4a554f;
+  --border: rgba(39, 48, 44, 0.16);
+  --border-hover: rgba(39, 48, 44, 0.45);
+  --overlay-bg: rgba(207, 216, 205, 0.97);
+  --fondo-trama: none;
 }
-[data-tinte="ada"] .header-topright,
-[data-tinte="ada"] .controles,
-[data-tinte="ada"] body > .welcome-content { mix-blend-mode: normal; }
-[data-tinte="ada"] .menu-btn:hover { color: #cae776; }
-[data-tinte="ada"] .desplegable > summary { color: var(--text-secondary); }
-[data-tinte="ada"] .desplegable > summary:hover,
-[data-tinte="ada"] .desplegable[open] > summary { color: var(--text); }
-[data-tinte="ada"] .desplegable-opciones { background: #cae776; }
-[data-tinte="ada"] .desplegable-opciones::after { border-top-color: #cae776; }
-[data-tinte="ada"] .desplegable-opciones .menu-btn { color: #18181b; }
-[data-tinte="ada"] .desplegable-opciones .menu-btn:hover { color: #6e1c05; }
-[data-tinte="ada"] body > .welcome-content .welcome-title,
-[data-tinte="ada"] .about-pregunta { color: #cae776; }
-[data-tinte="ada"] body > .welcome-content .welcome-tagline { color: #18181b; }
-[data-tinte="papel"] {
-  --bg: #f3eee2;
-  --bg-hover: #eae3d2;
-  --text: #1d1a16;
-  --text-content: #39342c;
-  --text-secondary: #6f6555;
-  --text-muted: #736958;
-  --border: rgba(29, 26, 22, 0.14);
-  --border-hover: rgba(29, 26, 22, 0.4);
-  --overlay-bg: rgba(243, 238, 226, 0.97);
+[data-tinte="calma"] .marquee-pista { animation-play-state: paused; }
+
+/* lectura: letra de palo del sistema, más aire entre letras, palabras y
+   líneas, y fondo crema liso. El aire es lo que tiene evidencia (dislexia); la
+   letra, menos. `font-size-adjust` la iguala en tamaño a la Inknut, que es
+   muy ancha: sin él todo lo pequeño se quedaba diminuto. */
+:root[data-tinte="lectura"] {
+  --bg: #fbf4d9;
+  --bg-hover: #f3eac4;
+  --text: #1c1c1c;
+  --text-content: #262626;
+  --text-secondary: #5c5848;
+  --text-muted: #5c5848;
+  --border: rgba(28, 28, 28, 0.16);
+  --border-hover: rgba(28, 28, 28, 0.45);
+  --overlay-bg: rgba(251, 244, 217, 0.97);
+  --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fondo-trama: none;
+  --chico: 0.92rem;   /* la de palo es más estrecha que la Inknut: a 0.78rem la barra se quedaba diminuta */
+  font-size-adjust: var(--ojo-inknut);
 }
-/* 1990: el gris de las ventanas de entonces. Es el modo secreto: no está en la
-   lista hasta que ganas al buscaminas (js/controles.js, js/huevos/modo-secreto.js). */
-[data-tinte="noventa"] {
+:root[data-tinte="lectura"] :is(p, li) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
+
+/* colores: contraste alto. Negro, letra blanca y un color por tipo de cosa
+   (títulos, enlaces, dónde estás, controles), todos por encima de 7:1; lo que
+   se pulsa va subrayado. */
+:root[data-tinte="colores"] {
+  --bg: #000000;
+  --bg-hover: #1a1a1a;
+  --text: #ffffff;
+  --text-content: #ffffff;
+  --text-secondary: #ffffff;
+  --text-muted: #ffffff;
+  --border: rgba(255, 255, 255, 0.6);
+  --border-hover: #ffffff;
+  --overlay-bg: #000000;
+  --fusion: #3d9dff;
+  --fondo-trama: none;
+}
+[data-tinte="colores"] a:not(.menu-btn, .control-btn),
+[data-tinte="colores"] .header-topright .menu-btn { color: #3d9dff; text-decoration: underline; text-underline-offset: 0.2em; }
+[data-tinte="colores"] .menu-vecinos [aria-current] { color: #00ffff; }
+[data-tinte="colores"] .desplegable > summary,
+[data-tinte="colores"] .control-btn { color: #ffff00; text-decoration: underline; text-underline-offset: 0.25em; }
+[data-tinte="colores"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular),
+[data-tinte="colores"] body > .welcome-content .welcome-title { color: #40c090; text-decoration: none; }
+[data-tinte="colores"] body > .welcome-content .welcome-tagline { color: #ffffff; text-decoration: none; }
+
+/* html: la web sin estilo, como sale de un navegador. Times, blanco, enlaces
+   azules subrayados y morado donde ya estás. */
+:root[data-tinte="html"] {
+  --bg: #ffffff;
+  --bg-hover: #f2f2f2;
+  --text: #000000;
+  --text-content: #000000;
+  --text-secondary: #444444;
+  --text-muted: #444444;
+  --fusion: #0000ee;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-text: "Times New Roman", Times, serif;
+  --fondo-trama: none;
+  --chico: 0.92rem;
+  font-size-adjust: var(--ojo-inknut);
+}
+[data-tinte="html"] a:not(.menu-btn, .control-btn),
+[data-tinte="html"] .header-topright .menu-btn,
+[data-tinte="html"] .desplegable > summary,
+[data-tinte="html"] .control-btn { color: #0000ee; text-decoration: underline; }
+[data-tinte="html"] .menu-vecinos [aria-current] { color: #551a8b; }
+[data-tinte="html"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular) { font-weight: 700; }
+[data-tinte="html"] body > .welcome-content :is(.welcome-title, .welcome-tagline) { color: #000000; text-decoration: none; }
+[data-tinte="html"] body > .welcome-content .welcome-title { font-weight: 700; }
+
+/* hora: el cielo de la hora de quien mira (`data-hora`, que pone
+   js/controles.js: alba 6–10, dia 10–18, tarde 18–21, noche). El fondo es un
+   degradado de arriba abajo y `--bg` su color medio, para lo que tapa. Sin
+   `data-hora`, el de día. */
+:root[data-tinte="hora"] {
+  --bg: #e6f3ff;
+  --bg-hover: #d6eaff;
+  --text: #0c2340;
+  --text-content: #16304f;
+  --text-secondary: #3f5f85;
+  --text-muted: #3f5f85;
+  --border: rgba(12, 35, 64, 0.18);
+  --border-hover: rgba(12, 35, 64, 0.5);
+  --overlay-bg: rgba(230, 243, 255, 0.97);
+  --fusion: #0c2340;
+  --fondo-trama: linear-gradient(180deg, #cfe8ff, #f6fbff);
+}
+:root[data-tinte="hora"][data-hora="alba"] {
+  --bg: #ffe3d8;
+  --bg-hover: #ffd3c6;
+  --text: #3b1830;
+  --text-content: #45203a;
+  --text-secondary: #7a3f5c;
+  --text-muted: #7a3f5c;
+  --border: rgba(59, 24, 48, 0.18);
+  --border-hover: rgba(59, 24, 48, 0.5);
+  --overlay-bg: rgba(255, 227, 216, 0.97);
+  --fusion: #3b1830;
+  --fondo-trama: linear-gradient(180deg, #ffd9e1, #ffeccf);
+}
+:root[data-tinte="hora"][data-hora="tarde"] {
+  --bg: #ffc79a;
+  --bg-hover: #ffb985;
+  --text: #3a1505;
+  --text-content: #431b08;
+  --text-secondary: #7a3a17;
+  --text-muted: #7a3a17;
+  --border: rgba(58, 21, 5, 0.18);
+  --border-hover: rgba(58, 21, 5, 0.5);
+  --overlay-bg: rgba(255, 199, 154, 0.97);
+  --fusion: #3a1505;
+  --fondo-trama: linear-gradient(180deg, #ffb680 0%, #ffd0a8 55%, #f7b6c9 100%);
+}
+:root[data-tinte="hora"][data-hora="noche"] {
+  --bg: #0c1230;
+  --bg-hover: #161d45;
+  --text: #e8ecff;
+  --text-content: #dfe4ff;
+  --text-secondary: #9aa6d8;
+  --text-muted: #9aa6d8;
+  --border: rgba(232, 236, 255, 0.18);
+  --border-hover: rgba(232, 236, 255, 0.5);
+  --overlay-bg: rgba(12, 18, 48, 0.97);
+  --fusion: #e8ecff;
+  --fondo-trama:
+    radial-gradient(circle at 23% 31%, #e8ecff 0 0.7px, transparent 1.2px) 0 0 / 173px 211px,
+    radial-gradient(circle at 71% 63%, rgba(232, 236, 255, 0.7) 0 0.9px, transparent 1.4px) 0 0 / 257px 189px,
+    radial-gradient(circle at 42% 83%, rgba(232, 236, 255, 0.5) 0 0.6px, transparent 1.1px) 0 0 / 131px 157px,
+    radial-gradient(circle at 87% 12%, #fff 0 1.3px, transparent 2px) 0 0 / 397px 431px,
+    linear-gradient(180deg, #070b1f, #131a3d);
+}
+[data-tinte="hora"] .desplegable > summary,
+[data-tinte="hora"] .control-btn,
+[data-tinte="hora"] .header-topright .menu-btn:hover,
+[data-tinte="hora"] body > .welcome-content .welcome-tagline { color: var(--text-secondary); }
+[data-tinte="hora"] .desplegable > summary:hover,
+[data-tinte="hora"] .control-btn:hover { color: var(--text); }
+
+/* 1990: el gris de las ventanas de entonces y los colores del 1, el 2 y el 3
+   del buscaminas. Es el modo secreto: no está en la lista hasta que ganas
+   (js/controles.js, js/huevos/modo-secreto.js). El reparto imita un tablero
+   fácil (8×8, 8 minas: 68 % de unos, 27 % de doses, 6 % de treses): azul casi
+   todo lo que se pulsa, verde uno de cada cuatro enlaces, rojo solo en grande
+   (el título de la página) y al pasar el ratón, que en letra pequeña no se
+   lee. shortcut: el reparto es fijo; al azar pide JS. */
+:root[data-tinte="noventa"] {
   --bg: #c0c0c0;
   --bg-hover: #b2b2b2;
   --text: #000000;
@@ -1455,46 +1584,26 @@ html.js #seo-prerender {
   --border: rgba(0, 0, 0, 0.3);
   --border-hover: rgba(0, 0, 0, 0.6);
   --overlay-bg: rgba(192, 192, 192, 0.97);
+  --fusion: #0000ff;
 }
-[data-tinte="chicle"] {
-  --bg: #ffd9ea;
-  --bg-hover: #ffc9e0;
-  --text: #3d0a26;
-  --text-content: #55173a;
-  --text-secondary: #93386a;
-  --text-muted: #963b6d;
-  --border: rgba(61, 10, 38, 0.16);
-  --border-hover: rgba(61, 10, 38, 0.45);
-  --overlay-bg: rgba(255, 217, 234, 0.97);
-}
-[data-tinte="cianotipo"] {
-  --bg: #0f2f80;
-  --bg-hover: #173d9b;
-  --text: #eef2ff;
-  --text-content: #dbe3ff;
-  --text-secondary: #a9b8ee;
-  --text-muted: #a3b3ec;
-  --border: rgba(238, 242, 255, 0.18);
-  --border-hover: rgba(238, 242, 255, 0.45);
-  --overlay-bg: rgba(15, 47, 128, 0.97);
-}
-[data-tinte="fosforo"] {
-  --bg: #07130b;
-  --bg-hover: #0d2014;
-  --text: #8dffb0;
-  --text-content: #7ee8a0;
-  --text-secondary: #4fae6c;
-  --text-muted: #4ca968;
-  --border: rgba(141, 255, 176, 0.18);
-  --border-hover: rgba(141, 255, 176, 0.45);
-  --overlay-bg: rgba(7, 19, 11, 0.97);
-  --fusion: #93ffb9;   /* con `difference` sobre este fondo, sale verde y no blanco */
-}
-/* El azul del cianotipo es un tono medio: con `difference`, el blanco salía
-   mostaza. La barra y los controles van con su tinta y sin fusión, como en ada. */
-[data-tinte="cianotipo"] .header-topright,
-[data-tinte="cianotipo"] .controles { mix-blend-mode: normal; --fusion: var(--text); }
-[data-tinte="cianotipo"] .desplegable > summary { color: var(--text-secondary); }
+[data-tinte="noventa"] a:not(.menu-btn, .control-btn),
+[data-tinte="noventa"] .desplegable > summary,
+[data-tinte="noventa"] .control-btn,
+[data-tinte="noventa"] body > .welcome-content .welcome-title { color: #0000ff; }
+[data-tinte="noventa"] a:not(.menu-btn, .control-btn):nth-of-type(4n + 2),
+[data-tinte="noventa"] .menu-vecinos .menu-btn:nth-child(3n),
+[data-tinte="noventa"] .controles > :nth-last-child(2) > summary,
+[data-tinte="noventa"] body > .welcome-content .welcome-title .marquee-pista > span:nth-child(2n) { color: #008000; }
+[data-tinte="noventa"] .about-pregunta,
+[data-tinte="noventa"] .header-topright .menu-btn:hover,
+[data-tinte="noventa"] .control-btn:hover { color: #ff0000; }
+[data-tinte="noventa"] body > .welcome-content .welcome-tagline { color: var(--text-secondary); }
+[data-tinte="noventa"] .bm-casilla[data-n="1"] { color: #0000ff; }
+[data-tinte="noventa"] .bm-casilla[data-n="2"] { color: #008000; }
+[data-tinte="noventa"] .bm-casilla[data-n="3"] { color: #ff0000; }
+[data-tinte="noventa"] .bm-casilla[data-n="4"] { color: #000080; }
+[data-tinte="noventa"] .bm-casilla[data-n="5"] { color: #800000; }
+[data-tinte="noventa"] .bm-casilla[data-n="6"] { color: #008080; }
 
 /* ============================================
    LA V3 (desde el 19 nov 2026) — aire más sobrio.
@@ -1625,8 +1734,6 @@ html.js #seo-prerender {
 .menu-abierto .controles { z-index: calc(var(--z-modal) + 1); }
 .control-btn { color: #999; }
 .control-btn:hover { color: var(--fusion); }
-[data-tinte="ada"] .control-btn { color: var(--text-secondary); }
-[data-tinte="ada"] .control-btn:hover { color: var(--text); }
 
 .constelacion {
   position: relative;
@@ -1995,7 +2102,7 @@ body > .welcome-content .welcome-tagline { color: #999; font-size: clamp(0.9rem,
 
 /* El contacto de la portada (pages.js, renderWelcome): abajo a la izquierda,
    frente a los controles y como ellos (su letra, su gris, su `difference`, y
-   sin fusión en ada y cianotipo). El enlace va dentro de una caja y no es él
+   sin fusión en los modos que la quitan: ver MODOS DE COLOR). El enlace va dentro de una caja y no es él
    el fijo: en pantallas táctiles .menu-btn pasa a `position: relative` para
    crecer su zona de toque. En un ordenador, el correo; en un móvil, la
    palabra, que el correo no cabe al lado de modo() e idioma(). */
@@ -2017,10 +2124,6 @@ body:has(.celda.welcome.activa) > .contacto-portada { opacity: 1; visibility: vi
   .contacto-correo { display: none; }
   .contacto-palabra { display: inline; }
 }
-[data-tinte="ada"] .contacto-portada,
-[data-tinte="cianotipo"] .contacto-portada { mix-blend-mode: normal; --fusion: var(--text); }
-[data-tinte="cianotipo"] .contacto-portada .control-btn { color: var(--text-secondary); }
-[data-tinte="cianotipo"] .contacto-portada .control-btn:hover { color: var(--text); }
 @media (max-width: 768px) {
   .celda.welcome { --wp-ancho: 80dvw; --wp-juego: 14dvh; }   /* 80 × 1,15 cabe de ancho; en alto sobra sitio para el zigzag */
   body > .welcome-content { bottom: 10dvh; }

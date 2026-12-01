@@ -36,7 +36,7 @@ import {
 import { slugify, RUTA_CELDAS } from "./js/rutas.js";
 import { renderArchivePrerenderHTML } from "./js/archive-pages.js";
 import { renderLandingHTML } from "./js/landing-template.js";
-import { MODOS, NOMBRES_MODO, BARRA, etiquetaMenu, etiquetaModo, etiquetaIdioma, textosZoom } from "./js/controles.js";
+import { MODOS, NOMBRES_MODO, franjaHora, BARRA, etiquetaMenu, etiquetaModo, etiquetaIdioma, textosZoom } from "./js/controles.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 // Cada servidor de desarrollo puede escribir en su propia carpeta
@@ -201,6 +201,10 @@ const rutaCeldaEn = (celda) => (i) => RUTA_CELDAS[i.code]?.[celda];
 const rutaFichaEn = (slug) => (i) => `${i.proyBase}/${slug}`;
 const rutaLandingEn = (landing) => (i) => pick(landing.ruta, i.code);
 
+// Los tintes que existen: uno guardado de antes (papel, fósforo…) se ignora y
+// la página se queda en su claro u oscuro.
+const TINTES = Object.values(MODOS).map(m => m.tinte).filter(Boolean);
+
 /**
  * El tema antes del primer pintado, para que no destelle: el que se eligió y,
  * si no hay ninguno, el del sistema. El archive va oscuro salvo que el sistema
@@ -215,7 +219,13 @@ function scriptTemaHTML({ oscuroPorDefecto = false, marcarJS = false } = {}) {
     (function() {
       var t = null, c = null;
       try { t = localStorage.getItem("meowrhino-theme"); c = localStorage.getItem("meowrhino-tinte"); } catch (e) {}
+      if (c && ${JSON.stringify(TINTES)}.indexOf(c) < 0) c = null;
       ${sinElegir}
+      if (c === "hora") {
+        var f = (${franjaHora})();
+        document.documentElement.setAttribute("data-hora", f);
+        t = f === "noche" ? "dark" : "light";
+      }
       if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
       if (c) document.documentElement.setAttribute("data-tinte", c);${marcarJS ? `
       document.documentElement.classList.add("js");` : ""}

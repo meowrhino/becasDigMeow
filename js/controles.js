@@ -11,29 +11,39 @@
 // se ejecuta al llamarlo.
 
 /**
- * Los modos de color. Los dos de siempre son el tema (`data-theme`); los
- * demás son un tinte (`data-tinte`, sus colores están en style.css) puesto
- * encima de uno de los dos, del que heredan lo que no cambian.
+ * Los modos de color (lista de manu, 1 dic 2026). Los dos de siempre son el
+ * tema (`data-theme`); los demás son un tinte (`data-tinte`, lo suyo está en
+ * style.css) puesto encima de uno de los dos, del que heredan lo que no
+ * cambian. Cada tinte sirve para algo: calma (nada se mueve), lectura (letra
+ * legible y aire), colores (contraste alto), html (la web sin estilo) y hora
+ * (el cielo de la hora de quien mira). La clave es también el `data-tinte`.
  */
 export const MODOS = {
-  claro:     { base: "light" },
-  oscuro:    { base: "dark" },
-  papel:     { base: "light", tinte: "papel" },
-  chicle:    { base: "light", tinte: "chicle" },
-  cianotipo: { base: "dark",  tinte: "cianotipo" },
-  fosforo:   { base: "dark",  tinte: "fosforo" },
-  ada:       { base: "light", tinte: "ada" },
+  claro:   { base: "light" },
+  oscuro:  { base: "dark" },
+  calma:   { base: "light", tinte: "calma" },
+  lectura: { base: "light", tinte: "lectura" },
+  colores: { base: "dark",  tinte: "colores" },
+  html:    { base: "light", tinte: "html" },
+  hora:    { base: "light", tinte: "hora" },   // de noche cuelga del oscuro: ver ponerModo
   // Secreto: no sale en la lista hasta que ganas al buscaminas (js/huevos/modo-secreto.js).
-  noventa:   { base: "light", tinte: "noventa", secreto: true },
+  noventa: { base: "light", tinte: "noventa", secreto: true },
 };
 
-// El modo `ada` se llama «fa» desde el 30 nov 2026 (manu); por dentro sigue
-// siendo `ada` (data-tinte, style.css y lo que cada visitante tenga guardado).
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", papel: "papel", chicle: "chicle", cianotipo: "cianotipo", fosforo: "fósforo", ada: "fa", noventa: "1990" },
-  en:  { claro: "light", oscuro: "dark",   papel: "paper", chicle: "bubblegum", cianotipo: "cyanotype", fosforo: "phosphor", ada: "fa", noventa: "1990" },
-  cat: { claro: "clar",  oscuro: "fosc",   papel: "paper", chicle: "xiclet", cianotipo: "cianotip", fosforo: "fòsfor", ada: "fa", noventa: "1990" },
+  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", lectura: "lectura", colores: "colores", html: "html", hora: "hora", noventa: "1990" },
+  en:  { claro: "light", oscuro: "dark",   calma: "calm",  lectura: "reading", colores: "colours", html: "html", hora: "hour", noventa: "1990" },
+  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", lectura: "lectura", colores: "colors",  html: "html", hora: "hora", noventa: "1990" },
 };
+
+/**
+ * El tramo del día del modo `hora` (`data-hora`, style.css). Sin imports ni
+ * nada de fuera: build-seo.js la mete tal cual en el script de arranque.
+ * shortcut: cambia de golpe y solo al cargar o al elegir el modo; un fundido
+ * entre tramos, el día que se pida.
+ */
+export const franjaHora = (h = new Date().getHours()) =>
+  h >= 6 && h < 10 ? "alba" : h >= 10 && h < 18 ? "dia" : h >= 18 && h < 21 ? "tarde" : "noche";
 
 /**
  * La barra de arriba, la misma en todas las páginas (manu, 30 nov 2026): la
@@ -47,7 +57,7 @@ export const BARRA = [{ nombre: "welcome", texto: "meowrhino", soloAncho: true }
 export const etiquetaMenu = (lang) => (lang === "en" ? "menu" : "menú");
 
 /** Los pasos de `zoom(…)`, en %. La letra la escala `--zoom` (style.css). */
-export const ZOOMS = [85, 100, 115, 130];
+export const ZOOMS = [85, 100, 115, 130, 160, 200];   // hasta el 200 % que pide WCAG 1.4.4
 
 // Las etiquetas. `lang` puede venir como código de data.json ("cat") o de
 // <html lang> ("ca"): solo importa si es "es" o "en".
@@ -63,15 +73,20 @@ const TINTE = "meowrhino-tinte";
 /** El modo que se está viendo. */
 export function modoActual() {
   const raiz = document.documentElement;
-  return raiz.dataset.tinte || (raiz.getAttribute("data-theme") === "dark" ? "oscuro" : "claro");
+  // Un tinte que ya no existe (guardado de antes) cuenta como su claro u oscuro.
+  return MODOS[raiz.dataset.tinte]?.tinte || (raiz.getAttribute("data-theme") === "dark" ? "oscuro" : "claro");
 }
 
 /** Pone un modo y lo recuerda: su tinte, si lo tiene, y el tema del que cuelga. */
 export function ponerModo(modo) {
   const raiz = document.documentElement;
-  const { base, tinte } = MODOS[modo] || MODOS.claro;
+  let { base, tinte } = MODOS[modo] || MODOS.claro;
   if (tinte) raiz.dataset.tinte = tinte;
   else delete raiz.dataset.tinte;
+  if (tinte === "hora") {
+    raiz.dataset.hora = franjaHora();
+    if (raiz.dataset.hora === "noche") base = "dark";
+  }
   raiz.setAttribute("data-theme", base);
   try {
     if (tinte) localStorage.setItem(TINTE, tinte);
