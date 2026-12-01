@@ -57,9 +57,9 @@
         "cat": "condicions, privacitat i finançament — meowrhino studio"
       },
       "description": {
-        "es": "la letra pequeña del estudio: condiciones de contratación, política de privacidad y cookies, y la financiación pública de este proyecto.",
-        "en": "the studio's small print: terms of engagement, privacy and cookie policy, and the public funding behind this project.",
-        "cat": "la lletra petita de l'estudi: condicions de contractació, política de privacitat i galetes, i el finançament públic d'aquest projecte."
+        "es": "las condiciones de contratación del estudio, la política de privacidad y cookies, y la financiación pública de este proyecto.",
+        "en": "the studio's terms of engagement, its privacy and cookie policy, and the public funding behind this project.",
+        "cat": "les condicions de contractació de l'estudi, la política de privacitat i galetes, i el finançament públic d'aquest projecte."
       }
     },
     "links": {
@@ -545,12 +545,12 @@
         "titular": "algunas cosas importantes",
         "parrafos": [
           "el proyecto dura aproximadamente un mes desde que recibimos todo el material. el diseño final se hace con tus textos y tus imágenes, no con rellenos.",
-          "3 entregas · 1 ronda de cambios por entrega. cada ronda admite varios cambios; una vez enviada, lo que venga después pasa a la siguiente.",
+          "3 entregas · 1 ronda de cambios por entrega. en cada ronda puedes pedir varios cambios a la vez. los que lleguen después van a la ronda siguiente.",
           "el pago va en dos partes: una al confirmar el proyecto y otra antes de la entrega final. entre el 40 y el 60% en cada una, como te vaya mejor. la primera reserva tu mes en la agenda; la segunda se hace con la web terminada, antes de publicarla.",
-          "2 semanas de garantía después de la entrega: si algo falla, lo arreglamos.",
-          "si, una vez confirmado, el proyecto se queda parado más de dos semanas esperando material, retomarlo cuesta un 10% más: te habíamos guardado un mes de agenda y tenemos que volver a hacerte sitio."
+          "cuando confirmas, te guardamos un mes de agenda. si el proyecto se queda parado más de dos semanas esperando material, ese hueco se pierde y hay que buscar otro: retomarlo cuesta un 10% más.",
+          "2 semanas después de la entrega para revisar la web con calma: si falla algo de lo que hemos entregado, lo arreglamos."
         ],
-        "enlace": "la letra pequeña completa está en condiciones",
+        "enlace": "todo esto, con más detalle, en condiciones",
         "emoji": ["📌", "📅", "💶"]
       }
     },
@@ -605,12 +605,12 @@
         "titular": "a few things worth knowing",
         "parrafos": [
           "the project takes roughly a month from the day we receive all the material. the final design is made with your texts and your images, not with placeholders.",
-          "3 deliveries · 1 round of changes per delivery. each round can hold several changes; once it is sent, whatever comes next goes to the following one.",
+          "3 deliveries · 1 round of changes per delivery. in each round you can ask for several changes at once. any that arrive later go into the next round.",
           "payment comes in two parts: one when the project is confirmed and one before the final delivery. between 40 and 60% each, whichever suits you. the first reserves your month in our calendar; the second happens once the website is finished, before it goes live.",
-          "2 weeks of warranty after delivery: if something breaks, we fix it.",
-          "if, once confirmed, the project sits still for more than two weeks waiting for material, picking it up again costs 10% more: we had set aside a month of our calendar and we have to make room for you again."
+          "when you confirm, we set aside a month of our calendar for you. if the project sits still for more than two weeks waiting for material, that slot is lost and we have to find another: picking it up again costs 10% more.",
+          "2 weeks after delivery to check the website in your own time: if anything we delivered breaks, we fix it."
         ],
-        "enlace": "the full small print is in terms",
+        "enlace": "all of this, in more detail, in terms",
         "emoji": ["📌", "📅", "💶"]
       }
     },
@@ -665,12 +665,12 @@
         "titular": "algunes coses importants",
         "parrafos": [
           "el projecte dura aproximadament un mes des que rebem tot el material. el disseny final es fa amb els teus textos i les teves imatges, no amb farciments.",
-          "3 lliuraments · 1 ronda de canvis per lliurament. cada ronda admet diversos canvis; un cop enviada, el que vingui després passa a la següent.",
+          "3 lliuraments · 1 ronda de canvis per lliurament. a cada ronda pots demanar diversos canvis alhora. els que arribin després van a la ronda següent.",
           "el pagament va en dues parts: una en confirmar el projecte i una altra abans del lliurament final. entre el 40 i el 60% a cadascuna, com et vagi millor. la primera reserva el teu mes a l'agenda; la segona es fa amb la web acabada, abans de publicar-la.",
-          "2 setmanes de garantia després del lliurament: si alguna cosa falla, l'arreglem.",
-          "si, un cop confirmat, el projecte es queda aturat més de dues setmanes esperant material, reprendre'l costa un 10% més: t'havíem guardat un mes d'agenda i hem de tornar a fer-te lloc."
+          "quan confirmes, et guardem un mes d'agenda. si el projecte es queda aturat més de dues setmanes esperant material, aquest forat es perd i cal buscar-ne un altre: reprendre'l costa un 10% més.",
+          "2 setmanes després del lliurament per revisar la web amb calma: si falla alguna cosa del que hem entregat, ho arreglem."
         ],
-        "enlace": "la lletra petita completa és a condicions",
+        "enlace": "tot això, amb més detall, a condicions",
         "emoji": ["📌", "📅", "💶"]
       }
     }
@@ -903,8 +903,8 @@
             {
               "titulo": "entregas y rondas",
               "parrafos": [
-                "cada proyecto incluye 3 entregas · 1 ronda de cambios por entrega: diseño, programación intermedia y programación final. cada ronda puede incluir varios cambios, pero una vez enviada, los siguientes pertenecen a la siguiente ronda. lo aprobado en una entrega no se reabre en la siguiente.",
-                "las rondas extra se cobran por hora."
+                "cada proyecto incluye 3 entregas · 1 ronda de cambios por entrega: diseño, programación intermedia y programación final. en cada ronda puedes pedir varios cambios a la vez. los que lleguen después van a la ronda siguiente. lo que apruebas en una entrega queda cerrado: sobre eso construimos la siguiente.",
+                "las rondas de más se cobran por hora."
               ],
               "emoji": ["🔁", "📬", "✅"]
             },
@@ -926,23 +926,23 @@
             {
               "titulo": "después de la entrega",
               "parrafos": [
-                "tienes dos semanas de garantía: si algo de lo que hemos entregado falla, lo arreglamos. pasado ese plazo —o si el fallo viene de un cambio tuyo al editar la web— el arreglo se cobra por hora, como cualquier cambio nuevo."
+                "después de la entrega tienes dos semanas para revisar la web con calma: si falla algo de lo que hemos entregado, lo arreglamos. el presupuesto no incluye mantenimiento, así que después los arreglos y los cambios nuevos se cobran por hora. si aparece un fallo que es nuestro, escríbenos y lo vemos."
               ],
               "emoji": ["🧰", "🔧", "🩹"]
             },
             {
-              "titulo": "plazos y cancelación",
+              "titulo": "si el proyecto se para",
               "parrafos": [
                 "la primera reunión es gratuita, y la segunda también si llega con tu material en la fecha que fijamos.",
-                "si, una vez confirmado el proyecto, se queda parado más de dos semanas esperando material, retomarlo cuesta un 10 % del presupuesto: te habíamos guardado el mes y tenemos que volver a hacerte sitio.",
-                "puedes parar el proyecto cuando quieras abonando la parte proporcional de lo trabajado; si se retoma más adelante, se abre un nuevo presupuesto."
+                "cuando confirmas, te guardamos un mes de agenda. si el proyecto se queda parado más de dos semanas esperando material, ese hueco se pierde y hay que buscar otro: retomarlo cuesta un 10 % del presupuesto.",
+                "puedes parar el proyecto cuando quieras: pagas solo la parte que ya esté trabajada. si más adelante lo retomamos, hacemos un presupuesto nuevo."
               ],
               "emoji": ["⏳", "📅", "✋"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
-                "nos reservamos la posibilidad de publicar el proyecto en nuestro portfolio y redes. al terminar la web, te proponemos un post conjunto en instagram."
+                "el proyecto puede aparecer en nuestro portfolio y en nuestras redes. al terminar la web, te proponemos un post conjunto en instagram."
               ],
               "emoji": ["👀", "🖼️", "✨"]
             },
@@ -1029,7 +1029,7 @@
             {
               "titulo": "deliveries and rounds",
               "parrafos": [
-                "each project includes 3 deliveries · 1 round of changes per delivery: design, mid-stage development and final development. each round may include several changes, but once it is sent, the next ones belong to the following round. what is approved in one delivery is not reopened in the next.",
+                "each project includes 3 deliveries · 1 round of changes per delivery: design, mid-stage development and final development. in each round you can ask for several changes at once. any that arrive later go into the next round. what you approve in one delivery is settled: we build the next one on it.",
                 "extra rounds are charged by the hour."
               ],
               "emoji": ["🔁", "📬", "✅"]
@@ -1052,23 +1052,23 @@
             {
               "titulo": "after delivery",
               "parrafos": [
-                "you have two weeks of warranty: if anything we delivered breaks, we fix it. after that —or if the problem comes from a change you made while editing the website— the fix is charged by the hour, like any new change."
+                "after delivery you have two weeks to check the website in your own time: if anything we delivered breaks, we fix it. the quote doesn't include maintenance, so after that fixes and new changes are charged by the hour. if a fault turns up that is ours, write to us and we'll look at it."
               ],
               "emoji": ["🧰", "🔧", "🩹"]
             },
             {
-              "titulo": "deadlines and cancellation",
+              "titulo": "if the project stops",
               "parrafos": [
                 "the first meeting is free, and so is the second one if it comes with your material on the date we set.",
-                "if, once the project is confirmed, it sits still for more than two weeks waiting for material, picking it up again costs 10 % of the budget: we had set aside the month and we have to make room for you again.",
-                "you can stop the project at any time by paying the proportional part of the work done; if it is picked up later, a new budget is opened."
+                "when you confirm, we set aside a month of our calendar for you. if the project sits still for more than two weeks waiting for material, that slot is lost and we have to find another: picking it up again costs 10 % of the budget.",
+                "you can stop the project whenever you like: you pay only for the part already done. if we pick it up again later, we make a new quote."
               ],
               "emoji": ["⏳", "📅", "✋"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
-                "we reserve the right to publish the project in our portfolio and social media. once the website is finished, we propose a joint post on instagram."
+                "the project may appear in our portfolio and on our social media. once the website is finished, we propose a joint post on instagram."
               ],
               "emoji": ["👀", "🖼️", "✨"]
             },
@@ -1155,8 +1155,8 @@
             {
               "titulo": "lliuraments i rondes",
               "parrafos": [
-                "cada projecte inclou 3 lliuraments · 1 ronda de canvis per lliurament: disseny, programació intermèdia i programació final. cada ronda pot incloure diversos canvis, però un cop enviada, els següents pertanyen a la ronda següent. el que s'aprova en un lliurament no es reobre en el següent.",
-                "les rondes extra es cobren per hora."
+                "cada projecte inclou 3 lliuraments · 1 ronda de canvis per lliurament: disseny, programació intermèdia i programació final. a cada ronda pots demanar diversos canvis alhora. els que arribin després van a la ronda següent. el que aproves en un lliurament queda tancat: sobre això construïm el següent.",
+                "les rondes de més es cobren per hora."
               ],
               "emoji": ["🔁", "📬", "✅"]
             },
@@ -1178,23 +1178,23 @@
             {
               "titulo": "després del lliurament",
               "parrafos": [
-                "tens dues setmanes de garantia: si alguna cosa del que hem entregat falla, ho arreglem. passat aquest termini —o si la fallada ve d'un canvi teu en editar la web— l'arranjament es cobra per hora, com qualsevol canvi nou."
+                "després del lliurament tens dues setmanes per revisar la web amb calma: si falla alguna cosa del que hem entregat, ho arreglem. el pressupost no inclou manteniment, així que després els arranjaments i els canvis nous es cobren per hora. si apareix una fallada que és nostra, escriu-nos i ho mirem."
               ],
               "emoji": ["🧰", "🔧", "🩹"]
             },
             {
-              "titulo": "terminis i cancel·lació",
+              "titulo": "si el projecte s'atura",
               "parrafos": [
                 "la primera reunió és gratuïta, i la segona també si arriba amb el teu material en la data que fixem.",
-                "si, un cop confirmat el projecte, es queda aturat més de dues setmanes esperant material, reprendre'l costa un 10 % del pressupost: t'havíem guardat el mes i hem de tornar a fer-te lloc.",
-                "pots aturar el projecte quan vulguis abonant la part proporcional del que s'ha treballat; si es reprèn més endavant, s'obre un nou pressupost."
+                "quan confirmes, et guardem un mes d'agenda. si el projecte es queda aturat més de dues setmanes esperant material, aquest forat es perd i cal buscar-ne un altre: reprendre'l costa un 10 % del pressupost.",
+                "pots aturar el projecte quan vulguis: pagues només la part que ja estigui treballada. si més endavant el reprenem, fem un pressupost nou."
               ],
               "emoji": ["⏳", "📅", "✋"]
             },
             {
               "titulo": "portfolio",
               "parrafos": [
-                "ens reservem la possibilitat de publicar el projecte al nostre portfolio i xarxes. en acabar la web, et proposem un post conjunt a instagram."
+                "el projecte pot aparèixer al nostre portfolio i a les nostres xarxes. en acabar la web, et proposem un post conjunt a instagram."
               ],
               "emoji": ["👀", "🖼️", "✨"]
             },
