@@ -213,7 +213,10 @@ renderizarContenido().then(() => {
     const t = zoneLabels[nombre];
     return t ? (t[currentLang] ?? t.es ?? nombre) : nombre;
   });
-  actualizarVista();
+  // Sin empujar historial: es la página a la que se ha llegado. Entrando con
+  // hash (`/#menu` desde una ficha, un `/#portfolio` de fuera) empujaba una
+  // entrada de más y el primer «atrás» no hacía nada.
+  actualizarVista({ historial: false });
   if (llegaAlMenu) abrirMinimapExpandido();
 });
 

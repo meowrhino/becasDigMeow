@@ -213,10 +213,10 @@ function scriptTemaHTML({ oscuroPorDefecto = false, marcarJS = false } = {}) {
     : `if (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";`;
   return `  <script>
     (function() {
-      var t = localStorage.getItem("meowrhino-theme");
+      var t = null, c = null;
+      try { t = localStorage.getItem("meowrhino-theme"); c = localStorage.getItem("meowrhino-tinte"); } catch (e) {}
       ${sinElegir}
       if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      var c = localStorage.getItem("meowrhino-tinte");
       if (c) document.documentElement.setAttribute("data-tinte", c);${marcarJS ? `
       document.documentElement.classList.add("js");` : ""}
     })();
@@ -627,11 +627,6 @@ function pagina404() {
 /** Página de un proyecto, en un idioma. */
 function paginaProyecto({ proyecto, seo }, idioma, vecinos = {}) {
   const rutas = {
-    // La vuelta de una ficha es la REJILLA del portfolio: estas páginas son
-    // puro visual y salir de ellas a una lista de nombres era caer en seco.
-    // Desde que la celda tiene ruta, /portfolio ES la rejilla.
-    indice: idioma.proyBase,
-    home: idioma.path,
     // El selector de idioma de ESTA ficha: las mismas tres URLs que ya declara
     // el hreflang, pero clicables. La etiqueta es el código corto porque es lo
     // que usa la home ("es en cat") y así las dos pantallas se leen igual.
@@ -694,7 +689,7 @@ function fichasDeLanding(landing, fichas) {
     const f = porNombre.get(nombre);
     if (!f) {
       throw new Error(`landings.json (${landing.id}) habla de "${nombre}", que no ` +
-        `existe en data.json. Los nombres tienen que coincidir exactamente.`);
+        `existe en proyectos.json. Los nombres tienen que coincidir exactamente.`);
     }
     return f;
   });
@@ -716,7 +711,6 @@ function paginaLanding({ landing, url }, idioma, fichas, landingsDoc) {
   const description = pick(landing.description, idioma.code);
   const rutas = {
     portfolio: idioma.proyBase,
-    home: idioma.path,
     idiomas: IDIOMAS.map(i => ({
       etiqueta: i.code, htmlLang: i.htmlLang,
       href: pick(landing.ruta, i.code), activo: i.code === idioma.code,

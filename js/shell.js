@@ -20,6 +20,7 @@ export function setupKeyboardNav({ getOverlayEl, cerrarMinimapExpandido, irHacia
         return;
       }
     }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;   // con modificador son del navegador (Alt+← es «atrás»)
     const paso = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
     if (paso) irHacia(...paso);
   });

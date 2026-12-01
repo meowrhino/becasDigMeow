@@ -338,7 +338,7 @@ export function condicionesHTML(data, lang) {
     return `
       <div class="easy-legal-bloque">
         <h2 class="easy-h">${esc(sec.label)}</h2>
-        ${(sec.apartados || []).map(a => `<h3 class="easy-h">${esc(a.titulo)}</h3>${a.parrafos.map(t => `<p>${t}</p>`).join("")}`).join("")}
+        ${(sec.apartados || []).map(a => `<h3 class="easy-h">${esc(a.titulo)}</h3>${(a.parrafos || []).map(t => `<p>${t}</p>`).join("")}`).join("")}
         ${(sec.parrafos || []).map(t => `<p>${t}</p>`).join("")}
         ${sec.nota ? `<p class="easy-legal-nota">${esc(sec.nota)}</p>` : ""}
       </div>`;

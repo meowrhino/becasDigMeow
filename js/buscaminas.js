@@ -251,6 +251,9 @@ class Tablero {
 
   /** 'nada' | 'mina' | 'gana' | 'sigue' */
   abrir(x, y) {
+    // Una casilla con bandera no se abre: y sin esto, pulsarla en la primera
+    // jugada repartía las minas y la siguiente ya no era segura.
+    if (this.casillas[y][x].bandera) return "nada";
     if (this.primera) { this.sembrar(x, y); this.primera = false; }
 
     const c = this.casillas[y][x];

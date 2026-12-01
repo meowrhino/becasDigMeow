@@ -652,6 +652,16 @@ p, h1, h2, h3 {
     align-items: flex-start;
   }
 }
+/* En un teléfono ni a la izquierda caben: desde que la barra es la de toda la
+   web (cuatro palabras), pisaba «minas» y «tiempo». Bajan a su propia línea,
+   debajo de la barra; y en las pantallas más estrechas (320 px) los niveles
+   suben a la suya, encima de los controles (1 dic 2026). */
+@media (max-width: 480px) {
+  .celda.buscaminas > .nav-slot.top { top: calc(var(--barra) + 2.1rem); }
+}
+@media (max-width: 340px) {
+  .celda.buscaminas > .nav-slot.bottom { bottom: calc(var(--barra) + 2.1rem); }
+}
 
 /* --- el final de la partida --- */
 
@@ -2084,6 +2094,17 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
 @media (prefers-reduced-motion: reduce) {
   .entrando .fondo, .entrando .welcome-content, .entrando .wp-escena,
   .entrando .scroll-wrapper, .entrando .header-topright { animation: none !important; }
+}
+
+/* --- Pantallas muy estrechas (320 px): la barra no cabe en una línea al lado
+   del emoji de las páginas de texto, así que el emoji no sale; y los tres
+   controles en inglés («zoom(100%) mode(light) language(en)») se salían 4 px
+   por la izquierda, así que van más juntos. Aquí al final, para pisar las
+   reglas de móvil de más arriba. --- */
+@media (max-width: 340px) {
+  .bloque-emoji { display: none; }
+  body:has(.celda.activa .bloque-emoji.visible) .header-topright { max-width: calc(100dvw - 2 * var(--margen)); }
+  .controles { gap: 1em; }
 }
 
 /* --- En pantallas táctiles, los enlaces pequeños (la barra, los controles, los

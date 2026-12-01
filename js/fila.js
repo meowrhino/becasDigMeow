@@ -30,9 +30,8 @@ export function filaHTML(n, pieza) {
  * @param {() => boolean} [o.activa] — si se está viendo (la portada es una celda)
  * @param {boolean} [o.rueda] — la rueda vertical mueve la fila; no en una página
  *   con scroll, donde atraparía la rueda al pasar por encima
- * @param {number} [o.velocidad] — px por segundo cuando avanza sola (30 en la portada)
  */
-export function montarFila(pista, { activa = () => true, rueda = true, velocidad = 30 } = {}) {
+export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   const webs = [...pista.querySelectorAll(".wp")];
   const n = webs.length / 3;
   if (!n) return;
@@ -75,9 +74,14 @@ export function montarFila(pista, { activa = () => true, rueda = true, velocidad
   let tocada = 0, antes = 0;
   ["wheel", "pointerdown", "touchstart", "keydown"].forEach(t =>
     pista.addEventListener(t, () => { tocada = performance.now(); }, { passive: true }));
-  // La ola: las webs que pasan bajo el ratón (o el dedo) se levantan, crecen y
-  // se encienden, y al irte se quedan bailando un poco: un muelle por web, con
-  // poco freno. La del centro no pasa de su 1,15; las demás crecen hasta ahí.
+  // La ola: las webs que pasan bajo el ratón (o el dedo) se levantan un poco,
+  // crecen y se encienden, y al irte vuelven a su sitio. Un muelle por web,
+  // frenado del todo (FRENO 1: llega y se queda, sin pasarse ni bailar) y con
+  // poca subida, para que la web no se escape de debajo del ratón: con poco
+  // freno y subiendo un 16 % rebotaba y costaba acertarle (manu, 1 dic 2026).
+  // La del centro no pasa de su 1,15; las demás crecen hasta ahí.
+  const SUBE = 0.06;    // cuánto se levanta la que está bajo el ratón, en altos de la fila
+  const FRENO = 1;      // 1 = sin rebote; menos de 1, rebota
   let hx = null;   // dónde está el ratón, en px de la pantalla
   pista.addEventListener("pointermove", (e) => { hx = e.clientX; }, { passive: true });
   pista.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hx = null; });
@@ -97,8 +101,8 @@ export function montarFila(pista, { activa = () => true, rueda = true, velocidad
       if (quieta && (hx == null || Math.abs(cx - hx) > ancho * 1.5)) return;
       const g = hx == null ? 0 : Math.exp(-(((cx - hx) / (ancho * 0.55)) ** 2));
       const base = a.classList.contains("visible") ? 1.15 : 0.78;
-      [o.y, o.vy] = muelle(o.y, o.vy, -g * alto * 0.16, 70, 0.22, dt);
-      [o.s, o.vs] = muelle(o.s, o.vs, Math.max(base, 0.78 + g * 0.37) / base, 220, 0.5, dt);
+      [o.y, o.vy] = muelle(o.y, o.vy, -g * alto * SUBE, 140, FRENO, dt);
+      [o.s, o.vs] = muelle(o.s, o.vs, Math.max(base, 0.78 + g * 0.37) / base, 220, FRENO, dt);
       if (!g && Math.abs(o.y) < 0.2 && Math.abs(o.vy) < 0.2 && Math.abs(o.s - 1) < 0.002 && Math.abs(o.vs) < 0.002) {
         o.y = o.vy = o.vs = 0; o.s = 1;
       }
@@ -152,7 +156,7 @@ export function montarFila(pista, { activa = () => true, rueda = true, velocidad
     sonar(t);
     if (copia && t - tocada > 3000 && viva() && !esperar) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
-      pos += dt * velocidad / 1000;
+      pos += dt * 0.03;   // 30 px por segundo
       pista.scrollLeft = pos;
     }
     if (copia && activa()) mecer(Math.min(0.033, dt / 1000));

@@ -679,7 +679,7 @@ export function bordeCelda(celda, pos) {
 /** Coloca el lienzo en la celda `nombre`. Devuelve si la encontró. */
 function irACeldaLlamada(nombre) {
   for (const [key, n] of Object.entries(NOMBRES_CELDAS)) {
-    if (n === nombre) {
+    if (n.toLowerCase() === String(nombre).toLowerCase()) {   // el hash llega en minúsculas; hay celdas con mayúsculas (WIP, en el archive)
       const [y, x] = key.split("_").map(Number);
       setPosicion(y, x);
       return true;
@@ -711,7 +711,7 @@ function actualizarURL(historial = true) {
   }
 
   const nuevoHash = nombre ? `#${nombre}` : "#";
-  history.replaceState(null, "", nuevoHash || window.location.pathname);
+  history.replaceState(null, "", nuevoHash);
 }
 
 

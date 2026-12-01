@@ -2,7 +2,7 @@
 // PORTFOLIO — Grid de proyectos con crossfade
 // ============================================
 
-import { currentLang, obtenerDatos } from "./data.js";
+import { currentLang } from "./data.js";
 import { controlesDeCelda } from "./navigation.js";
 import { etiquetaVista } from "./controles.js";
 import { slugify } from "./proyecto-template.js";
