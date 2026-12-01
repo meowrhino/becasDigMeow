@@ -136,12 +136,17 @@ export function renderProyectoHTML(proyecto, seo, lang = "es", rutas = {}, medir
         </div>` : ""}
       </div>`;
 
+  // Dos datos encima del nombre, el año y qué tipo de web es (manu, 30 nov
+  // 2026: «un poquito más de info»). El sector no: ya lo dice el resumen.
+  const datos = [proyecto["año"], pickLang(proyecto.tipo, lang)].filter(Boolean).join(" · ");
+
   // La misma maqueta que el about (about-content): el nombre grande desde el
   // margen, el resumen y el texto debajo, en una sola columna. La barra (la de toda la web, modo e
   // idioma) la pone el esqueleto de la página, en build-seo.js.
   return `
     <article class="proy proy-ficha about-content">
-      <div class="proy-cabecera">
+      <div class="proy-cabecera">${datos ? `
+        <p class="proy-datos">${esc(datos)}</p>` : ""}
         <h1 class="proy-title about-pregunta">${esc(proyecto.nombre)}</h1>
         <p class="proy-resumen">${esc(pickLang(seo.resumen, lang))}</p>
         <div class="about-entrada"${emojiHTML(seo.emoji)}><p class="proy-texto">${esc(pickLang(seo.texto, lang))}</p></div>

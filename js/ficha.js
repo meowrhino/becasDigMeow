@@ -46,7 +46,9 @@ cerrarAlClicarFuera();
 
 // La galería de la ficha, en la fila de la portada. Sin la rueda: aquí la
 // página baja, y la fila la atraparía al pasar el ratón por encima.
-document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => montarFila(p, { rueda: false }));
+// Al doble de velocidad que en la portada: aquí solo hay capturas de una web, y a 30 px
+// por segundo cada una tardaba medio minuto en pasar (manu: «la cinta va lenta»).
+document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => montarFila(p, { rueda: false, velocidad: 60 }));
 
 // Los emojis de la web (`emoji`, en proyectos.json), de pegatinas en el hueco
 // de la derecha del texto, como en las páginas de texto del lienzo.

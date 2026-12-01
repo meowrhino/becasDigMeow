@@ -1276,6 +1276,16 @@ html.js #seo-prerender {
 
 .proy-ficha { max-width: none; margin: 0; padding-left: var(--margen); padding-right: var(--margen); }
 .proy-ficha .proy-texto { font-size: inherit; line-height: inherit; max-width: 33em; }   /* la misma columna que las páginas de texto */
+/* El año y el tipo de web, encima del nombre: como el resumen, y colgados hacia
+   arriba para que el título siga a la misma altura que en las demás páginas. */
+.proy-ficha .proy-datos {
+  margin: -1.5rem 0 0;
+  height: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--chico);
+  line-height: 1.5rem;
+  color: var(--text-secondary);
+}
 /* El resumen («una web para fotografía de moda y editorial»), debajo del título. */
 .proy-ficha .proy-resumen {
   margin: 0 0 0.8rem;

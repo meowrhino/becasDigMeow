@@ -30,8 +30,9 @@ export function filaHTML(n, pieza) {
  * @param {() => boolean} [o.activa] — si se está viendo (la portada es una celda)
  * @param {boolean} [o.rueda] — la rueda vertical mueve la fila; no en una página
  *   con scroll, donde atraparía la rueda al pasar por encima
+ * @param {number} [o.velocidad] — px por segundo cuando avanza sola (30 en la portada)
  */
-export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
+export function montarFila(pista, { activa = () => true, rueda = true, velocidad = 30 } = {}) {
   const webs = [...pista.querySelectorAll(".wp")];
   const n = webs.length / 3;
   if (!n) return;
@@ -151,7 +152,7 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
     sonar(t);
     if (copia && t - tocada > 3000 && viva() && !esperar) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
-      pos += dt * 0.03;   // 30 px por segundo
+      pos += dt * velocidad / 1000;
       pista.scrollLeft = pos;
     }
     if (copia && activa()) mecer(Math.min(0.033, dt / 1000));
