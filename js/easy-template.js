@@ -121,9 +121,9 @@ const TITULARES = {
     cat: "eines per a tothom",
   },
   condiciones: {
-    es:  "la letra pequeña",
-    en:  "the small print",
-    cat: "la lletra petita",
+    es:  "condiciones",
+    en:  "terms",
+    cat: "condicions",
   },
 };
 
