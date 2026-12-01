@@ -1,10 +1,11 @@
 // HUEVO — un gato negro y un rinoceronte se cuelan en la pantalla: «meow rhino».
 // Entran por la derecha y, mientras no estás, ya no se van. El rinoceronte
 // embiste a la altura de algún texto, se estampa contra el borde de la
-// ventana, se queda mareado, da media vuelta y vuelve a embestir. El gato va
-// dando tumbos de borde a borde, rodando, casi siempre por encima del texto.
-// Por donde pasan van dando golpes (golpe.js): si hay palabras, saltan. Cuando
-// vuelves, salen corriendo.
+// ventana, se queda mareado, da media vuelta y vuelve a embestir. El gato hace
+// de gato: se acerca andando a algo, lo acecha, le salta encima, le da unos
+// toques con la pata y se sienta encima. Lo que tocan lo dicen en golpe.js:
+// las palabras saltan, las webs de la fila se tuercen. Cuando vuelves, salen
+// corriendo.
 
 import { alAusentarse, quieto } from "./ausencia.js";
 import { golpe, algunTexto } from "./golpe.js";
@@ -14,8 +15,8 @@ const CARGA = 560;     // px por segundo cuando embiste
 const RESUELLO = 900;  // ms que se para antes de embestir: medio quieto, medio cogiendo carrerilla
 const MAREO = [900, 1700];   // ms que se queda mareado después de estamparse
 const CADA = 160;      // ms entre golpe y golpe mientras embiste
-const TUMBO = 260;     // px por segundo: el gato
-const BRINCO = 400;    // ms entre empujón y empujón del gato
+const ANDA = 140;      // px por segundo: el gato, cuando va hacia algo
+const SALTO = 130;     // px desde los que le salta encima
 const HUIDA = 350;     // ms que tardan en salir corriendo
 
 let aqui = null;       // { caja, gato, rino, relojes }, mientras están. De cada uno: { el, x, y, giro, mira, anda }
@@ -86,24 +87,46 @@ function embestir(r) {
     }));
 }
 
-/** El gato: de un borde a otro, rodando y en curva; tres de cada cuatro veces, pasando por encima de algún texto. */
-function tumbo(g) {
+/**
+ * El gato: va andando hasta algo, se agazapa, le salta encima, le da unos
+ * toques con la pata, como quien tira un vaso de la mesa, y se queda un rato
+ * sentado encima. Luego se fija en otra cosa.
+ */
+function acechar(g) {
   const lado = g.el.offsetWidth;
-  const caja = Math.random() < 0.75 && algunTexto();
-  const por = caja
-    ? [azar(caja.left, caja.right) - lado / 2, azar(caja.top, caja.bottom) - lado / 2]
-    : [azar(0, innerWidth - lado), azar(0, innerHeight - lado)];
-  // Desde donde está, por ese punto, hasta el primer borde de la ventana que se encuentre.
-  const dx = por[0] - g.x || 1, dy = por[1] - g.y || 1;
-  const hastaX = ((dx > 0 ? innerWidth - lado : 0) - g.x) / dx, hastaY = ((dy > 0 ? innerHeight - lado : 0) - g.y) / dy;
-  const hasta = Math.min(hastaX > 0 ? hastaX : Infinity, hastaY > 0 ? hastaY : Infinity);
-  const t = Number.isFinite(hasta) ? Math.max(0.05, hasta) : 1;   // arrinconado: se queda en el punto elegido
-  const x = Math.max(0, Math.min(innerWidth - lado, g.x + dx * t)), y = Math.max(0, Math.min(innerHeight - lado, g.y + dy * t));
-  const largo = Math.hypot(x - g.x, y - g.y);
-  const rueda = (x > g.x ? 1 : -1) * largo / (Math.PI * lado) * 180;   // rueda hacia donde va, a media vuelta por cada vuelta de verdad
-  mover(g, { x, y, giro: g.giro + rueda },
-    { ms: largo / TUMBO * 1000, curva: azar(-0.16, 0.16) * largo, espera: azar(80, 420), aplasta: 0.8 },
-    () => tumbo(g));
+  const dentro = (x, y) => ({ x: Math.max(0, Math.min(innerWidth - lado, x)), y: Math.max(0, Math.min(innerHeight - lado, y)) });
+  const caja = algunTexto();
+  const presa = caja
+    ? dentro(azar(caja.left, caja.right) - lado / 2, azar(caja.top, caja.bottom) - lado * 0.8)   // encima: con las patas en ella
+    : dentro(azar(0, innerWidth), azar(0, innerHeight));
+  // Se acerca por el lado en el que está y se para a un salto de distancia.
+  const va = presa.x < g.x ? 1 : -1;   // 1: hacia la izquierda, que es hacia donde mira el emoji
+  const cerca = dentro(presa.x + va * SALTO, presa.y + azar(-10, 30));
+  g.mira = va;
+  g.el.style.transform = postura(g);
+  mover(g, cerca, { ms: Math.hypot(cerca.x - g.x, cerca.y - g.y) / ANDA * 1000, easing: "ease-in-out" }, () => {
+    g.mira = presa.x < g.x ? 1 : -1;
+    g.el.classList.add("sentado");   // agazapado, sin mover un pelo
+    mover(g, presa, { ms: 300, espera: azar(700, 1600), curva: g.mira * 46, aplasta: 0.86 }, () => {
+      g.el.classList.remove("sentado");
+      golpe(g.x + lado / 2, g.y + lado * 0.8, lado, 1);
+      toques(g, 2 + Math.floor(Math.random() * 3));
+    });
+  });
+}
+
+/** `quedan` toques con la pata de delante, cada uno tras pensárselo; luego se sienta un rato y a por otra cosa. */
+function toques(g, quedan) {
+  const lado = g.el.offsetWidth;
+  if (!quedan) {
+    g.el.classList.add("sentado");
+    return mover(g, {}, { ms: 1, espera: azar(1500, 3800) }, () => { g.el.classList.remove("sentado"); acechar(g); });
+  }
+  const sitio = g.x;
+  mover(g, { x: sitio - 9 * g.mira }, { ms: 110, espera: azar(350, 1100), easing: "ease-out" }, () => {
+    golpe(g.x + lado * (g.mira > 0 ? 0.1 : 0.9), g.y + lado * 0.75, lado, 0.4);
+    mover(g, { x: sitio }, { ms: 160, easing: "ease-in-out" }, () => toques(g, quedan - 1));
+  });
 }
 
 function entrar() {
@@ -118,14 +141,8 @@ function entrar() {
   const gato = { el: gatoEl, x: innerWidth + 20, y: azar(0.1, 0.7) * innerHeight, giro: 0, mira: 1 };
   const rino = { el: rinoEl, x: innerWidth + gatoEl.offsetWidth, y: azar(0.2, 0.6) * innerHeight, giro: 0, mira: 1 };
   [gato, rino].forEach(b => { b.el.style.transform = postura(b); });
-  aqui = {
-    caja, gato, rino,
-    relojes: [setInterval(() => {   // el gato, mientras rueda, va dando empujones
-      const c = gatoEl.getBoundingClientRect();
-      golpe(c.left + c.width / 2, c.top + c.height / 2, c.height, 0.5);
-    }, BRINCO)],
-  };
-  tumbo(gato);
+  aqui = { caja, gato, rino, relojes: [] };
+  acechar(gato);
   // El rinoceronte entra andando hasta verse entero y empieza.
   const dentro = innerWidth - rinoEl.offsetWidth - 30;
   mover(rino, { x: dentro }, { ms: (rino.x - dentro) / PASO * 1000 }, () => embestir(rino));
@@ -141,7 +158,7 @@ function huir() {
     const ahora = new DOMMatrix(getComputedStyle(b.el).transform), ancho = b.el.offsetWidth;   // por dónde iba
     b.anda.onfinish = null;
     b.anda.cancel();
-    b.el.classList.remove("mareado");
+    b.el.classList.remove("mareado", "sentado");
     const fuera = new DOMMatrix(ahora);
     fuera.e = ahora.e + ancho / 2 < innerWidth / 2 ? -ancho * 1.5 : innerWidth + ancho;
     b.el.animate([{ transform: ahora.toString() }, { transform: fuera.toString() }], { duration: HUIDA, easing: "ease-in", fill: "forwards" });

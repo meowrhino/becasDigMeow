@@ -2290,6 +2290,7 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
 .huevo-rino span:first-child { font-size: 0.55em; }
 .huevo-rino i { display: block; font-style: normal; animation: rino-paso 0.45s ease-in-out infinite alternate; }
 .huevo-rino span:first-child i { animation-duration: 0.3s; }
+.huevo-rino .sentado i { animation-play-state: paused; }   /* el gato, agazapado o sentado: ni un pasito */
 @keyframes rino-paso { to { translate: 0 -0.08em; rotate: -3deg; } }
 /* Recién estampado contra el borde de la ventana: estrellas dando vueltas encima. */
 .huevo-rino .mareado::after {
@@ -2323,6 +2324,25 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    trozo de línea no se le puede). El subrayado de un enlace no baja solo a una
    caja así: se lo copia de su padre. Fuera de la pelea no hay cajas. */
 .huevo-pelea .empujable { display: inline-block; text-decoration: inherit; }
+
+/* empujar-capturas.js — una pieza a la que han dado: apartada (--gx, --gy) y
+   torcida (--gr), con un rebote al llegar; el mismo camino, de vuelta, cuando
+   vuelves. Las webs de la fila, sobre su sitio de siempre (el `translate` de
+   `.wp`, más arriba; la transición repite la suya y le añade estas dos). El
+   nombre y la frase de la portada, igual, y su caja deja de recortarlos por
+   arriba y por abajo (por los lados sigue: la pista es más ancha que la pantalla). */
+.wp[data-golpeada] {
+  translate: var(--gx, 0px) calc(var(--dx, 0) * var(--wp-juego) + var(--gy, 0px));
+  rotate: var(--gr, 0deg);
+  transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.marquee-pista > span[data-golpeada] {
+  translate: var(--gx, 0px) var(--gy, 0px);
+  rotate: var(--gr, 0deg);
+  transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: visible; }
 
 /* modos-solos.js — los modos se funden uno en otro. Un color en una variable
    normal salta; declarada como color (@property), el navegador sabe ir de uno

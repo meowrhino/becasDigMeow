@@ -13,8 +13,8 @@
 
 import { alAusentarse, quieto } from "./ausencia.js";
 
-const AQUI = ".celda.activa:is(.about, .statement, .resena, .metodologia, .footer)";   // en qué páginas pasa: las de texto
-const TEXTOS = ".celda.activa .scroll-content, .header-topright, .controles summary";   // dónde hay palabras que empujar: el texto y las barras
+const AQUI = ".celda.activa, .proy-ficha";   // en qué páginas pasa: en todas las del lienzo (donde no hay texto, solo las barras) y en las fichas
+const TEXTOS = ".celda.activa .scroll-content, .proy-ficha, .header-topright, .controles summary, body:has(.celda.welcome.activa) > .contacto-portada";   // dónde hay palabras que empujar: el texto (de una página del lienzo o de una ficha) y las barras (y el contacto de la portada)
 const PELEA = "huevo-pelea";                                             // la clase de <html> mientras dura (style.css)
 const EMPUJAN = ".bloque-emoji[data-quieta] i, .huevo-rino span";     // quién las empuja
 const ALCANCE = 14;   // px alrededor de lo que pasa en los que toca una palabra
@@ -81,16 +81,17 @@ function recoger() {
   document.documentElement.classList.remove(PELEA);
 }
 
-/** Empieza la pelea: las palabras de la página, hechas cajas sin que nada cambie de sitio. */
-function montar() {
-  recoger();   // lo de otra página o de otro tamaño de ventana
-  palabras = envolver([...document.querySelectorAll(TEXTOS)])
+/**
+ * Las palabras de `raices`, hechas cajas sin que nada cambie de sitio. Entre
+ * dos cajas el navegador puede partir la línea donde antes no podía («(»
+ * pegado a un enlace, una línea que cabía por un pelo): cada palabra se deja
+ * donde estaba.
+ */
+function encajar(raices) {
+  const nuevas = envolver(raices)
     .map(caja => ({ ...caja, x: 0, y: 0, mitad: 0, lados: [0, 0], bx: 0, by: 0, dx: 0, dy: 0, vx: 0, vy: 0, giro: (Math.random() * 2 - 1) * GIRO, seVe: false }));
-  document.documentElement.classList.add(PELEA);
-  // Entre dos cajas el navegador puede partir la línea donde antes no podía («(» pegado a un
-  // enlace, una línea que cabía por un pelo): cada palabra se deja donde estaba.
-  const estan = palabras.map(p => tinta(p.el.firstChild));
-  palabras.forEach((p, n) => {
+  const estan = nuevas.map(p => tinta(p.el.firstChild));
+  nuevas.forEach((p, n) => {
     const bx = p.estaba.left - estan[n].left, by = p.estaba.top - estan[n].top;
     if (Math.hypot(bx, by) < 0.5) return;   // lo que no se ve no se corrige
     p.bx = bx;
@@ -98,7 +99,23 @@ function montar() {
     pintar(p);
   });
   medidas = false;
+  return nuevas;
 }
+
+/** Empieza la pelea: las palabras de la página, hechas cajas. */
+function montar() {
+  recoger();   // lo de otra página o de otro tamaño de ventana
+  document.documentElement.classList.add(PELEA);
+  palabras = encajar([...document.querySelectorAll(TEXTOS)]);
+}
+
+// Si a media pelea cambia el modo (modos-solos.js), la barra se vuelve a pintar
+// (js/navigation.js, que escucha antes) y sus palabras son otras: entran las nuevas.
+document.addEventListener("modos:cambian", () => {
+  if (!ausente || !palabras.length) return;
+  palabras = palabras.filter(p => p.el.isConnected);
+  palabras.push(...encajar([...document.querySelectorAll(TEXTOS)].filter(raiz => !raiz.querySelector(".empujable"))));
+});
 
 /** Dónde está cada palabra en reposo, y cuáles se ven (a las demás no llega nadie). */
 function medir() {

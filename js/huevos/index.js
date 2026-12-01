@@ -12,7 +12,8 @@
 import "./titulo.js";              // la pestaña te llama cuando te vas a otra
 import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se sueltan y se pelean con el texto
 import "./buscaminas-solo.js";     // 1 espera: el buscaminas juega solo
-import "./rinoceronte.js";         // 2 esperas: un gato y un rinoceronte cruzan embistiendo, una y otra vez
+import "./rinoceronte.js";         // 2 esperas: un rinoceronte que embiste y un gato que acecha
 import "./empujar-palabras.js";   // lo que pasea aparta las palabras del texto
-import "./modos-solos.js";         // 3 esperas: en la portada, los modos se cambian solos
+import "./empujar-capturas.js";   // y lo que no es texto: las webs de la fila, el nombre y la frase que pasan por la portada
+import "./modos-solos.js";         // si le dan a `modo(…)`, la página cambia de modo
 import "./modo-secreto.js";        // ganar al buscaminas abre un modo de color

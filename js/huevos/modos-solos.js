@@ -1,39 +1,45 @@
-// HUEVO — los modos se cambian solos.
-// Si te vas de la portada, `modo(…)` va pasando de un modo al siguiente, como
-// si alguien lo pulsara (el secreto, solo si lo has ganado), y la página se
-// funde despacio de uno a otro (style.css). Al volver, el tuyo, deprisa.
-// Quien pide menos movimiento no lo ve: cambia de color la página entera.
+// HUEVO — los modos cambian a golpes.
+// Mientras no estás, si el gato o el rinoceronte le dan de lleno a `modo(…)`
+// (`huevo:golpe`, golpe.js), la página pasa al modo siguiente, como si lo
+// hubieran pulsado (el secreto, solo si lo has ganado), fundiéndose de uno a
+// otro (style.css). Al volver, el tuyo, deprisa.
+// shortcut: solo en el lienzo, que es donde la barra escucha `modos:cambian`
+// (js/navigation.js); en una ficha el golpe no cambia nada.
 
-import { UNIDAD, quieto, alAusentarse } from "./ausencia.js";
+import { alAusentarse } from "./ausencia.js";
 import { modoActual, modosVisibles } from "../controles.js";
 
-let suyo = null;   // el modo de quien se fue, mientras la página juega con los demás
-let reloj = 0;
+let ausente = false;
+let suyo = null;   // el modo de quien se fue, mientras le cambian el suyo
+let respiro = 0;
 
-const RITMO = UNIDAD / 2;        // un modo cada 10 s…
-const FUNDIDO = RITMO * 0.6;     // …de los que 6 son el fundido
+const FUNDIDO = 1200;   // ms de un modo a otro
 const VUELTA = 500;
+const RESPIRO = 2500;   // ms sin volver a cambiar: un modo por pasada del rinoceronte
 const fundir = (ms) => document.documentElement.style.setProperty("--modos-fundido", `${ms}ms`);
 
-// Por el mismo aviso que el modo secreto: lo pone la barra (js/navigation.js) y cambia su etiqueta.
+// Por el mismo aviso que el modo secreto: lo pone la barra y cambia su etiqueta.
 // Sin recordarlo: lo guardado sigue siendo lo que eligió quien se fue, también si cierra la pestaña a medias.
 const poner = (modo) => document.dispatchEvent(new CustomEvent("modos:cambian", { detail: { modo, recordar: false } }));
 
-function siguiente() {
+// El botón no lleva nombre propio: es el control cuya etiqueta empieza por «modo(» o «mode(» (js/controles.js, etiquetaModo).
+const boton = () => [...document.querySelectorAll(".controles summary")].find(s => /^mod[oe]\(/.test(s.textContent));
+
+document.addEventListener("huevo:golpe", ({ detail: g }) => {
+  if (!ausente || g.fuerza < 1 || performance.now() < respiro) return;
+  const r = boton()?.getBoundingClientRect();
+  const cerca = g.radio / 2;
+  if (!r || g.x < r.left - cerca || g.x > r.right + cerca || g.y < r.top - cerca || g.y > r.bottom + cerca) return;
+  respiro = performance.now() + RESPIRO;
+  g.tocadas++;
+  suyo ??= modoActual();
+  fundir(FUNDIDO);
   const modos = modosVisibles();
   poner(modos[(modos.indexOf(modoActual()) + 1) % modos.length]);
-}
+});
 
-function empezar() {
-  if (suyo || quieto.matches || !document.querySelector(".celda.welcome.activa")) return;
-  suyo = modoActual();
-  fundir(FUNDIDO);
-  siguiente();
-  reloj = setInterval(siguiente, RITMO);
-}
-
-function parar() {
-  clearInterval(reloj);
+function volver() {
+  ausente = false;
   if (!suyo) return;
   fundir(VUELTA);
   poner(suyo);
@@ -42,4 +48,4 @@ function parar() {
   setTimeout(() => { if (!suyo) document.documentElement.style.removeProperty("--modos-fundido"); }, VUELTA);
 }
 
-alAusentarse(3, empezar, parar);
+alAusentarse(1, () => { ausente = true; }, volver);
