@@ -5,8 +5,8 @@
 // Quien le da a algo (pegatinas-sueltas.js, rinoceronte.js) lo dice aquí. El
 // golpe se avisa con un evento, `huevo:golpe` ({ x, y, radio, fuerza, tocadas }),
 // por si alguien quiere apartarse: empujar-palabras.js lo oye y apunta en
-// `tocadas` a cuántas palabras ha dado. Si es fuerte y ha dado a alguna, sale
-// una 💥 (style.css, .huevo-pum). Sin nadie que escuche no pasa nada.
+// `tocadas` a cuántas palabras ha dado. Si es fuerte y ha dado a alguna (o a
+// la ventana), sale una 💥 (style.css, .huevo-pum). Sin nadie que escuche no pasa nada.
 // También dice a qué se le puede pegar: `algunTexto`.
 
 const TEXTO = ".celda.activa .scroll-content :is(p, h2, h3, li, a)";   // el contenido: párrafos, títulos y enlaces sueltos (el correo, las redes)
@@ -28,11 +28,15 @@ export function algunTexto() {
   return cajas.find(r => (dado -= area(r)) < 0) ?? cajas[0];
 }
 
-/** Un golpe en (x, y) de la pantalla, de algo de `tam` px; `fuerza` 1 es una embestida, menos es un empujón. */
-export function golpe(x, y, tam, fuerza) {
+/**
+ * Un golpe en (x, y) de la pantalla, de algo de `tam` px; `fuerza` 1 es una
+ * embestida, menos es un empujón. `contraAlgo`: ha chocado con algo que no es
+ * texto (el borde de la ventana) y la explosión sale aunque no haya palabras.
+ */
+export function golpe(x, y, tam, fuerza, contraAlgo = false) {
   const g = { x, y, radio: Math.max(45, 20 + tam * 0.5), fuerza, tocadas: 0 };
   document.dispatchEvent(new CustomEvent("huevo:golpe", { detail: g }));
-  if (fuerza < 1 || !g.tocadas) return;
+  if (fuerza < 1 || !(g.tocadas || contraAlgo)) return;
   const pum = document.createElement("span");
   pum.className = "huevo-pum";
   pum.setAttribute("aria-hidden", "true");

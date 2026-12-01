@@ -2267,29 +2267,35 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    pestaña no necesitan CSS.)
    ============================================ */
 
-/* rinoceronte.js — cruzan de derecha a izquierda; el CSS solo los coloca y les da el paso.
-   El gato, delante, más pequeño y con el paso cambiado. */
+/* rinoceronte.js — el gato y el rinoceronte, que andan sueltos por la pantalla. El
+   JS mueve cada <span> (`transform`); el CSS les da el tamaño y el paso, que va
+   en el <i> de dentro para que no se mezcle con el movimiento. El gato, más
+   pequeño y con el paso cambiado. */
 .huevo-rino {
   position: fixed;
-  left: 100%;
-  bottom: 16dvh;
+  left: 0;
+  top: 0;
   z-index: calc(var(--z-header) + 1);   /* por encima de todo, también de las barras: son los que mandan */
   font-size: clamp(5.5rem, 15vw, 11rem);   /* mucho más grandes que cualquier pegatina */
   line-height: 1;
   pointer-events: none;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.35em;
 }
-.huevo-rino span { display: block; animation: rino-paso 0.45s ease-in-out infinite alternate; }
-.huevo-rino span:first-child { font-size: 0.55em; animation-duration: 0.3s; }
+.huevo-rino span { position: absolute; left: 0; top: 0; display: block; }
+.huevo-rino span:first-child { font-size: 0.55em; }
+.huevo-rino i { display: block; font-style: normal; animation: rino-paso 0.45s ease-in-out infinite alternate; }
+.huevo-rino span:first-child i { animation-duration: 0.3s; }
 @keyframes rino-paso { to { translate: 0 -0.08em; rotate: -3deg; } }
-
-/* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
-   (`data-quieta`) salen todas, desde el sitio de esa. */
-@media (max-width: 1024px) {
-  .bloque-emoji[data-quieta] i:not(:first-child) { display: block; position: absolute; top: 0; left: 0; }
+/* Recién estampado contra el borde de la ventana: estrellas dando vueltas encima. */
+.huevo-rino .mareado::after {
+  content: "💫";
+  position: absolute;
+  left: 50%;
+  top: -0.3em;
+  font-size: 0.45em;
+  translate: -50% 0;
+  animation: rino-mareo 0.9s linear infinite;
 }
+@keyframes rino-mareo { to { rotate: 360deg; } }
 
 /* golpe.js — la explosión de cuando algo embiste contra el texto. */
 .huevo-pum {
