@@ -101,6 +101,14 @@ export function renderTools(data) {
   pintar(currentLang);
 }
 
+/** El enlace para escribirnos, con el asunto en su idioma (data.json → contacto). */
+function mailtoDe({ email, asunto } = {}, lang) {
+  // encodeURIComponent y no URLSearchParams: en un mailto el «+» no es un
+  // espacio, y el asunto llegaba como «quiero+una+web!».
+  const subject = pick(asunto, lang);
+  return `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
+}
+
 // --- Welcome ---
 
 export function renderWelcome(data) {
@@ -165,6 +173,22 @@ export function renderWelcome(data) {
   document.querySelector("body > .welcome-content")?.remove();
   const nombre = el.querySelector(".welcome-content");
   document.body.appendChild(nombre);
+
+  // Para escribirnos sin pasar por el about: abajo a la izquierda, frente a los
+  // controles y colgado del body por lo mismo que el marquee. En un ordenador,
+  // el correo entero, que se puede copiar (desde Gmail en la web el mailto no
+  // abre nada); en un móvil no cabe al lado de los controles y va la palabra,
+  // que abre la app de correo (manu, 1 dic 2026).
+  const email = data.contacto?.email;
+  document.querySelector("body > .contacto-portada")?.remove();
+  if (email) {
+    const contacto = document.createElement("div");
+    contacto.className = "contacto-portada";
+    contacto.innerHTML = `<a class="menu-btn control-btn" href="${escapeHTML(mailtoDe(data.contacto, currentLang))}">` +
+      `<span class="contacto-correo">${escapeHTML(email)}</span>` +
+      `<span class="contacto-palabra">${{ es: "contacto", en: "contact", cat: "contacte" }[currentLang] || "contacto"}</span></a>`;
+    document.body.appendChild(contacto);
+  }
 }
 
 // --- Metodología ---
@@ -312,14 +336,9 @@ export function renderAbout(data) {
   const el = document.querySelector(".celda.about");
   if (!el || !data?.about) return;
 
-  const { email, asunto, redes } = data.contacto || {};
+  const { email, redes } = data.contacto || {};
 
-  const buildMailto = (lang) => {
-    // encodeURIComponent y no URLSearchParams: en un mailto el «+» no es un
-    // espacio, y el asunto llegaba como «quiero+una+web!».
-    const subject = pick(asunto, lang);
-    return `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
-  };
+  const buildMailto = (lang) => mailtoDe(data.contacto, lang);
 
   const enlaces = (lang) => {
     const cta = (data.about[lang] || data.about.es)?.cta || {};

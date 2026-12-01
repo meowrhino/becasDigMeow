@@ -1992,6 +1992,35 @@ body > .welcome-content .welcome-tagline { color: #999; font-size: clamp(0.9rem,
 .marquee-pista > span { padding-right: 0.7em; }
 .welcome-tagline .marquee-pista { animation-direction: reverse; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+/* El contacto de la portada (pages.js, renderWelcome): abajo a la izquierda,
+   frente a los controles y como ellos (su letra, su gris, su `difference`, y
+   sin fusión en ada y cianotipo). El enlace va dentro de una caja y no es él
+   el fijo: en pantallas táctiles .menu-btn pasa a `position: relative` para
+   crecer su zona de toque. En un ordenador, el correo; en un móvil, la
+   palabra, que el correo no cabe al lado de modo() e idioma(). */
+.contacto-portada {
+  position: fixed;
+  left: var(--margen);
+  bottom: var(--barra);
+  z-index: var(--z-header);
+  display: flex;   /* el enlace, en bloque como los <summary>: misma línea de base */
+  mix-blend-mode: difference;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease-in-out, visibility 0.6s;
+}
+body:has(.celda.welcome.activa) > .contacto-portada { opacity: 1; visibility: visible; }
+.contacto-portada .menu-btn { text-decoration: none; }
+.contacto-palabra { display: none; }
+@media (max-width: 600px) {
+  .contacto-correo { display: none; }
+  .contacto-palabra { display: inline; }
+}
+[data-tinte="ada"] .contacto-portada,
+[data-tinte="cianotipo"] .contacto-portada { mix-blend-mode: normal; --fusion: var(--text); }
+[data-tinte="cianotipo"] .contacto-portada .control-btn { color: var(--text-secondary); }
+[data-tinte="cianotipo"] .contacto-portada .control-btn:hover { color: var(--text); }
 @media (max-width: 768px) {
   .celda.welcome { --wp-ancho: 80dvw; --wp-juego: 14dvh; }   /* 80 × 1,15 cabe de ancho; en alto sobra sitio para el zigzag */
   body > .welcome-content { bottom: 10dvh; }
