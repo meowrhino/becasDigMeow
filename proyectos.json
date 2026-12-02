@@ -1164,6 +1164,49 @@
       }
     },
     {
+      "nombre": "parlamalament",
+      "slug": "parlamalament",
+      "emoji": ["img/parlamalament/navicon-tinta.svg"],
+      "imagen": "img/parlamalament/1.webp",
+      "url": "https://parlamalament.com",
+      "año": "2026",
+      "tipo": {
+        "es": "web paródica",
+        "en": "parody website",
+        "cat": "web paròdica"
+      },
+      "sector": {
+        "es": "crítica del sector del arte",
+        "en": "a critique of the art world",
+        "cat": "crítica del sector de l'art"
+      },
+      "keyword": {
+        "es": "webs para proyectos artísticos / webs experimentales",
+        "en": "websites for art projects / experimental websites",
+        "cat": "webs per a projectes artístics / webs experimentals"
+      },
+      "title": {
+        "es": "una institución de mentira — parlamalament · meowrhino studio",
+        "en": "a fake institution — parlamalament · meowrhino studio",
+        "cat": "una institució de mentida — parlamalament · meowrhino studio"
+      },
+      "description": {
+        "es": "el parlamalament de l'artista: una institución inventada, con cara de sede electrónica, para hablar de la precariedad del arte. trámites, certificados en pdf y captcha. hecha a medida en barcelona.",
+        "en": "el parlamalament de l'artista: an invented institution that looks like a government e-office, made to talk about precarity in the arts. procedures, pdf certificates and a captcha. custom-made in barcelona.",
+        "cat": "el parlamalament de l'artista: una institució inventada, amb cara de seu electrònica, per parlar de la precarietat de l'art. tràmits, certificats en pdf i captcha. feta a mida a barcelona."
+      },
+      "resumen": {
+        "es": "una institución de mentira para una precariedad de verdad",
+        "en": "a fake institution for a very real precarity",
+        "cat": "una institució de mentida per a una precarietat de veritat"
+      },
+      "texto": {
+        "es": "el parlamalament de l'artista es un proyecto de jordi bretcha: una institución inventada para hablar de la precariedad del sector de las artes visuales, con la misma cara que la web de la generalitat. la web la hicimos con jordi. en vez del aviso de cookies, la entrada te avisa de que la web utiliza el antagonismo (de manera crítica); luego te pide el nombre y que elijas entre artista precario, autónomo también precario o artista legitimado, y desde ahí la web te saluda por tu nombre. hay un captcha de «personas que conoces», una guía con el texto del trabajo final de jordi y tres trámites de sede electrónica: el 001 es un cuestionario de cincuenta preguntas que siempre sale aprobado y te da un certificado en pdf; el 002 y el 003 llegan de verdad a jordi, para mandarle propuestas o pedirle trabajo. todo es html, css y javascript a pelo, sin build, y en catalán. una burocracia de mentira para hablar de una precariedad de verdad.",
+        "en": "el parlamalament de l'artista is a project by jordi bretcha: an invented institution to talk about precarity in the visual arts, wearing the same face as the catalan government's website. we made the website together with jordi. instead of a cookie banner, the entrance warns you that the site uses antagonism (critically); then it asks for your name and makes you choose between precarious artist, self-employed and also precarious, or legitimised artist, and from then on the site greets you by name. there's a «people you know» captcha, a guide built from the text of jordi's final thesis, and three e-office procedures: 001 is a fifty-question questionnaire that always passes and gives you a pdf certificate; 002 and 003 really do reach jordi, to send proposals or ask for work. it's all plain html, css and javascript, with no build step, and in catalan. a fake bureaucracy to talk about a very real precarity.",
+        "cat": "el parlamalament de l'artista és un projecte de jordi bretcha: una institució inventada per parlar de la precarietat del sector de les arts visuals, amb la mateixa cara que la web de la generalitat. la web la vam fer amb jordi. en comptes de l'avís de galetes, l'entrada t'avisa que la web utilitza l'antagonisme (de manera crítica); després et demana el nom i que triïs entre artista precari, autònom també precari o artista legitimat, i des d'aquí la web et saluda pel teu nom. hi ha un captcha de «persones que coneixes», una guia amb el text del treball final de jordi i tres tràmits de seu electrònica: el 001 és un qüestionari de cinquanta preguntes que sempre surt aprovat i et dona un certificat en pdf; el 002 i el 003 arriben de debò a jordi, per enviar-li propostes o demanar-li feina. tot és html, css i javascript a pèl, sense build, i en català. una burocràcia de mentida per parlar d'una precarietat de veritat."
+      }
+    },
+    {
       "nombre": "villagranota",
       "slug": "villagranota",
       "emoji": ["🐸"],

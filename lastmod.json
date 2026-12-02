@@ -1,10 +1,10 @@
 {
   "index.html": {
-    "huella": "ae9f42dd49b2",
+    "huella": "a1e1b1470cf2",
     "fecha": "2026-12-02"
   },
   "portfolio.html": {
-    "huella": "323c20bda37b",
+    "huella": "a77096f13f34",
     "fecha": "2026-12-02"
   },
   "about.html": {
@@ -28,7 +28,7 @@
     "fecha": "2026-12-01"
   },
   "links.html": {
-    "huella": "e794c49536aa",
+    "huella": "be0f2bfbab63",
     "fecha": "2026-12-02"
   },
   "buscaminas.html": {
@@ -36,11 +36,11 @@
     "fecha": "2026-12-01"
   },
   "en.html": {
-    "huella": "06249a0ed56a",
+    "huella": "1e27a050497d",
     "fecha": "2026-12-02"
   },
   "en/portfolio.html": {
-    "huella": "6bb5c9dd1270",
+    "huella": "4228415ffb08",
     "fecha": "2026-12-02"
   },
   "en/about.html": {
@@ -64,7 +64,7 @@
     "fecha": "2026-12-01"
   },
   "en/links.html": {
-    "huella": "f5748745d2b4",
+    "huella": "6838e6785775",
     "fecha": "2026-12-02"
   },
   "en/minesweeper.html": {
@@ -72,11 +72,11 @@
     "fecha": "2026-12-01"
   },
   "ca.html": {
-    "huella": "cd25a9a0b06a",
+    "huella": "9a66a9cc4fef",
     "fecha": "2026-12-02"
   },
   "ca/portfolio.html": {
-    "huella": "d6def2c9038e",
+    "huella": "7ad605f050ea",
     "fecha": "2026-12-02"
   },
   "ca/about.html": {
@@ -100,7 +100,7 @@
     "fecha": "2026-12-02"
   },
   "ca/links.html": {
-    "huella": "85daab9c91fc",
+    "huella": "164dfdc93e0d",
     "fecha": "2026-12-02"
   },
   "ca/buscamines.html": {
@@ -240,11 +240,15 @@
     "fecha": "2026-12-01"
   },
   "portfolio/christine.html": {
-    "huella": "50d94c81f53f",
-    "fecha": "2026-12-01"
+    "huella": "49b4dc7553f4",
+    "fecha": "2026-12-02"
+  },
+  "portfolio/parlamalament.html": {
+    "huella": "77373e52b844",
+    "fecha": "2026-12-02"
   },
   "portfolio/villagranota.html": {
-    "huella": "74a881ad4ea8",
+    "huella": "35052209b3f4",
     "fecha": "2026-12-02"
   },
   "en/portfolio/oriol-colomer.html": {
@@ -352,11 +356,15 @@
     "fecha": "2026-12-01"
   },
   "en/portfolio/christine.html": {
-    "huella": "1698d12361cb",
-    "fecha": "2026-12-01"
+    "huella": "ccc8397359cd",
+    "fecha": "2026-12-02"
+  },
+  "en/portfolio/parlamalament.html": {
+    "huella": "4746d03a7b97",
+    "fecha": "2026-12-02"
   },
   "en/portfolio/villagranota.html": {
-    "huella": "657563233582",
+    "huella": "19277d3b568f",
     "fecha": "2026-12-02"
   },
   "ca/portfolio/oriol-colomer.html": {
@@ -464,11 +472,15 @@
     "fecha": "2026-12-01"
   },
   "ca/portfolio/christine.html": {
-    "huella": "42d5b2da64de",
-    "fecha": "2026-12-01"
+    "huella": "4c1069e5c99c",
+    "fecha": "2026-12-02"
+  },
+  "ca/portfolio/parlamalament.html": {
+    "huella": "b6d046eb4d81",
+    "fecha": "2026-12-02"
   },
   "ca/portfolio/villagranota.html": {
-    "huella": "020595e5087a",
+    "huella": "59bc886a20c8",
     "fecha": "2026-12-02"
   }
 }
