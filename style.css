@@ -653,16 +653,6 @@ p, h1, h2, h3 {
     align-items: flex-start;
   }
 }
-/* En un teléfono ni a la izquierda caben: desde que la barra es la de toda la
-   web (cuatro palabras), pisaba «minas» y «tiempo». Bajan a su propia línea,
-   debajo de la barra; y en las pantallas más estrechas (320 px) los niveles
-   suben a la suya, encima de los controles (1 dic 2026). */
-@media (max-width: 480px) {
-  .celda.buscaminas > .nav-slot.top { top: calc(var(--barra) + 2.1rem); }
-}
-@media (max-width: 340px) {
-  .celda.buscaminas > .nav-slot.bottom { bottom: calc(var(--barra) + 2.1rem); }
-}
 
 /* --- el final de la partida --- */
 
@@ -1383,7 +1373,7 @@ html.js #seo-prerender {
   gap: 1.4rem 1.3rem;
   margin: 1.6rem 0 0.6rem;
 }
-@media (max-width: 560px) {
+@media (max-width: 600px) {
   .landing .proy-grid-inline { grid-template-columns: 1fr; }
 }
 /* Los enlaces a estas páginas en el pie de cada ficha, entre «volver» y el
@@ -1741,11 +1731,15 @@ html.js #seo-prerender {
   gap: 0.2em calc(var(--chico) * 0.9);
   mix-blend-mode: difference;
 }
-/* En el móvil, más pequeños y solo el nombre, «zoom modo idioma»: el valor
-   (js/controles.js, rotular) se ve al desplegar. El contacto de la portada, a juego. */
-@media (max-width: 600px) {
-  .controles .desplegable > summary, .controles > .control-btn, .contacto-portada .menu-btn { font-size: calc(var(--chico) * 0.88); }
-  .control-valor { display: none; }
+/* Solo el nombre, «zoom modo idioma» (manu, 2 dic 2026): el valor (js/controles.js,
+   rotular) se ve al desplegar, subrayado. Lo sigue leyendo un lector de pantalla. */
+.control-valor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .desplegable { position: relative; }
 .desplegable > summary { list-style: none; color: #999; }
@@ -1781,17 +1775,7 @@ html.js #seo-prerender {
    «modo», que no es el último, los siete modos se salían por la izquierda
    («claro» quedaba fuera de la pantalla en un iPhone). Sin la punta, que ya no
    caería debajo del suyo: el que está abierto es el que queda en negro. */
-@media (max-width: 600px) {
-  .desplegable { position: static; }
-  .desplegable-opciones::after { content: none; }
-}
 .desplegable-opciones .menu-btn { color: var(--bg); line-height: normal; }   /* enlaces (idioma) y botones, a la misma altura */
-/* Los modos ocupan dos líneas en móvil: más juntas (con el interlineado
-   «normal» de la Inknut quedaba un hueco negro entre ellas). */
-@media (max-width: 600px) {
-  .desplegable-opciones { row-gap: 0; }
-  .desplegable-opciones .menu-btn { line-height: 1.7; }
-}
 .desplegable-opciones .menu-btn:hover { color: color-mix(in srgb, var(--bg) 60%, var(--text)); }
 /* El % del zoom, entre el − y el +: se lee, no se pulsa. */
 .desplegable-opciones .zoom-pct { cursor: default; pointer-events: none; }
@@ -2202,10 +2186,6 @@ body > .welcome-content .welcome-tagline { color: #999; font-size: clamp(0.9rem,
 body:has(.celda.welcome.activa) > .contacto-portada { opacity: 1; visibility: visible; }
 .contacto-portada .menu-btn { text-decoration: none; }
 .contacto-palabra { display: none; }
-@media (max-width: 600px) {
-  .contacto-correo { display: none; }
-  .contacto-palabra { display: inline; }
-}
 @media (max-width: 768px) {
   .celda.welcome { --wp-ancho: 80dvw; --wp-juego: 14dvh; }   /* 80 × 1,15 cabe de ancho; en alto sobra sitio para el zigzag */
   body > .welcome-content { bottom: 10dvh; }
@@ -2262,9 +2242,7 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
   .plista-fila { grid-template-columns: 2rem 1fr 1fr; }
   .plista-fila > :nth-child(3) { display: none; }
   .plista-captura { display: none; }
-}
-/* Links en móvil: nombre y grupo en la fila, y la descripción (si hay) debajo. */
-@media (max-width: 768px) {
+  /* Links: nombre y grupo en la fila, y la descripción (si hay) debajo. */
   .plista-links .plista-fila { grid-template-columns: 2rem 1fr auto; row-gap: 0.15rem; }
   .plista-links .plista-fila > :nth-child(3) { display: block; }
   .plista-links .plista-fila > :nth-child(2) { grid-area: 2 / 2 / auto / -1; }
@@ -2310,12 +2288,26 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
   .entrando .scroll-wrapper, .entrando .header-topright { animation: none !important; }
 }
 
-/* --- Pantallas muy estrechas (320 px): la barra no cabe en una línea al lado
-   del emoji de las páginas de texto, así que el emoji no sale. Aquí al final,
-   para pisar las reglas de móvil de más arriba. --- */
-@media (max-width: 340px) {
-  .bloque-emoji { display: none; }
-  body:has(.celda.activa .bloque-emoji.visible) .header-topright { max-width: calc(100dvw - 2 * var(--margen)); }
+/* --- Teléfono (hasta 600 px). Lo de las piezas de siempre que cambia en un
+   teléfono, junto y al final para pisar lo de arriba (manu, 2 dic 2026):
+   - la barra de arriba, solo «menú»: las páginas están en el mapa que abre;
+   - los controles de abajo, más pequeños, y el contacto de la portada a juego,
+     que dice «contacto» en vez del correo entero;
+   - las opciones de cada control se abren desde la derecha de la fila entera
+     (desde la suya, los modos se salían por la izquierda) y sin la punta, que
+     ya no caería debajo del suyo. Los modos ocupan dos líneas: más juntas.
+   Los tres cortes de la web: 600 (teléfono), 768 (tablet en vertical: listas
+   y fila de webs) y 1024 (hasta aquí el emoji va en la barra, no en el hueco
+   de la derecha; js/pegatinas.js usa el mismo). --- */
+@media (max-width: 600px) {
+  .menu-vecinos { display: none; }
+  .controles .desplegable > summary, .controles > .control-btn, .contacto-portada .menu-btn { font-size: calc(var(--chico) * 0.88); }
+  .contacto-correo { display: none; }
+  .contacto-palabra { display: inline; }
+  .desplegable { position: static; }
+  .desplegable-opciones::after { content: none; }
+  .desplegable-opciones { row-gap: 0; }
+  .desplegable-opciones .menu-btn { line-height: 1.7; }
 }
 
 /* --- En pantallas táctiles, los enlaces pequeños (la barra, los controles, los
