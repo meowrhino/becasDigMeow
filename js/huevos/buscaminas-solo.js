@@ -5,12 +5,18 @@
 // jugaría alguien: lee solo lo que se ve (casillas
 // abiertas, números, banderas) y no sabe dónde están las minas. Cuando no puede
 // deducir nada, arriesga en la casilla menos peligrosa y lo dice: a veces pierde.
-// Una partida a medias es de quien la dejó y no se toca. Al volver, tablero limpio.
+// Cada partida, un nivel más (fácil, medio, difícil y vuelta a empezar). Si
+// pisan una mina, la explosión (buscaminas-boom.js) los manda contra las
+// paredes y se quedan mareados un rato.
+// Una partida a medias es de quien la dejó y no se toca. Al volver, el tablero
+// limpio y en el nivel que había.
 // Sus clics son `isTrusted: false`: no cuentan para el modo secreto (modo-secreto.js).
 
 import { alAusentarse, quieto } from "./ausencia.js";
 
 const MIRAR = 2500;   // ms que deja el cartel del final antes de repartir otra
+const MAREO = 4500;   // ms que se quedan contra la pared después de una explosión
+const NIVELES = ["easy", "medium", "hard"];
 
 const FRASES = {
   es: {
@@ -20,7 +26,7 @@ const FRASES = {
     par: (a, b) => `el ${a} y el ${b} juntos: lo tengo`,
     nada: "no quedan minas: abro lo que queda",
     arriesgo: (p) => `ni idea… ${p}% de mina: ¡embisto!`,
-    gano: "hecho", pierdo: "vaya… otra",
+    gano: "hecho", pierdo: "¿qué ha pasado…?",
   },
   en: {
     esquina: "starting in a corner",
@@ -29,7 +35,7 @@ const FRASES = {
     par: (a, b) => `the ${a} and the ${b} together: got it`,
     nada: "no mines left: opening the rest",
     arriesgo: (p) => `no idea… ${p}% mine: charge!`,
-    gano: "done", pierdo: "oops… again",
+    gano: "done", pierdo: "what just happened…?",
   },
   ca: {
     esquina: "començo per una cantonada",
@@ -38,7 +44,7 @@ const FRASES = {
     par: (a, b) => `el ${a} i el ${b} junts: ja ho tinc`,
     nada: "no queden mines: obro la resta",
     arriesgo: (p) => `ni idea… ${p}% de mina: envesteixo!`,
-    gano: "fet", pierdo: "vaja… un altre cop",
+    gano: "fet", pierdo: "què ha passat…?",
   },
 };
 const frases = () => FRASES[document.documentElement.lang] || FRASES.es;
@@ -120,6 +126,7 @@ const esperar = (ms) => new Promise(r => setTimeout(r, ms));
 let partida = 0;      // cambia al parar: la jugada que estaba a medias se entera y lo deja
 let haJugado = false;
 let bichos = null;    // [gato, rino], mientras juegan. De cada uno: { el, x, y }
+let nivelDeAntes = "easy";   // el que había, para dejarlo igual al volver
 
 function entrar(c) {
   const r = c.querySelector(".bm-tablero").getBoundingClientRect();
@@ -143,6 +150,9 @@ function pensar(b, texto) {
 /** Lleva a `b` hasta ponerle las patas en `el`, a su paso: más rato cuanto más lejos, y el rinoceronte arrancando de golpe. */
 async function ir(b, el, prisa = false) {
   const r = el.getBoundingClientRect();
+  b.el.classList.remove("mareado", "contra-derecha");
+  b.el.firstChild.style.rotate = "";
+  b.el.style.fontSize = `${Math.max(18, Math.min(29, r.width * 1.15))}px`;   // en el difícil las casillas son pequeñas
   const x = r.left + r.width / 2 - b.el.offsetWidth / 2, y = r.top + r.height / 2 - b.el.offsetHeight * 0.85;
   const ms = Math.min(1000, (prisa ? 150 : 300) + Math.hypot(x - b.x, y - b.y) * (prisa ? 0.8 : 1.8));
   if (Math.abs(x - b.x) > 2) b.el.classList.toggle("derecha", x > b.x);   // los emojis miran a la izquierda
@@ -150,6 +160,23 @@ async function ir(b, el, prisa = false) {
   b.el.style.translate = `${x}px ${y}px`;
   Object.assign(b, { x, y });
   await esperar(ms + 120);
+}
+
+/** La explosión los lanza a la pared más cercana, dando vueltas, y ahí se quedan mareados. */
+function volar(desde) {
+  const r = desde.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  bichos.forEach(b => {
+    const w = b.el.offsetWidth, h = b.el.offsetHeight;
+    const dx = b.x + w / 2 - cx || Math.random() - 0.5, dy = b.y + h / 2 - cy;
+    const x = dx > 0 ? innerWidth - w - 6 : 6;
+    const y = Math.max(innerHeight * 0.15, Math.min(innerHeight * 0.8 - h, b.y + dy * 2 + (Math.random() - 0.5) * 160));   // lejos de las barras
+    b.el.style.transition = "translate 550ms cubic-bezier(0.15, 0.9, 0.3, 1)";
+    b.el.style.translate = `${x}px ${y}px`;
+    b.el.firstChild.style.rotate = `${(dx > 0 ? 1 : -1) * (380 + Math.random() * 60)}deg`;   // acaba torcido
+    b.el.classList.add("mareado");
+    b.el.classList.toggle("contra-derecha", dx > 0);   // el bocadillo, hacia dentro de la pantalla
+    Object.assign(b, { x, y });
+  });
 }
 
 function pulsar(b, el, accion) {
@@ -161,24 +188,32 @@ function pulsar(b, el, accion) {
 
 async function jugar(mia) {
   const [gato, rino] = bichos;
-  let turno = 0, dicho = "", ultimo = rino;
+  let turno = 0, dicho = "", ultimo = rino, pisada = null, volado = false;
   const sigue = () => mia === partida && celda();
   while (sigue()) {
     const c = celda();
     if (acabada(c)) {
       const gano = !!c.querySelector(".bm-fin-tiempo").textContent;
-      pensar(gano ? gato : ultimo, gano ? frases().gano : frases().pierdo);
-      await esperar(MIRAR);
+      if (gano) pensar(gato, frases().gano);
+      await esperar(gano ? MIRAR : MAREO);
       if (!sigue()) return;
-      await ir(gato, c.querySelector(".bm-otra"));
+      const ahora = c.querySelector(".bm-nivel.activo")?.dataset.nivel;
+      const otro = c.querySelector(`.bm-nivel[data-nivel="${NIVELES[(NIVELES.indexOf(ahora) + 1) % NIVELES.length]}"]`);
+      await ir(gato, otro);
       if (!sigue()) return;
-      pulsar(gato, c.querySelector(".bm-otra"));
+      pulsar(gato, otro);
       pensar(gato, dicho = "");
+      volado = false;
       await esperar(600);
       continue;
     }
     const t = leer(c);
     // Ya ha acabado (una mina abierta, o solo quedan tapadas las minas) y el cartel aún no sale.
+    if (c.querySelector(".bm-casilla.mina") && !volado && pisada) {
+      volado = true;
+      volar(pisada);
+      pensar(ultimo, dicho = frases().pierdo);
+    }
     if (c.querySelector(".bm-casilla.mina") || t.casillas.filter(k => !k.abierta).length === t.minas) { await esperar(400); continue; }
     const quien = turno++ % 2 ? rino : gato;
     const tab = c.querySelector(".bm-tablero").getBoundingClientRect(), paso = t.casillas[0].el.offsetWidth + 1;
@@ -191,6 +226,7 @@ async function jugar(mia) {
     await ir(b, j.casilla.el, j.duda);
     if (!sigue()) return;
     pulsar(b, j.casilla.el, j.accion);
+    pisada = j.casilla.el;
     await esperar(150 + Math.random() * 250);
   }
 }
@@ -203,6 +239,7 @@ function empezar() {
   c.querySelector('.bm-modo[data-modo="abrir"]')?.click();             // en táctil, que abra y no marque
   if (acabada(c)) c.querySelector(".bm-otra").click();
   haJugado = true;
+  nivelDeAntes = c.querySelector(".bm-nivel.activo")?.dataset.nivel || "easy";
   entrar(c);
   jugar(++partida);
 }
@@ -211,7 +248,7 @@ function parar() {
   partida++;
   bichos?.forEach(b => b.el.remove());
   bichos = null;
-  if (haJugado) celda()?.querySelector(".bm-nivel.activo")?.click();
+  if (haJugado) celda()?.querySelector(`.bm-nivel[data-nivel="${nivelDeAntes}"]`)?.click();
   haJugado = false;
 }
 

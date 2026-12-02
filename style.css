@@ -2384,10 +2384,22 @@ body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: vis
   line-height: 1;
   pointer-events: none;
 }
-.huevo-bm-bicho i { display: block; font-style: normal; transition: scale 0.2s ease-out; }
+.huevo-bm-bicho i { display: block; font-style: normal; transition: scale 0.2s ease-out, rotate 0.55s ease-out; }
 .huevo-bm-bicho.derecha i { scale: -1 1; }
 .huevo-bm-bicho.pulsa i { scale: 1.15 0.8; }
 .huevo-bm-bicho.derecha.pulsa i { scale: -1.15 0.8; }
+/* Después de una explosión, contra la pared: estrellas dando vueltas encima. */
+.huevo-bm-bicho.mareado::after {
+  content: "💫";
+  position: absolute;
+  left: 0;
+  top: -0.3em;
+  font-size: 0.5em;
+  animation: bm-mareo 0.9s linear infinite;
+}
+@keyframes bm-mareo { to { rotate: 360deg; } }
+.huevo-bm-bicho.mareado .huevo-bm-piensa { left: 0; translate: 0 -4px; }
+.huevo-bm-bicho.mareado.contra-derecha .huevo-bm-piensa { left: auto; right: 0; }
 .huevo-bm-piensa {
   position: absolute;
   left: 50%;

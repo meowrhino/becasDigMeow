@@ -12,6 +12,7 @@
 import "./titulo.js";              // al irte a otra pestaña, el gato y el rinoceronte cruzan el título
 import "./pegatinas-sueltas.js";   // 1 espera: las pegatinas se sueltan y se pelean con el texto
 import "./buscaminas-solo.js";     // 1 espera: el gato y el rinoceronte juegan al buscaminas
+import "./buscaminas-boom.js";     // perder al buscaminas explota (juegue quien juegue)
 import "./rinoceronte.js";         // 2 esperas: un rinoceronte que embiste y un gato que acecha (menos en el buscaminas)
 import "./empujar-palabras.js";   // lo que pasea aparta las palabras del texto
 import "./empujar-capturas.js";   // y lo que no es texto: las webs de la fila, el nombre y la frase que pasan por la portada
