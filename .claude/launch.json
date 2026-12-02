@@ -28,6 +28,58 @@
         "/Users/manu/Documents/GitHub/visualizer"
       ],
       "port": 5555
+    },
+    {
+      "name": "actual",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "DIST=dist-3001 PORT=3001 npm run dev"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "bocetos",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "-y",
+        "serve",
+        "/private/tmp/claude-501/-Users-meowrhino-Documents-GitHub-becasDigMeow/04666513-315f-4238-8c90-d7ccf5d8ce50/scratchpad/bocetos",
+        "-l",
+        "3010"
+      ],
+      "port": 3010
+    },
+    {
+      "name": "pruebas",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "trap 'kill 0' EXIT INT TERM; DIST=dist-3004 PORT=3004 npm run dev & npx -y serve /private/tmp/claude-501/-Users-meowrhino-Documents-GitHub-becasDigMeow/04666513-315f-4238-8c90-d7ccf5d8ce50/scratchpad/bocetos -l 3010 & wait"
+      ],
+      "port": 3004
+    },
+    {
+      "name": "comparar",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "trap 'kill 0' EXIT INT TERM; D=/private/tmp/claude-501/-Users-meowrhino-Documents-GitHub-becasDigMeow/1fccdeb0-fbd1-458f-b4b1-dc851fd1b6f9/scratchpad/comparar; npx -y serve --symlinks $D/actual -l 3011 & npx -y serve --symlinks $D/nueva -l 3012 & wait"
+      ],
+      "port": 3011
+    },
+    {
+      "name": "videos-fila",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "-y",
+        "serve",
+        "--symlinks",
+        "/private/tmp/claude-501/-Users-meowrhino-Documents-GitHub-becasDigMeow/22101043-a85b-42f3-ba35-837194b29f82/scratchpad/prueba",
+        "-l",
+        "3020"
+      ],
+      "port": 3020
     }
   ]
 }
