@@ -24,7 +24,9 @@ import { escapeHTML } from "./utils.js";
 // Una pegatina puede ser una imagen en vez de un emoji: el navicon de una web
 // del portfolio cuando es un dibujo suyo (proyectos.json, `emoji`).
 const ES_IMAGEN = /\.(svg|webp|png)$/;
-const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+// Quien pide menos movimiento, al sistema o con el modo «calma» (lo mismo que js/huevos/ausencia.js).
+const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+const quieto = { get matches() { return menosMovimiento.matches || document.documentElement.dataset.tinte === "calma"; } };
 export const enMovil = matchMedia("(max-width: 1024px)");   // ahí solo se ve la primera, en la barra (style.css)
 
 /**

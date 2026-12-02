@@ -1412,9 +1412,8 @@ html.js #seo-prerender {
 
 /* calma: ni blanco ni negro, fondo liso y los textos que pasan, quietos: el
    nombre y la frase de la portada, una vez y a la izquierda (pausados se
-   quedaban cortados a media palabra).
-   shortcut: la fila de webs de la portada la mueve js/fila.js y sigue andando;
-   pararla es tocar ese archivo. */
+   quedaban cortados a media palabra). La fila de webs y sus vídeos los para
+   js/fila.js, y las pegatinas que cambian, js/pegatinas.js. */
 :root[data-tinte="calma"] {
   --bg: #cfd8cd;
   --bg-hover: #c3cdc1;

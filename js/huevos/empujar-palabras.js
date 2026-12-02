@@ -110,11 +110,10 @@ function montar() {
 }
 
 // Si a media pelea cambia el modo (modos-solos.js), la barra se vuelve a pintar
-// (js/navigation.js, que escucha antes) y sus palabras son otras: entran las nuevas.
+// (js/navigation.js, que escucha antes) y la letra puede ser otra (ebook, html):
+// cada palabra cae en otro sitio, así que la pelea empieza de cero.
 document.addEventListener("modos:cambian", () => {
-  if (!ausente || !palabras.length) return;
-  palabras = palabras.filter(p => p.el.isConnected);
-  palabras.push(...encajar([...document.querySelectorAll(TEXTOS)].filter(raiz => !raiz.querySelector(".empujable"))));
+  if (ausente && palabras.length) montar();
 });
 
 /** Dónde está cada palabra en reposo, y cuáles se ven (a las demás no llega nadie). */
@@ -132,7 +131,8 @@ function medir() {
   });
   medidas = true;
 }
-const desmedir = () => { medidas = false; };
+// La fila de capturas avanza sola cuadro a cuadro: su scroll no mueve ninguna palabra.
+const desmedir = (e) => { if (!e.target.closest?.(".welcome-proyectos")) medidas = false; };
 
 function cuadro(ahora) {
   const dt = Math.min(ahora - antes, 100);

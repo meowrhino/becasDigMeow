@@ -107,7 +107,7 @@
       },
       "description": {
         "es": "si tienes una web hecha por meowrhino studio, cuéntalo en google: qué web es, cómo fue el proceso, los cambios y la entrega. dos minutos y nada a cambio.",
-        "en": "if meowrhino studio made your website, tell it on google: which site it is, how the process went, the changes and the handover. two minutes, nothing in return.",
+        "en": "if meowrhino studio made your website, say so on google: which site it is, how the process went, the changes and the handover. two minutes, nothing in return.",
         "cat": "si tens una web feta per meowrhino studio, explica-ho a google: quina web és, com va anar el procés, els canvis i l'entrega. dos minuts i res a canvi."
       }
     }
@@ -300,7 +300,7 @@
       },
       {
         "nombre": "carta astral (zodiaco)",
-        "url": "https://meowrhino.github.io/wholeSignHouseChart/",
+        "url": "https://astro.meowrhino.studio/",
         "desc": {
           "es": "carta natal con casas de signo entero",
           "en": "a birth chart with whole sign houses",
@@ -1213,7 +1213,7 @@
           "tipo": "texto",
           "parrafos": [
             "<strong>responsable:</strong> manuel latour fernández, dni 45382378-c, c. peracamps 9, 08001 barcelona. contacte: <a href=\"mailto:hola@meowrhino.studio\">hola@meowrhino.studio</a>.",
-            "<strong>cookies:</strong> aquesta web passa per <a href=\"https://www.cloudflare.com/web-analytics/\" target=\"_blank\" rel=\"noopener\">cloudflare</a> com a cdn. cookies estrictament necessàries, totes de cloudflare, inc.: __cf_bm (gestió de bots, 30 min), cf_clearance (bypass anti-bot, 30 min a 1 any), __cflb (load balancing, sessió). exemptes de consentiment sota <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22\" target=\"_blank\" rel=\"noopener\">lssi-ce art. 22.2</a>.",
+            "<strong>cookies:</strong> aquesta web passa per <a href=\"https://www.cloudflare.com/web-analytics/\" target=\"_blank\" rel=\"noopener\">cloudflare</a> com a cdn. cookies estrictament necessàries, totes de cloudflare, inc.: __cf_bm (gestió de bots, 30 min), cf_clearance (bypass anti-bot, 30 min a 1 any), __cflb (load balancing, sessió). exemptes de consentiment d'acord amb <a href=\"https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758#a22\" target=\"_blank\" rel=\"noopener\">lssi-ce art. 22.2</a>.",
             "<strong>analítica:</strong> cloudflare web analytics, sense cookies, sense fingerprinting, agregada i anonimitzada. retenció 6 mesos. base legal: interès legítim (<a href=\"https://eur-lex.europa.eu/legal-content/CA/TXT/?uri=CELEX:32016R0679\" target=\"_blank\" rel=\"noopener\">gdpr art. 6.1.f</a>).",
             "<strong>transferències:</strong> cloudflare pot processar dades als USA sota l'<a href=\"https://commission.europa.eu/document/fa09cbad-dd7d-4684-ae60-be03fcb0fddf_en\" target=\"_blank\" rel=\"noopener\">eu-us data privacy framework</a> (2023).",
             "<strong>els teus drets:</strong> accés, rectificació, supressió, oposició, portabilitat i limitació. escriu a <a href=\"mailto:hola@meowrhino.studio\">hola@meowrhino.studio</a>.",

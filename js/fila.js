@@ -129,12 +129,14 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   // Cuánto le falta a la web k para llegar al centro (px; positivo: aún viene por la derecha).
   const alCentro = (k) => webs[k].offsetLeft + webs[k].offsetWidth / 2 - pista.scrollLeft - pista.clientWidth / 2;
   let esperar = false;   // la fila se queda quieta (móvil, mientras suena su primera vuelta)
+  // En el modo «calma» nada se mueve solo: ni la fila avanza ni suenan los vídeos (se ve la captura).
+  const calma = () => document.documentElement.dataset.tinte === "calma";
   const sonar = (t) => {
     const lenta = !!red && (red.saveData || /2g|3g/.test(red.effectiveType));
     esperar = false;
     videos.forEach((v, k) => {
       if (!v || v.dataset.bloqueado) return;
-      const toca = !lenta && activa() && webs[k].classList.contains("visible") && (!movil || Math.abs(alCentro(k)) < 12);
+      const toca = !lenta && !calma() && activa() && webs[k].classList.contains("visible") && (!movil || Math.abs(alCentro(k)) < 12);
       if (toca && !v.toca) { v.desde = 0; v.centrada = t; }   // acaba de llegar
       v.toca = toca;
       // Si no deja o no puede, se reintenta cada 1,5 s (Safari dice que no si llega nada más cargar la
@@ -152,7 +154,7 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
     const dt = Math.min(100, t - antes);
     antes = t;
     sonar(t);
-    if (copia && t - tocada > 3000 && activa() && !esperar) {
+    if (copia && t - tocada > 3000 && activa() && !esperar && !calma()) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
       pos += dt * 0.03;   // 30 px por segundo
       pista.scrollLeft = pos;

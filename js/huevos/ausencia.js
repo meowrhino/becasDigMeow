@@ -19,6 +19,9 @@ let ultimoSitio = "";
 function armar(espera) {
   clearTimeout(espera.reloj);
   if (espera.ido) { espera.ido = false; espera.volver?.(); }
+  // Con la pestaña escondida no hay a quién enseñárselo, y los relojes siguen
+  // corriendo: se para todo y se vuelve a contar cuando la pestaña se ve.
+  if (document.hidden) return;
   espera.reloj = setTimeout(() => { espera.ido = true; espera.irse(); }, espera.ms);
 }
 
@@ -44,6 +47,7 @@ export function alAusentarse(unidades, irse, volver) {
   if (!esperas.size) {
     ["pointermove", "pointerdown", "keydown", "wheel", "touchstart"].forEach(tipo =>
       addEventListener(tipo, actividad, { passive: true, capture: true }));
+    document.addEventListener("visibilitychange", () => esperas.forEach(armar));
   }
   const espera = { ms: unidades * UNIDAD, irse, volver, reloj: 0, ido: false };
   esperas.add(espera);
