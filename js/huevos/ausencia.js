@@ -16,6 +16,8 @@ export const quieto = matchMedia("(prefers-reduced-motion: reduce)");
  * nadie embiste y nada explota (manu, 2 dic 2026; antes calma los paraba).
  */
 export const calma = () => document.documentElement.dataset.tinte === "calma";
+/** Y a cámara lenta (manu, 2 dic 2026): cuántas veces más despacio va todo. */
+export const lento = () => (calma() ? 3 : 1);
 
 const esperas = new Set();   // { ms, irse, volver, reloj, ido }
 let ultimoSitio = "";

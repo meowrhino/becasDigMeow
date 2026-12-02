@@ -9,7 +9,7 @@
 // Solo con la pestaña escondida: un título que cambia a la vista se queda
 // cambiado en el historial y en los marcadores.
 
-import { quieto } from "./ausencia.js";
+import { quieto, lento } from "./ausencia.js";
 
 const PASO = 1000;   // ms por cuadro: un navegador no deja ir más deprisa a una pestaña escondida
 const ANCHO = 16;    // letras del principio del título por las que andan: de una pestaña no se ve mucho más
@@ -74,7 +74,7 @@ document.addEventListener("visibilitychange", () => {
     const n = Math.min([...suyo].length, ANCHO);
     bichos = visita(n);
     cuadro();
-    reloj = setInterval(() => { mover(bichos, n); cuadro(); }, PASO);
+    reloj = setInterval(() => { mover(bichos, n); cuadro(); }, PASO * lento());   // en calma, a cámara lenta
   } else if (suyo !== null) {
     document.title = suyo;
     suyo = null;

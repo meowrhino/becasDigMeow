@@ -760,7 +760,7 @@ function deslizar(saliente, entrante) {
   const eje = (d) => (Math.abs(d) > 0.5 ? Math.sign(d) : 0);
   const dx = eje(x1 - x0), dy = eje(y1 - y0);
   const paso = 56;
-  const tiempo = { duration: 700, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" };
+  const tiempo = { duration: document.documentElement.dataset.tinte === "calma" ? 1400 : 700, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" };   // en calma, el doble
   saliente.animate([{ transform: "none" }, { transform: `translate(${-dx * paso}px, ${-dy * paso}px)` }], tiempo);
   entrante.animate([{ transform: `translate(${dx * paso}px, ${dy * paso}px)` }, { transform: "none" }], tiempo);
 }

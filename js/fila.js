@@ -129,7 +129,8 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   // Cuánto le falta a la web k para llegar al centro (px; positivo: aún viene por la derecha).
   const alCentro = (k) => webs[k].offsetLeft + webs[k].offsetWidth / 2 - pista.scrollLeft - pista.clientWidth / 2;
   let esperar = false;   // la fila se queda quieta (móvil, mientras suena su primera vuelta)
-  // El modo «calma» no la para: quieta parecía rota y no se veía que se puede desplazar (manu, 2 dic 2026).
+  // El modo «calma» no la para (quieta parecía rota y no se veía que se puede desplazar): va a cámara lenta (manu, 2 dic 2026).
+  const calma = () => document.documentElement.dataset.tinte === "calma";
   const sonar = (t) => {
     const lenta = !!red && (red.saveData || /2g|3g/.test(red.effectiveType));
     esperar = false;
@@ -155,7 +156,7 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
     sonar(t);
     if (copia && t - tocada > 3000 && activa() && !esperar) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
-      pos += dt * 0.03;   // 30 px por segundo
+      pos += dt * (calma() ? 0.01 : 0.03);   // 30 px por segundo; en calma, 10
       pista.scrollLeft = pos;
     }
     if (copia && activa()) mecer(Math.min(0.033, dt / 1000));

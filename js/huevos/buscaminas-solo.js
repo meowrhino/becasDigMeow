@@ -12,7 +12,7 @@
 // limpio y en el nivel que había.
 // Sus clics son `isTrusted: false`: no cuentan para el modo secreto (modo-secreto.js).
 
-import { alAusentarse, quieto, calma } from "./ausencia.js";
+import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
 
 const MIRAR = 2500;   // ms que deja el cartel del final antes de repartir otra
 const MAREO = 4500;   // ms que se quedan contra la pared después de una explosión
@@ -121,7 +121,7 @@ export function decidir({ w, h, minas, casillas }, cerca = { x: 0, y: 0 }, f = F
 
 const celda = () => document.querySelector(".celda.buscaminas.activa");
 const acabada = (c) => !c.querySelector(".bm-fin").hidden;
-const esperar = (ms) => new Promise(r => setTimeout(r, ms));
+const esperar = (ms) => new Promise(r => setTimeout(r, ms * lento()));   // en calma, a cámara lenta
 
 let partida = 0;      // cambia al parar: la jugada que estaba a medias se entera y lo deja
 let haJugado = false;
@@ -156,7 +156,7 @@ async function ir(b, el, prisa = false) {
   const x = r.left + r.width / 2 - b.el.offsetWidth / 2, y = r.top + r.height / 2 - b.el.offsetHeight * 0.85;
   const ms = Math.min(1000, (prisa ? 150 : 300) + Math.hypot(x - b.x, y - b.y) * (prisa ? 0.8 : 1.8));
   if (Math.abs(x - b.x) > 2) b.el.classList.toggle("derecha", x > b.x);   // los emojis miran a la izquierda
-  b.el.style.transition = `translate ${ms}ms ${prisa ? "cubic-bezier(0.5, 0, 1, 0.8)" : "ease-in-out"}`;
+  b.el.style.transition = `translate ${ms * lento()}ms ${prisa ? "cubic-bezier(0.5, 0, 1, 0.8)" : "ease-in-out"}`;
   b.el.style.translate = `${x}px ${y}px`;
   Object.assign(b, { x, y });
   await esperar(ms + 120);

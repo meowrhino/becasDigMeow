@@ -7,7 +7,7 @@
 //
 // Cuando una le da a algo lo dice en golpe.js, por si alguien quiere apartarse.
 
-import { alAusentarse, quieto, calma } from "./ausencia.js";
+import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
 import { golpe, algunTexto } from "./golpe.js";
 
 const PASO = 45;      // px por segundo cuando van de paseo
@@ -44,6 +44,7 @@ function hacia(p, [dx, dy]) {
  * defecto, a donde va); `arco`, los px que sube por el camino (un salto).
  */
 function tramo(p, desde, hasta, { ms, easing = "ease-in-out", espera = 0, arco = 0, cara = hasta }, luego) {
+  ms *= lento(); espera *= lento();   // en calma, a cámara lenta
   // Los emojis miran a la izquierda: para ir a la derecha se les da la vuelta.
   if (Math.abs(cara[0] - desde[0]) > 4) {
     p.mira = cara[0] > desde[0] ? -1 : 1;
@@ -126,7 +127,7 @@ function soltar() {
       sueltas.push(p);
       MODOS[p.modo](p, [0, 0]);
       // Cada una a su ritmo y con el pie cambiado, que no desfilen.
-      const ritmo = (350 + Math.random() * 200) / p.brio;
+      const ritmo = (350 + Math.random() * 200) / p.brio * lento();
       p.paso = el.animate(PASITO, { duration: ritmo, delay: -Math.random() * ritmo, iterations: Infinity, direction: "alternate", easing: "ease-in-out", composite: "add" });
     });
   });

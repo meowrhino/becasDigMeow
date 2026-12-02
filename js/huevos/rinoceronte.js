@@ -8,7 +8,7 @@
 // corriendo. En el modo «calma» nadie embiste: el rinoceronte cruza andando y
 // da la vuelta sin estamparse, y el gato se sube a las cosas sin tirarlas.
 
-import { alAusentarse, quieto, calma } from "./ausencia.js";
+import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
 import { golpe, algunTexto } from "./golpe.js";
 
 const PASO = 110;      // px por segundo: el rinoceronte, cuando solo anda
@@ -49,7 +49,7 @@ function mover(b, hasta, { ms, easing = "linear", espera = 0, curva = 0, aplasta
     });
   }
   cuadros.push({ transform: postura(b, fin) });
-  b.anda = b.el.animate(cuadros, { duration: Math.max(1, ms), delay: espera, fill: "both" });
+  b.anda = b.el.animate(cuadros, { duration: Math.max(1, ms * lento()), delay: espera * lento(), fill: "both" });   // en calma, a cámara lenta
   b.anda.onfinish = () => {
     Object.assign(b, fin);
     b.el.style.transform = postura(b);   // se queda donde ha llegado, ya sin la animación
@@ -72,7 +72,7 @@ function embestir(r) {
       const reloj = setInterval(() => {
         const c = r.el.getBoundingClientRect();
         golpe(c.left + c.width * hocico, c.top + c.height / 2, c.height, manso ? 0.35 : 1);
-      }, CADA);
+      }, CADA * lento());
       aqui.relojes.push(reloj);
       mover(r, { x: pared }, { ms: Math.abs(pared - r.x) / (manso ? PASO : CARGA) * 1000, easing: manso ? "ease-in-out" : "cubic-bezier(0.5, 0, 1, 0.8)" }, () => {
         clearInterval(reloj);

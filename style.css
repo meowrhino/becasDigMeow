@@ -1430,6 +1430,14 @@ html.js #seo-prerender {
 [data-tinte="calma"] body > .welcome-content { padding-inline: var(--margen); }
 [data-tinte="calma"] body > .welcome-content :is(.welcome-title, .welcome-tagline) { white-space: normal; }
 [data-tinte="calma"] .marquee-pista { animation: none; }
+/* Y a cámara lenta (manu, 2 dic 2026): los pasitos del gato y el rinoceronte,
+   las pegatinas al salir y el fundido al cambiar de página, más despacio. El
+   resto lo frena el JS (js/huevos/ausencia.js, `lento`; js/fila.js). */
+[data-tinte="calma"] .huevo-rino i { animation-duration: 1.35s; }
+[data-tinte="calma"] .huevo-rino span:first-child i { animation-duration: 0.9s; }
+[data-tinte="calma"] .bloque-emoji i { animation-duration: 1.2s; }
+:root[data-tinte="calma"]:not(.fundiendo-modo)::view-transition-old(root),
+:root[data-tinte="calma"]:not(.fundiendo-modo)::view-transition-new(root) { animation-duration: 0.9s; }   /* el de cambiar de modo es otro: .fundiendo-lento */
 [data-tinte="calma"] .marquee-pista > span[aria-hidden] { display: none; }
 
 /* ebook: letra de palo del sistema, más aire entre letras, palabras y
