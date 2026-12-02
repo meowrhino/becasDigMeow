@@ -53,7 +53,11 @@ function juntar(el) {
 
 function repasar() {
   const en1990 = raiz.dataset.tinte === "noventa";
-  if (!en1990) return document.querySelectorAll("[data-letras]").forEach(juntar);
+  if (!en1990) {
+    document.querySelectorAll("[data-letras]").forEach(juntar);
+    // Y el nombre de los que perdieron sus letras al repintarse (el `modo(claro)` de una ficha): que no se quede el de antes.
+    return document.querySelectorAll("[data-letras-nombre]").forEach(d => { d.removeAttribute("aria-label"); delete d.dataset.letrasNombre; });
+  }
   // Las hojas con texto de cada sitio (un enlace puede llevar un <span> dentro); sin hijos:
   // recién pintada, o repintada con texto nuevo (otro idioma, zoom(115%)). Las letras ya partidas se saltan.
   document.querySelectorAll(SITIOS).forEach(sitio => [sitio, ...sitio.querySelectorAll("*")].forEach(el => {
