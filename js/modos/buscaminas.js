@@ -1,0 +1,78 @@
+// ============================================
+// BUSCAMINAS — títulos, enlaces y controles, letra a letra
+// ============================================
+//
+// En el modo secreto (buscaminas; antes «1990», clave `noventa`; style.css,
+// MODOS DE COLOR) cada letra de los títulos
+// grandes, los enlaces y los controles lleva uno de los colores del 1, el 2 y
+// el 3 del buscaminas, al azar con el reparto de un tablero fácil (8×8, 8
+// minas: 68 % de unos, 27 % de doses, 6 % de treses), y al pasar el ratón se
+// barajan otra vez. El texto corrido no: ahí el verde y el rojo no se leen
+// sobre el gris (manu, 2 dic 2026; antes solo los títulos grandes).
+//
+// El CSS no sabe colorear por letra: aquí se parte el texto en un <span> por
+// letra. Se arranca solo al importarlo (index.js) y deshace lo hecho
+// al salir del modo. Sin imports.
+
+const raiz = document.documentElement;
+const SITIOS = "a, button:not(.bm-casilla), summary, h1, h2, h3, .about-pregunta, body > .welcome-content .marquee-pista > span";
+const MARQUEE = ".marquee-pista";
+const color = () => { const r = Math.random(); return r < 0.68 ? "#0000ff" : r < 0.94 ? "#008000" : "#ff0000"; };
+
+function partir(el) {
+  const texto = el.textContent;
+  // En el marquee las copias van iguales de dos en dos: la pista corre justo
+  // la mitad (js/pages.js) y con colores distintos el bucle daría un salto.
+  const gemela = el.parentElement.classList.contains("marquee-pista") ? el.previousElementSibling?.previousElementSibling : null;
+  el.dataset.letras = texto;
+  el.textContent = "";
+  [...texto].forEach((letra, i) => {
+    const s = document.createElement("span");
+    s.textContent = letra;
+    s.setAttribute("aria-hidden", "true");
+    s.style.color = gemela?.children[i]?.style.color || color();
+    el.append(s);
+  });
+  // Un lector de pantalla sigue leyendo la palabra entera, no letra a letra:
+  // el nombre va en el título o en el enlace que la lleva.
+  const dueño = el.closest("a, button, summary, h1, h2, h3");
+  // Con el texto de todas sus hojas partidas y al día si cambia (zoom(115%)).
+  if (dueño && !el.closest("[aria-hidden='true']") && (!dueño.hasAttribute("aria-label") || dueño.dataset.letrasNombre)) {
+    const hojas = dueño.dataset.letras ? [dueño] : dueño.querySelectorAll("[data-letras]");
+    dueño.setAttribute("aria-label", [...hojas].map(h => h.dataset.letras.trim()).join(" "));
+    dueño.dataset.letrasNombre = "1";
+  }
+}
+
+function juntar(el) {
+  if (el.firstElementChild) el.textContent = el.dataset.letras;   // repintada con texto nuevo (modo(claro)): se queda el nuevo
+  delete el.dataset.letras;
+  const dueño = el.closest("[data-letras-nombre]");
+  if (dueño) { dueño.removeAttribute("aria-label"); delete dueño.dataset.letrasNombre; }
+}
+
+function repasar() {
+  const en1990 = raiz.dataset.tinte === "noventa";
+  if (!en1990) return document.querySelectorAll("[data-letras]").forEach(juntar);
+  // Las hojas con texto de cada sitio (un enlace puede llevar un <span> dentro); sin hijos:
+  // recién pintada, o repintada con texto nuevo (otro idioma, zoom(115%)). Las letras ya partidas se saltan.
+  document.querySelectorAll(SITIOS).forEach(sitio => [sitio, ...sitio.querySelectorAll("*")].forEach(el => {
+    if (!el.firstElementChild && el.textContent.trim() && !el.parentElement.closest("[data-letras]")) partir(el);
+  }));
+}
+
+// Al pasar el ratón, sus letras se barajan. En el marquee no: las copias gemelas tienen que ir iguales.
+document.addEventListener("pointerover", (e) => {
+  if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse") return;
+  const sitio = e.target.closest?.(SITIOS);
+  if (!sitio || sitio.closest(MARQUEE)) return;
+  sitio.querySelectorAll("[data-letras] > span").forEach(s => { s.style.color = color(); });
+});
+
+// Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro
+// idioma). Lo que hace `repasar` vuelve a avisar, pero la segunda pasada ya no
+// toca nada.
+let pendiente = 0;
+const avisar = () => { pendiente ||= requestAnimationFrame(() => { pendiente = 0; repasar(); }); };
+new MutationObserver(avisar).observe(raiz, { attributes: true, attributeFilter: ["data-tinte"], childList: true, subtree: true });
+repasar();

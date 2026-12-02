@@ -9,8 +9,8 @@
 
 import { montarFila } from "./fila.js";
 import { emojiAlCentro, enMovil } from "./pegatinas.js";
-import { ZOOMS, modoActual, ponerModo, modosVisibles, cerrarAlClicarFuera } from "./controles.js";
-import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
+import { ZOOMS, modoActual, ponerModo, fundirModo, modosVisibles, rotular, cerrarAlClicarFuera } from "./controles.js";
+import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color (html, cielo, ebook y buscaminas)
 import { ponerTitulo } from "./titulo-corto.js";
 
 // En la pestaña, tras el primer gesto, el nombre de la página (el h1): «almudena gonzález · meowrhino».
@@ -21,7 +21,7 @@ if (h1) ponerTitulo(document.title, `${h1} · meowrhino`);
 const visibles = modosVisibles();
 document.querySelectorAll(".controles [data-modo]").forEach(boton => {
   boton.hidden = !visibles.includes(boton.dataset.modo);
-  boton.addEventListener("click", () => { ponerModo(boton.dataset.modo); marcarModo(); });
+  boton.addEventListener("click", () => fundirModo(boton.dataset.modo, () => { ponerModo(boton.dataset.modo); marcarModo(); }));
 });
 
 /** El modo activo, subrayado, y su nombre en `modo(…)`. */
@@ -32,7 +32,7 @@ function marcarModo() {
     b.classList.toggle("is-active", es);
     if (es) {
       const resumen = b.closest(".desplegable").querySelector("summary");
-      resumen.textContent = resumen.textContent.replace(/\(.*\)/, `(${b.textContent})`);
+      rotular(resumen, resumen.textContent.replace(/\(.*\)/, `(${b.textContent})`));
     }
   });
 }
@@ -44,7 +44,9 @@ document.querySelectorAll("[data-zoom]").forEach(boton => {
   boton.addEventListener("click", () => {
     zoomIdx = Math.min(ZOOMS.length - 1, Math.max(0, zoomIdx + Number(boton.dataset.zoom)));
     document.documentElement.style.setProperty("--zoom", ZOOMS[zoomIdx] / 100);
-    boton.closest(".desplegable").querySelector("summary").textContent = `zoom(${ZOOMS[zoomIdx]}%)`;
+    const caja = boton.closest(".desplegable");
+    rotular(caja.querySelector("summary"), `zoom(${ZOOMS[zoomIdx]}%)`);
+    caja.querySelector(".zoom-pct").textContent = `${ZOOMS[zoomIdx]}%`;
   });
 });
 

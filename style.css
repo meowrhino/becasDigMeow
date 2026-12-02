@@ -1395,9 +1395,9 @@ html.js #seo-prerender {
    MODOS DE COLOR — además de claro y oscuro, cinco tintes y uno secreto
    (lista de manu, 1 dic 2026; js/controles.js). Cada uno va encima de uno de
    los dos de siempre y cambia lo suyo; lo demás lo hereda. Tres sirven a
-   alguien: calma (nada se mueve solo), ebook (letra legible y aire, para
+   alguien: calma (todo va más tranquilo), ebook (letra legible y aire, para
    dislexia) y contraste (contraste alto, para baja visión). Los otros son de
-   juego: html, hora y 1990.
+   juego: html, cielo (clave `hora`) y buscaminas (clave `noventa`).
    Las variables van en `:root[data-tinte]` para ganar al `:root` de LA V3,
    donde nacen `--font-text` y `--fondo-trama`.
    `--fusion` es la tinta de lo que va con `difference` (barra, controles,
@@ -1405,6 +1405,9 @@ html.js #seo-prerender {
    fondo muy claro o muy oscuro.
    ============================================ */
 :root { --fusion: #fff; --ojo-inknut: 0.53; }   /* el ojo: lo que mide la x de la Inknut respecto al cuerpo */
+/* Al cambiar de modo a mano, la página entera se funde (js/controles.js, fundirModo). */
+.fundiendo-modo::view-transition-old(root),
+.fundiendo-modo::view-transition-new(root) { animation-duration: 0.7s; animation-timing-function: ease-in-out; }
 
 /* Sin fusión: en estos la barra, los controles y el marquee llevan su propio
    color (el fondo es un tono medio, o `difference` les cambiaría el color). */
@@ -1412,8 +1415,10 @@ html.js #seo-prerender {
 
 /* calma: ni blanco ni negro, fondo liso y los textos que pasan, quietos: el
    nombre y la frase de la portada, una vez y a la izquierda (pausados se
-   quedaban cortados a media palabra). La fila de webs y sus vídeos los para
-   js/fila.js, y las pegatinas que cambian, js/pegatinas.js. */
+   quedaban cortados a media palabra). Lo demás sigue, pero tranquilo (manu,
+   2 dic 2026): la fila de webs y sus vídeos, las pegatinas (cambian más
+   despacio, js/pegatinas.js) y los huevos (pasean sin embestir ni explotar,
+   js/huevos/ausencia.js). Quieto del todo solo con «reducir movimiento». */
 :root[data-tinte="calma"] {
   --bg: #cfd8cd;
   --bg-hover: #c3cdc1;
@@ -1434,7 +1439,9 @@ html.js #seo-prerender {
 /* ebook: letra de palo del sistema, más aire entre letras, palabras y
    líneas, y fondo crema liso. El aire es lo que tiene evidencia (dislexia); la
    letra, menos. `font-size-adjust` la iguala en tamaño a la Inknut, que es
-   muy ancha: sin él todo lo pequeño se quedaba diminuto. */
+   muy ancha: sin él todo lo pequeño se quedaba diminuto. El 2 dic 2026 se
+   probaron un amarillo vivo y un ámbar («pantalla de lector») y manu volvió a
+   este crema. */
 :root[data-tinte="ebook"] {
   --bg: #fbf4d9;
   --bg-hover: #f3eac4;
@@ -1452,6 +1459,24 @@ html.js #seo-prerender {
   font-size-adjust: var(--ojo-inknut);
 }
 :root[data-tinte="ebook"] :is(p, li) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
+/* Lo suyo: el parpadeo de tinta electrónica al pasar de página (js/modos/ebook.js).
+   La pantalla entera se invierte, vuelve, se invierte a medias y se queda: a
+   golpes, sin fundido, como un lector al refrescar. */
+.ebook-parpadeo {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 2);
+  pointer-events: none;
+  -webkit-backdrop-filter: invert(1);
+  backdrop-filter: invert(1);
+  animation: ebook-parpadeo 0.42s steps(1, end) forwards;
+}
+@keyframes ebook-parpadeo {
+  0% { opacity: 1; }
+  45% { opacity: 0; }
+  60% { opacity: 1; -webkit-backdrop-filter: invert(1) contrast(0.5); backdrop-filter: invert(1) contrast(0.5); }
+  80%, 100% { opacity: 0; }
+}
 
 /* contraste: alto. Negro, letra blanca y un color por tipo de cosa
    (títulos, enlaces, dónde estás, controles), todos por encima de 7:1; lo que
@@ -1502,11 +1527,44 @@ html.js #seo-prerender {
 [data-tinte="html"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular) { font-weight: 700; }
 [data-tinte="html"] body > .welcome-content :is(.welcome-title, .welcome-tagline) { color: #000000; text-decoration: none; }
 [data-tinte="html"] body > .welcome-content .welcome-title { font-weight: 700; }
+/* Cada cosa en su caja, con la etiqueta que la abre encima y la que la cierra
+   debajo, como en un editor de código (manu, 2 dic 2026). js/modos/html.js
+   marca con `con-etq` cada título, párrafo y enlace y la barra,
+   y les pone un <span class="etq" data-etq="p"> vacío: los nombres los
+   escriben sus seudoelementos, así no se copian al seleccionar. La que abre va
+   a la izquierda y la que cierra a la derecha: comparten el hueco entre dos
+   cajas. La caja, ceñida a su texto. */
+[data-tinte="html"] .con-etq { outline: 1px solid var(--border-hover); }
+[data-tinte="html"] .etq-rel { position: relative; }
+[data-tinte="html"] main .etq-rel { width: fit-content; }
+/* El hueco para las etiquetas: casi todo va sin margen arriba y pegado a lo
+   anterior. Las tres que ya traen el suyo, no. */
+[data-tinte="html"] main .etq-rel:not(.proy-datos, .footer-nota, .footer-frase) { margin-top: 1rem; }
+[data-tinte="html"] .etq {
+  color: var(--text-secondary);
+  font: 400 0.72rem/1.3 var(--font-text);
+  font-size-adjust: none;
+  letter-spacing: 0;
+  word-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+}
+[data-tinte="html"] .etq::before { content: "<" attr(data-etq) ">"; }
+[data-tinte="html"] .etq-cierra::before,
+[data-tinte="html"] .etq-caja::after { content: "</" attr(data-etq) ">"; }
+/* La de una caja ocupa su caja entera y cuelga de ella las dos etiquetas. */
+[data-tinte="html"] .etq-caja { position: absolute; inset: 0; }
+[data-tinte="html"] .etq-caja::before { position: absolute; left: 0; bottom: calc(100% + 1px); }
+[data-tinte="html"] .etq-caja::after { position: absolute; right: 0; top: calc(100% + 1px); }
 
 /* hora: el cielo de la hora de quien mira (`data-hora`, que pone
-   js/controles.js: alba 6–10, dia 10–18, tarde 18–21, noche). El fondo es un
-   degradado de arriba abajo y `--bg` su color medio, para lo que tapa. Sin
-   `data-hora`, el de día. */
+   js/controles.js con el sol de verdad: alba, dia, tarde y noche). El fondo es
+   un degradado de arriba abajo y `--bg` su color medio, para lo que tapa. Sin
+   `data-hora`, el de día.
+   Delante va `--resplandor`: el cielo es más claro por donde está el sol (o la
+   luna), que js/modos/cielo.js coloca con `--cielo-x` y `--cielo-y`; sin ellas,
+   la luz viene de arriba. `--luz` es su color en cada tramo. Nada dibujado: un
+   sol y una luna se probaron y se descartaron (manu, 2 dic 2026). */
 :root[data-tinte="hora"] {
   --bg: #e6f3ff;
   --bg-hover: #d6eaff;
@@ -1518,7 +1576,9 @@ html.js #seo-prerender {
   --border-hover: rgba(12, 35, 64, 0.5);
   --overlay-bg: rgba(230, 243, 255, 0.97);
   --fusion: #0c2340;
-  --fondo-trama: linear-gradient(180deg, #cfe8ff, #f6fbff);
+  --luz: rgba(255, 255, 255, 0.95);
+  --resplandor: radial-gradient(circle at var(--cielo-x, 50%) var(--cielo-y, 12%), var(--luz) 0, transparent 75vmax);
+  --fondo-trama: var(--resplandor), linear-gradient(180deg, #cfe8ff, #f6fbff);
 }
 :root[data-tinte="hora"][data-hora="alba"] {
   --bg: #ffe3d8;
@@ -1531,7 +1591,8 @@ html.js #seo-prerender {
   --border-hover: rgba(59, 24, 48, 0.5);
   --overlay-bg: rgba(255, 227, 216, 0.97);
   --fusion: #3b1830;
-  --fondo-trama: linear-gradient(180deg, #ffd9e1, #ffeccf);
+  --luz: rgba(255, 246, 205, 0.95);
+  --fondo-trama: var(--resplandor), linear-gradient(180deg, #ffd9e1, #ffeccf);
 }
 :root[data-tinte="hora"][data-hora="tarde"] {
   --bg: #ffc79a;
@@ -1544,7 +1605,8 @@ html.js #seo-prerender {
   --border-hover: rgba(58, 21, 5, 0.5);
   --overlay-bg: rgba(255, 199, 154, 0.97);
   --fusion: #3a1505;
-  --fondo-trama: linear-gradient(180deg, #ffb680 0%, #ffd0a8 55%, #f7b6c9 100%);
+  --luz: rgba(255, 240, 180, 0.95);
+  --fondo-trama: var(--resplandor), linear-gradient(180deg, #ffb680 0%, #ffd0a8 55%, #f7b6c9 100%);
 }
 :root[data-tinte="hora"][data-hora="noche"] {
   --bg: #0c1230;
@@ -1557,7 +1619,9 @@ html.js #seo-prerender {
   --border-hover: rgba(232, 236, 255, 0.5);
   --overlay-bg: rgba(12, 18, 48, 0.97);
   --fusion: #e8ecff;
+  --luz: rgba(140, 156, 230, 0.3);
   --fondo-trama:
+    var(--resplandor),
     radial-gradient(circle at 23% 31%, #e8ecff 0 0.7px, transparent 1.2px) 0 0 / 173px 211px,
     radial-gradient(circle at 71% 63%, rgba(232, 236, 255, 0.7) 0 0.9px, transparent 1.4px) 0 0 / 257px 189px,
     radial-gradient(circle at 42% 83%, rgba(232, 236, 255, 0.5) 0 0.6px, transparent 1.1px) 0 0 / 131px 157px,
@@ -1570,15 +1634,19 @@ html.js #seo-prerender {
 [data-tinte="hora"] body > .welcome-content .welcome-tagline { color: var(--text-secondary); }
 [data-tinte="hora"] .desplegable > summary:hover,
 [data-tinte="hora"] .control-btn:hover { color: var(--text); }
+/* Al elegir el modo, el día pasa hasta la hora de ahora: un fundido por tramo (js/modos/cielo.js). */
+.cielo-pasando::view-transition-old(root),
+.cielo-pasando::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: linear; }
 
-/* 1990: el gris de las ventanas de entonces y los colores del 1, el 2 y el 3
+/* buscaminas (antes «1990»; clave `noventa`): el gris de las ventanas de entonces y los colores del 1, el 2 y el 3
    del buscaminas. Es el modo secreto: no está en la lista hasta que ganas
    (js/controles.js, js/huevos/modo-secreto.js). El reparto imita un tablero
    fácil (8×8, 8 minas: 68 % de unos, 27 % de doses, 6 % de treses): azul casi
    todo lo que se pulsa, verde uno de cada cuatro enlaces, rojo solo en grande
    (el título de la página) y al pasar el ratón, que en letra pequeña no se
-   lee. Aquí el reparto es fijo; en los títulos grandes va letra a letra y al
-   azar, y eso lo hace js/letras-1990.js (lo de aquí es lo que se ve sin él). */
+   lee. Aquí el reparto es fijo; en títulos, enlaces y controles va letra a
+   letra y al azar desde el 2 dic 2026, y eso lo hace js/modos/buscaminas.js (lo de
+   aquí es lo que se ve sin él). */
 :root[data-tinte="noventa"] {
   --bg: #c0c0c0;
   --bg-hover: #b2b2b2;
@@ -1653,10 +1721,6 @@ html.js #seo-prerender {
 .menu-btn:hover { color: #999; }
 .menu-vecinos .menu-btn::after { content: ","; margin-right: 0.45em; display: inline-block; }   /* inline-block: el subrayado de la página en la que estás no coge la coma */
 .menu-vecinos [aria-current] { text-decoration: underline; text-underline-offset: 0.25em; }
-/* En un móvil la barra entera no cabe en una línea al lado del emoji de las
-   páginas de texto («menú» caía solo a la segunda): se va el nombre del
-   estudio, y a la portada se llega por «menú» (30 nov 2026). */
-@media (max-width: 480px) { .menu-vecinos .solo-ancho { display: none; } }
 
 /* --- Vista, zoom, modo e idioma, abajo a la derecha. Cada uno despliega sus opciones hacia
    arriba en una cajita, como un tooltip. Cerrados llevan el mismo `difference`
@@ -1668,9 +1732,20 @@ html.js #seo-prerender {
   bottom: var(--barra);
   z-index: var(--z-header);
   display: flex;
+  /* Si no caben en una línea (320 px con «mode(minesweeper)»), el primero sube a otra en vez de salirse por la izquierda. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100dvw - 2 * var(--margen));
   align-items: baseline;
-  gap: 1.4em;
+  /* Tan juntos como las páginas de la barra de arriba, que se separan con una coma (manu, 2 dic 2026; antes 1.4em). */
+  gap: 0.2em calc(var(--chico) * 0.9);
   mix-blend-mode: difference;
+}
+/* En el móvil, más pequeños y solo el nombre, «zoom modo idioma»: el valor
+   (js/controles.js, rotular) se ve al desplegar. El contacto de la portada, a juego. */
+@media (max-width: 600px) {
+  .controles .desplegable > summary, .controles > .control-btn, .contacto-portada .menu-btn { font-size: calc(var(--chico) * 0.88); }
+  .control-valor { display: none; }
 }
 .desplegable { position: relative; }
 .desplegable > summary { list-style: none; color: #999; }
@@ -1718,6 +1793,8 @@ html.js #seo-prerender {
   .desplegable-opciones .menu-btn { line-height: 1.7; }
 }
 .desplegable-opciones .menu-btn:hover { color: color-mix(in srgb, var(--bg) 60%, var(--text)); }
+/* El % del zoom, entre el − y el +: se lee, no se pulsa. */
+.desplegable-opciones .zoom-pct { cursor: default; pointer-events: none; }
 .desplegable-opciones .menu-btn.is-active { text-decoration: underline; text-underline-offset: 0.25em; }
 /* La letra crece con la pantalla: 15 px hasta unos 1000 px de ancho (el móvil
    no cambia) y hasta 21 px en una grande. En 15 px fijos, en un ordenador las
@@ -2234,14 +2311,11 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
 }
 
 /* --- Pantallas muy estrechas (320 px): la barra no cabe en una línea al lado
-   del emoji de las páginas de texto, así que el emoji no sale; y los tres
-   controles en inglés («zoom(100%) mode(light) language(en)») se salían 4 px
-   por la izquierda, así que van más juntos. Aquí al final, para pisar las
-   reglas de móvil de más arriba. --- */
+   del emoji de las páginas de texto, así que el emoji no sale. Aquí al final,
+   para pisar las reglas de móvil de más arriba. --- */
 @media (max-width: 340px) {
   .bloque-emoji { display: none; }
   body:has(.celda.activa .bloque-emoji.visible) .header-topright { max-width: calc(100dvw - 2 * var(--margen)); }
-  .controles { gap: 1em; }
 }
 
 /* --- En pantallas táctiles, los enlaces pequeños (la barra, los controles, los

@@ -36,7 +36,7 @@ import {
 import { slugify, RUTA_CELDAS } from "./js/rutas.js";
 import { renderArchivePrerenderHTML } from "./js/archive-pages.js";
 import { renderLandingHTML } from "./js/landing-template.js";
-import { MODOS, NOMBRES_MODO, franjaHora, BARRA, etiquetaMenu, etiquetaModo, etiquetaIdioma, textosZoom } from "./js/controles.js";
+import { MODOS, NOMBRES_MODO, franjaHora, BARRA, etiquetaMenu, etiquetaModo, etiquetaIdioma, textosZoom, rotuloHTML } from "./js/controles.js";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 // Cada servidor de desarrollo puede escribir en su propia carpeta
@@ -575,8 +575,8 @@ let zonas = null;
 function barraHTML(idioma) {
   zonas ??= leerJSON("data.json").zoneLabels || {};
   const tabla = RUTA_CELDAS[idioma.code];
-  const paginas = BARRA.map(({ nombre, texto, soloAncho }) =>
-    `<a class="menu-btn barra-pagina${soloAncho ? " solo-ancho" : ""}" href="${esc(tabla[nombre])}">${esc(texto || pick(zonas[nombre], idioma.code) || nombre)}</a>`).join("");
+  const paginas = BARRA.map(({ nombre, texto }) =>
+    `<a class="menu-btn barra-pagina" href="${esc(tabla[nombre])}">${esc(texto || pick(zonas[nombre], idioma.code) || nombre)}</a>`).join("");
   return `<nav class="menu-vecinos">${paginas}</nav>
     <a class="menu-btn" href="${esc(tabla.welcome)}#menu">${etiquetaMenu(idioma.code)}</a>`;
 }
@@ -598,9 +598,9 @@ function controlesHTML(idioma, idiomas, zoom = true) {
   ).join("");
   const [menos, mas] = textosZoom(idioma.code);
   return `  <div class="controles">${zoom ? `
-    <details class="desplegable" name="controles"><summary class="menu-btn">zoom(100%)</summary><div class="desplegable-opciones"><button type="button" class="menu-btn" data-zoom="-1" aria-label="${menos}">−</button><button type="button" class="menu-btn" data-zoom="1" aria-label="${mas}">+</button></div></details>` : ""}
-    <details class="desplegable" name="controles"><summary class="menu-btn">${etiquetaModo(idioma.code)}(${nombres.claro})</summary><div class="desplegable-opciones">${modos}</div></details>${langs ? `
-    <details class="desplegable" name="controles"><summary class="menu-btn">${etiquetaIdioma(idioma.code)}(${esc(idioma.code)})</summary><div class="desplegable-opciones">${langs}</div></details>` : ""}
+    <details class="desplegable" name="controles"><summary class="menu-btn">${rotuloHTML("zoom(100%)")}</summary><div class="desplegable-opciones"><button type="button" class="menu-btn" data-zoom="-1" aria-label="${menos}">−</button><span class="menu-btn zoom-pct" aria-live="polite">100%</span><button type="button" class="menu-btn" data-zoom="1" aria-label="${mas}">+</button></div></details>` : ""}
+    <details class="desplegable" name="controles"><summary class="menu-btn">${rotuloHTML(`${etiquetaModo(idioma.code)}(${nombres.claro})`)}</summary><div class="desplegable-opciones">${modos}</div></details>${langs ? `
+    <details class="desplegable" name="controles"><summary class="menu-btn">${rotuloHTML(`${etiquetaIdioma(idioma.code)}(${esc(idioma.code)})`)}</summary><div class="desplegable-opciones">${langs}</div></details>` : ""}
   </div>`;
 }
 

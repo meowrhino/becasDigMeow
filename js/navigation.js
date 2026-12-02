@@ -7,7 +7,7 @@
 
 import { modoActual, aplicarModo, nombreModo } from "./theme.js";
 import { normalizarRuta as normalizar } from "./rutas.js";
-import { ZOOMS, modosVisibles, etiquetaModo, etiquetaIdioma, textosZoom, cerrarAlClicarFuera } from "./controles.js";
+import { ZOOMS, modosVisibles, fundirModo, etiquetaModo, etiquetaIdioma, textosZoom, rotular, cerrarAlClicarFuera } from "./controles.js";
 
 // --- Elemento raíz ---
 const app = document.getElementById("content");
@@ -264,7 +264,7 @@ function desplegable(etiqueta, opciones) {
   caja.setAttribute("name", "controles");
   const resumen = document.createElement("summary");
   resumen.classList.add("menu-btn");
-  resumen.textContent = etiqueta;
+  rotular(resumen, etiqueta);
   const lista = document.createElement("div");
   lista.classList.add("desplegable-opciones");
   opciones.forEach(({ texto, nombre, activa, alPulsar, href, hreflang }) => {
@@ -356,19 +356,26 @@ function pintarVecinosHeader() {
     });
   }
 
-  // zoom(100%): solo en las páginas de texto; despliega el − y el +
+  // zoom(100%): solo en las páginas de texto; despliega − 100% +
   if (!abierto && CON_ZOOM.has(getNombrePagina())) {
     const cambiar = (paso) => {
       zoomIdx = Math.min(ZOOMS.length - 1, Math.max(0, zoomIdx + paso));
       document.documentElement.style.setProperty("--zoom", ZOOMS[zoomIdx] / 100);
       window.dispatchEvent(new Event("resize"));   // los degradados de scroll se recalculan
-      zoom.querySelector("summary").textContent = `zoom(${ZOOMS[zoomIdx]}%)`;
+      rotular(zoom.querySelector("summary"), `zoom(${ZOOMS[zoomIdx]}%)`);
+      pct.textContent = `${ZOOMS[zoomIdx]}%`;
     };
     const [menos, mas] = textosZoom(document.documentElement.lang);
     const zoom = desplegable(`zoom(${ZOOMS[zoomIdx]}%)`, [
       { texto: "−", nombre: menos, alPulsar: () => cambiar(-1) },
       { texto: "+", nombre: mas, alPulsar: () => cambiar(1) },
     ]);
+    // Entre el − y el +, el % que hay puesto (− 100% +).
+    const pct = document.createElement("span");
+    pct.className = "menu-btn zoom-pct";
+    pct.setAttribute("aria-live", "polite");
+    pct.textContent = `${ZOOMS[zoomIdx]}%`;
+    zoom.querySelector(".desplegable-opciones").firstChild.after(pct);
   }
 
   // modo(claro): claro, oscuro y los tintes (js/theme.js). En el mapa, solo
@@ -378,7 +385,7 @@ function pintarVecinosHeader() {
   desplegable(`${etiquetaModo(document.documentElement.lang)}(${nombreModo(modo)})`, modos.map(m => ({
     texto: nombreModo(m),
     activa: m === modo,
-    alPulsar: () => { aplicarModo(m); pintarVecinosHeader(); },
+    alPulsar: () => fundirModo(m, () => { aplicarModo(m); pintarVecinosHeader(); }),
   })));
 
   // idioma(es): despliega los tres, como enlaces a esta misma página en cada uno
@@ -396,13 +403,12 @@ function pintarVecinosHeader() {
 
   // Las páginas de la barra. Con el mapa abierto sobran: están en el mapa.
   if (abierto) return;
-  (BARRA_FIJA || conectadas()).forEach(({ nombre, texto, soloAncho }) => {
+  (BARRA_FIJA || conectadas()).forEach(({ nombre, texto }) => {
     const boton = botonBarra(texto || traducirNombre(nombre), "pagina", () => {
       irACeldaLlamada(nombre);
       actualizarVista();
     });
     if (BARRA_FIJA && nombre === getNombrePagina()) boton.setAttribute("aria-current", "page");
-    boton.classList.toggle("solo-ancho", !!soloAncho);
   });
 }
 
@@ -767,6 +773,8 @@ export function actualizarVista({ historial = true } = {}) {
     activa.classList.add("activa");
   }
   deslizar(saliente, activa);
+  // Para quien quiera enterarse de que se ha pasado de página (js/modos/ebook.js).
+  if (saliente && saliente !== activa) document.dispatchEvent(new CustomEvent("vista:cambia"));
   pintarVecinosHeader();
   pintarConstelacion();
   actualizarURL(historial);

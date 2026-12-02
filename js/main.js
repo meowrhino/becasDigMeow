@@ -35,7 +35,7 @@ import { rutaCelda, celdaDeRuta, ORIGEN } from "./rutas.js";
 import { cabeceraCelda, pickLang } from "./easy-template.js";
 import { ponerTitulo } from "./titulo-corto.js";
 import { setupKeyboardNav, setupResizeDebounce } from "./shell.js";
-import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
+import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color (html, cielo, ebook y buscaminas)
 
 // ============================================
 // Orquestador de renderizado

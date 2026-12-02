@@ -37,6 +37,16 @@
         "DIST=dist-3001 PORT=3001 npm run dev"
       ],
       "port": 3001
+    },
+    {
+      "name": "modos",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "DIST=dist-modos PORT=3007 npm run dev"
+      ],
+      "port": 3007,
+      "autoPort": false
     }
   ]
 }

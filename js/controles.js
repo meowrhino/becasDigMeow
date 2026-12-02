@@ -15,7 +15,7 @@
  * llaman ebook y contraste desde el mismo día). Los dos de siempre son el
  * tema (`data-theme`); los demás son un tinte (`data-tinte`, lo suyo está en
  * style.css) puesto encima de uno de los dos, del que heredan lo que no
- * cambian. Cada tinte sirve para algo: calma (nada se mueve), ebook (letra
+ * cambian. Cada tinte sirve para algo: calma (todo va más tranquilo), ebook (letra
  * legible y aire), contraste (contraste alto), html (la web sin estilo) y hora
  * (el cielo de la hora de quien mira). La clave es también el `data-tinte`.
  */
@@ -31,30 +31,54 @@ export const MODOS = {
   noventa: { base: "light", tinte: "noventa", secreto: true },
 };
 
+// «hora» se llama cielo desde el 2 dic 2026 (manu); la clave sigue siendo hora para no perder lo guardado.
+// Y «1990», buscaminas (mismo día): se gana jugando al buscaminas y lleva sus colores; la clave sigue siendo noventa.
+// «html» sale como html(beta) (manu, 2 dic 2026): sus cajas con etiquetas (js/modos/html.js) están a prueba.
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html", hora: "hora", noventa: "1990" },
-  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html", hora: "hour", noventa: "1990" },
-  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html", hora: "hora", noventa: "1990" },
+  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html(beta)", hora: "cielo", noventa: "buscaminas" },
+  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html(beta)", hora: "sky", noventa: "minesweeper" },
+  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html(beta)", hora: "cel", noventa: "buscamines" },
 };
 
 /**
- * El tramo del día del modo `hora` (`data-hora`, style.css). Sin imports ni
- * nada de fuera: build-seo.js la mete tal cual en el script de arranque.
- * shortcut: cambia de golpe y solo al cargar o al elegir el modo; un fundido
- * entre tramos, el día que se pida.
+ * El tramo del día del modo `hora` (`data-hora`, style.css), con el sol de
+ * verdad (manu, 2 dic 2026; antes eran horas fijas, 6, 10, 18 y 21, y en
+ * diciembre la web seguía naranja con la noche cerrada): el alba va de 36 min
+ * antes de salir el sol a 1 h 12 después; la tarde, de 1 h 18 antes de ponerse
+ * a media hora después. Si le pasas una lista `sol`, deja en ella a qué hora
+ * sale y a qué hora se pone (js/modos/cielo.js). Sin imports, ni nada de fuera,
+ * ni comentarios dentro: build-seo.js la mete tal cual en el script de arranque.
+ * Las cuentas: el día del año, la ecuación del tiempo (min), la declinación y
+ * medio día de luz (h); el mediodía, con el horario de verano de quien mira.
+ * shortcut: sin ubicación; es el sol de Barcelona (41,4° N, y 51 min de
+ * retraso sobre su huso) con el reloj de quien mira. Fuera de España se va
+ * hasta una hora y en el hemisferio sur las estaciones salen al revés: mirar
+ * la zona horaria el día que importe.
+ * shortcut: cambia solo al cargar o al elegir el modo, no con la pestaña abierta.
  */
-export const franjaHora = (h = new Date().getHours()) =>
-  h >= 6 && h < 10 ? "alba" : h >= 10 && h < 18 ? "dia" : h >= 18 && h < 21 ? "tarde" : "noche";
+export const franjaHora = (d = new Date(), sol) => {
+  const r = Math.PI / 180, a = d.getFullYear(), n = Math.floor((d - new Date(a, 0, 0)) / 864e5);
+  const b = 2 * Math.PI * (n - 81) / 364, ecuacion = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+  const dec = 23.45 * r * Math.sin(2 * Math.PI * (284 + n) / 365), lat = 41.39 * r;
+  const medio = Math.acos((Math.sin(-0.833 * r) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec))) / r / 15;
+  const verano = (Math.max(new Date(a, 0, 1).getTimezoneOffset(), new Date(a, 6, 1).getTimezoneOffset()) - d.getTimezoneOffset()) / 60;
+  const mediodia = 12 - ecuacion / 60 + 0.855 + verano, sale = mediodia - medio, sePone = mediodia + medio;
+  if (sol) sol.push(sale, sePone);
+  const h = d.getHours() + d.getMinutes() / 60;
+  return h < sale - 0.6 || h >= sePone + 0.5 ? "noche" : h < sale + 1.2 ? "alba" : h < sePone - 1.3 ? "dia" : "tarde";
+};
 
 /**
- * La barra de arriba, la misma en todas las páginas (manu, 30 nov 2026): la
- * portada con el nombre del estudio y las tres que busca quien llega de fuera
- * (qué hacemos, quiénes somos, cómo funciona). El resto está en «menú». Antes
- * eran las páginas vecinas, distintas en cada una, y en una landing solo
- * «portfolio». `nombre` es la celda; sin `texto`, su nombre traducido;
- * `soloAncho`, la que en un móvil no sale (style.css, .solo-ancho).
+ * La barra de arriba, la misma en todas las páginas (manu, 2 dic 2026): las
+ * tres que busca quien quiere una web, una por pregunta: cómo son vuestras webs
+ * (portfolio), quién está detrás y cómo le escribo (about, con el correo) y
+ * cómo funciona y cuánto cuesta (metodología, la reunión gratis y el
+ * presupuesto). La portada y el resto, en «menú». También en el móvil, donde
+ * caben en una línea (antes allí solo salía «menú»). Se probaron las nueve en
+ * pantalla grande y eran demasiadas. `nombre` es la celda; sin `texto`, su
+ * nombre traducido.
  */
-export const BARRA = [{ nombre: "welcome", texto: "meowrhino", soloAncho: true }, { nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
+export const BARRA = [{ nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
 export const etiquetaMenu = (lang) => (lang === "en" ? "menu" : "menú");
 
 /** Los pasos de `zoom(…)`, en %. La letra la escala `--zoom` (style.css). */
@@ -65,6 +89,21 @@ export const ZOOMS = [85, 100, 115, 130, 160, 200];   // hasta el 200 % que pide
 export const etiquetaModo = (lang) => (lang === "es" ? "modo" : "mode");
 export const etiquetaIdioma = (lang) => (lang === "en" ? "language" : "idioma");
 export const etiquetaVista = (lang) => (lang === "en" ? "view" : "vista");
+/**
+ * El texto de un control, `modo(claro)`, en dos trozos: el nombre y, aparte, el
+ * valor, que en el móvil no sale (style.css, .control-valor; manu, 2 dic 2026:
+ * abajo solo «zoom modo idioma», y el valor se ve al desplegar). `rotuloHTML`
+ * es para el HTML escrito de antemano (build-seo.js, con el texto ya escapado);
+ * `rotular`, para el que se pinta en la página.
+ */
+const TROZOS = /^([^(]+)(\(.*\))$/;
+export const rotuloHTML = (texto) => texto.replace(TROZOS, '<span>$1</span><span class="control-valor">$2</span>');
+export function rotular(resumen, texto) {
+  const [, nombre, valor] = texto.match(TROZOS) || [];
+  if (!nombre) return void (resumen.textContent = texto);
+  const trozo = (t, clase = "") => Object.assign(document.createElement("span"), { textContent: t, className: clase });
+  resumen.replaceChildren(trozo(nombre), trozo(valor, "control-valor"));
+}
 /** Los aria-label del − y el + del zoom. */
 export const textosZoom = (lang) => (lang === "en" ? ["smaller text", "larger text"] : ["letra más pequeña", "letra más grande"]);
 
@@ -98,6 +137,22 @@ export function ponerModo(modo, recordar = true) {
     else localStorage.removeItem(TINTE);
     localStorage.setItem(TEMA, base);
   } catch { /* con el almacenamiento bloqueado el modo se pone igual; solo no se recuerda */ }
+}
+
+/**
+ * Cambia de modo fundiendo la página entera, fondo y letra a la vez: una foto
+ * de antes se funde en la de después (manu, 2 dic 2026; un fundido de colores
+ * iba a destiempo con la letra). En calma, con menos movimiento o sin View
+ * Transitions (Firefox viejo), en seco. `cambio` pone el modo y repinta.
+ */
+let fundido;
+export function fundirModo(modo, cambio) {
+  const raiz = document.documentElement;
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches
+    || [raiz.dataset.tinte, MODOS[modo]?.tinte].includes("calma")) return cambio();
+  raiz.classList.add("fundiendo-modo");   // la duración, en style.css (MODOS DE COLOR)
+  const t = fundido = document.startViewTransition(cambio);
+  t.finished.finally(() => { if (fundido === t) raiz.classList.remove("fundiendo-modo"); });
 }
 
 // --- El modo secreto ---
