@@ -5,9 +5,10 @@
 // de gato: se acerca andando a algo, lo acecha, le salta encima, le da unos
 // toques con la pata y se sienta encima. Lo que tocan lo dicen en golpe.js:
 // las palabras saltan, las webs de la fila se tuercen. Cuando vuelves, salen
-// corriendo.
+// corriendo. En el modo «calma» nadie embiste: el rinoceronte cruza andando y
+// da la vuelta sin estamparse, y el gato se sube a las cosas sin tirarlas.
 
-import { alAusentarse, quieto } from "./ausencia.js";
+import { alAusentarse, quieto, calma } from "./ausencia.js";
 import { golpe, algunTexto } from "./golpe.js";
 
 const PASO = 110;      // px por segundo: el rinoceronte, cuando solo anda
@@ -62,17 +63,24 @@ function embestir(r) {
   const ancho = r.el.offsetWidth, alto = r.el.offsetHeight;
   const caja = algunTexto();
   const y = caja ? Math.max(0, Math.min(innerHeight - alto, (caja.top + caja.bottom - alto) / 2)) : r.y;
-  const pared = r.mira > 0 ? -ancho * 0.12 : innerWidth - ancho * 0.88;   // un poco más allá del borde: se da de morros
+  const manso = calma();   // de paseo: andando, apartando las palabras con el hocico y sin llegar a la pared
+  const pared = manso ? (r.mira > 0 ? 24 : innerWidth - ancho - 24)
+    : r.mira > 0 ? -ancho * 0.12 : innerWidth - ancho * 0.88;   // un poco más allá del borde: se da de morros
   const hocico = r.mira > 0 ? 0.2 : 0.8;                                    // por dónde pega: por delante
   mover(r, { y }, { ms: Math.abs(y - r.y) / PASO * 1000, easing: "ease-in-out" }, () =>
-    mover(r, { x: r.x + 22 * r.mira }, { ms: RESUELLO / 2, espera: RESUELLO / 2, easing: "ease-out" }, () => {
+    mover(r, { x: r.x + (manso ? 0 : 22 * r.mira) }, { ms: RESUELLO / 2, espera: RESUELLO / 2, easing: "ease-out" }, () => {
       const reloj = setInterval(() => {
         const c = r.el.getBoundingClientRect();
-        golpe(c.left + c.width * hocico, c.top + c.height / 2, c.height, 1);
+        golpe(c.left + c.width * hocico, c.top + c.height / 2, c.height, manso ? 0.35 : 1);
       }, CADA);
       aqui.relojes.push(reloj);
-      mover(r, { x: pared }, { ms: Math.abs(pared - r.x) / CARGA * 1000, easing: "cubic-bezier(0.5, 0, 1, 0.8)" }, () => {
+      mover(r, { x: pared }, { ms: Math.abs(pared - r.x) / (manso ? PASO : CARGA) * 1000, easing: manso ? "ease-in-out" : "cubic-bezier(0.5, 0, 1, 0.8)" }, () => {
         clearInterval(reloj);
+        if (manso) return mover(r, {}, { ms: 1, espera: azar(...MAREO) }, () => {
+          r.mira = -r.mira;   // se lo piensa, media vuelta y a pasear hacia el otro lado
+          r.el.style.transform = postura(r);
+          embestir(r);
+        });
         // Contra la ventana: la explosión sale siempre, haya palabras o no.
         golpe(r.mira > 0 ? 0 : innerWidth, r.y + alto / 2, alto, 1, true);
         r.el.classList.add("mareado");
@@ -107,9 +115,10 @@ function acechar(g) {
   mover(g, cerca, { ms: Math.hypot(cerca.x - g.x, cerca.y - g.y) / ANDA * 1000, easing: "ease-in-out" }, () => {
     g.mira = presa.x < g.x ? 1 : -1;
     g.el.classList.add("sentado");   // agazapado, sin mover un pelo
-    mover(g, presa, { ms: 300, espera: azar(700, 1600), curva: g.mira * 46, aplasta: 0.86 }, () => {
+    const manso = calma();   // se sube despacio y sin tirar nada
+    mover(g, presa, { ms: manso ? 700 : 300, espera: azar(700, 1600), curva: g.mira * 46, aplasta: 0.86 }, () => {
       g.el.classList.remove("sentado");
-      golpe(g.x + lado / 2, g.y + lado * 0.8, lado, 1);
+      golpe(g.x + lado / 2, g.y + lado * 0.8, lado, manso ? 0.4 : 1);
       toques(g, 2 + Math.floor(Math.random() * 3));
     });
   });

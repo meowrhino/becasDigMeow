@@ -12,7 +12,7 @@
 // limpio y en el nivel que había.
 // Sus clics son `isTrusted: false`: no cuentan para el modo secreto (modo-secreto.js).
 
-import { alAusentarse, quieto } from "./ausencia.js";
+import { alAusentarse, quieto, calma } from "./ausencia.js";
 
 const MIRAR = 2500;   // ms que deja el cartel del final antes de repartir otra
 const MAREO = 4500;   // ms que se quedan contra la pared después de una explosión
@@ -211,7 +211,7 @@ async function jugar(mia) {
     // Ya ha acabado (una mina abierta, o solo quedan tapadas las minas) y el cartel aún no sale.
     if (c.querySelector(".bm-casilla.mina") && !volado && pisada) {
       volado = true;
-      volar(pisada);
+      if (!calma()) volar(pisada);   // en calma no hay explosión (buscaminas-boom.js): se quedan donde están
       pensar(ultimo, dicho = frases().pierdo);
     }
     if (c.querySelector(".bm-casilla.mina") || t.casillas.filter(k => !k.abierta).length === t.minas) { await esperar(400); continue; }

@@ -7,7 +7,7 @@
 //
 // Cuando una le da a algo lo dice en golpe.js, por si alguien quiere apartarse.
 
-import { alAusentarse, quieto } from "./ausencia.js";
+import { alAusentarse, quieto, calma } from "./ausencia.js";
 import { golpe, algunTexto } from "./golpe.js";
 
 const PASO = 45;      // px por segundo cuando van de paseo
@@ -121,7 +121,7 @@ function soltar() {
         el, casa: [r.left + r.width / 2, r.top + r.height / 2], tam: r.height, mira: 1,
         giro: (parseFloat(getComputedStyle(el).rotate) || 0) * Math.PI / 180,
         brio: azar(0.75, 1.35),                          // cada una con su genio: unas más lentas, otras más vivas
-        modo: REPARTO[sueltas.length % REPARTO.length],  // por turnos, que haya de todo
+        modo: calma() ? "pasea" : REPARTO[sueltas.length % REPARTO.length],  // por turnos, que haya de todo; en calma, todas de paseo
       };
       sueltas.push(p);
       MODOS[p.modo](p, [0, 0]);

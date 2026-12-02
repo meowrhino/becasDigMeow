@@ -34,7 +34,7 @@ document.addEventListener("huevo:golpe", ({ detail: g }) => {
   g.tocadas++;
   suyo ??= modoActual();
   fundir(FUNDIDO);
-  const modos = modosVisibles().filter(m => m !== "calma");   // calma lo para todo, también la fiesta
+  const modos = modosVisibles().filter(m => m !== "calma");   // a calma no se salta: ahí nadie embiste (rinoceronte.js) y la fiesta se acabaría
   poner(modos[(modos.indexOf(modoActual()) + 1) % modos.length]);
 });
 

@@ -9,9 +9,13 @@
 const pedida = Number(new URLSearchParams(location.search).get("afk"));
 export const UNIDAD = (pedida > 0 ? pedida : 20) * 1000;
 
-/** Quien pide menos movimiento (al sistema, o con el modo «calma») no ve los huevos que se mueven. */
-const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
-export const quieto = { get matches() { return menosMovimiento.matches || document.documentElement.dataset.tinte === "calma"; } };
+/** Quien pide menos movimiento al sistema no ve los huevos que se mueven. */
+export const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+/**
+ * En el modo «calma» los huevos siguen saliendo, pero tranquilos: se pasea,
+ * nadie embiste y nada explota (manu, 2 dic 2026; antes calma los paraba).
+ */
+export const calma = () => document.documentElement.dataset.tinte === "calma";
 
 const esperas = new Set();   // { ms, irse, volver, reloj, ido }
 let ultimoSitio = "";

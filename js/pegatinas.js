@@ -24,9 +24,10 @@ import { escapeHTML } from "./utils.js";
 // Una pegatina puede ser una imagen en vez de un emoji: el navicon de una web
 // del portfolio cuando es un dibujo suyo (proyectos.json, `emoji`).
 const ES_IMAGEN = /\.(svg|webp|png)$/;
-// Quien pide menos movimiento, al sistema o con el modo «calma» (lo mismo que js/huevos/ausencia.js).
-const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
-const quieto = { get matches() { return menosMovimiento.matches || document.documentElement.dataset.tinte === "calma"; } };
+// Quien pide menos movimiento al sistema no las ve cambiar. En el modo «calma» cambian, pero más
+// despacio (manu, 2 dic 2026; lo mismo que js/huevos/ausencia.js).
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const calma = () => document.documentElement.dataset.tinte === "calma";
 export const enMovil = matchMedia("(max-width: 1024px)");   // ahí solo se ve la primera, en la barra (style.css)
 
 /**
@@ -59,10 +60,11 @@ export function emojiAlCentro(el, content) {
   span.className = "bloque-emoji";
   span.setAttribute("aria-hidden", "true");
   el.appendChild(span);
-  let actual = null, espera, emojis = [];
+  let actual = null, espera, emojis = [], tic = 0;
   // Mientras se lee un bloque, cada poco una pegatina se va y sale en otro sitio.
   setInterval(() => {
     // En el lienzo, solo en la celda que se ve; en una ficha `el` no es una celda.
+    if (calma() && ++tic % 3) return;   // en calma, una de cada tres veces
     if (!actual || quieto.matches || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (js/huevos/pegatinas-sueltas.js)
     const vieja = enMovil.matches ? span.children[0] : span.children[Math.floor(Math.random() * span.children.length)];
     if (!vieja || vieja.classList.contains("fuera")) return;
