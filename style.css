@@ -1398,6 +1398,8 @@ html.js #seo-prerender {
 /* Al cambiar de modo a mano, la página entera se funde (js/controles.js, fundirModo). */
 .fundiendo-modo::view-transition-old(root),
 .fundiendo-modo::view-transition-new(root) { animation-duration: 0.7s; animation-timing-function: ease-in-out; }
+.fundiendo-lento::view-transition-old(root),
+.fundiendo-lento::view-transition-new(root) { animation-duration: 1.4s; }   /* a calma y desde calma */
 
 /* Sin fusión: en estos la barra, los controles y el marquee llevan su propio
    color (el fondo es un tono medio, o `difference` les cambiaría el color). */

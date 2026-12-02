@@ -12,7 +12,7 @@
 //  - El día que pasa: al elegir el modo a mano, la página se funde a la noche
 //    y el día corre desde medianoche hasta ahora, y ahí se para. Antes de
 //    amanecer no hay día que pasar. Va detrás del fundido de modo
-//    (`fundirModo`, js/controles.js) y solo si lo hay: en calma, con menos
+//    (`fundirModo`, js/controles.js) y solo si lo hay: con menos
 //    movimiento o sin View Transitions, el cielo se pone en seco.
 //
 // Las horas del sol las da `franjaHora` (js/controles.js). Se probaron y se

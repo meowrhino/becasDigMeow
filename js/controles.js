@@ -142,17 +142,20 @@ export function ponerModo(modo, recordar = true) {
 /**
  * Cambia de modo fundiendo la página entera, fondo y letra a la vez: una foto
  * de antes se funde en la de después (manu, 2 dic 2026; un fundido de colores
- * iba a destiempo con la letra). En calma, con menos movimiento o sin View
- * Transitions (Firefox viejo), en seco. `cambio` pone el modo y repinta.
+ * iba a destiempo con la letra). Al entrar o salir de calma, el doble de
+ * lento (`fundiendo-lento`; antes ahí era en seco, y manu lo echó de menos).
+ * Con menos movimiento o sin View Transitions (Firefox viejo), en seco.
+ * `cambio` pone el modo y repinta.
  */
 let fundido;
 export function fundirModo(modo, cambio) {
   const raiz = document.documentElement;
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches
-    || [raiz.dataset.tinte, MODOS[modo]?.tinte].includes("calma")) return cambio();
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return cambio();
+  const lento = [raiz.dataset.tinte, MODOS[modo]?.tinte].includes("calma");
   raiz.classList.add("fundiendo-modo");   // la duración, en style.css (MODOS DE COLOR)
+  raiz.classList.toggle("fundiendo-lento", lento);
   const t = fundido = document.startViewTransition(cambio);
-  t.finished.finally(() => { if (fundido === t) raiz.classList.remove("fundiendo-modo"); });
+  t.finished.finally(() => { if (fundido === t) raiz.classList.remove("fundiendo-modo", "fundiendo-lento"); });
 }
 
 // --- El modo secreto ---
