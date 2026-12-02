@@ -2328,6 +2328,9 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    trozo de línea no se le puede). El subrayado de un enlace no baja solo a una
    caja así: se lo copia de su padre. Fuera de la pelea no hay cajas. */
 .huevo-pelea .empujable { display: inline-block; text-decoration: inherit; }
+/* La coma del menú es del botón, no de la palabra: se va con la última, o se quedaría quieta. */
+.menu-vecinos .menu-btn:has(.empujable)::after { content: none; }
+.menu-vecinos .menu-btn .empujable:last-child::after { content: ","; margin-right: 0.45em; display: inline-block; }
 
 /* empujar-capturas.js — una pieza a la que han dado: apartada (--gx, --gy) y
    torcida (--gr), con un rebote al llegar; el mismo camino, de vuelta, cuando
