@@ -101,9 +101,9 @@
     },
     "reseña": {
       "title": {
-        "es": "¿me pones una reseña? — meowrhino studio",
+        "es": "¿nos pones una reseña? — meowrhino studio",
         "en": "would you leave us a review? — meowrhino studio",
-        "cat": "em poses una ressenya? — meowrhino studio"
+        "cat": "ens poses una ressenya? — meowrhino studio"
       },
       "description": {
         "es": "si tienes una web hecha por meowrhino studio, cuéntalo en google: qué web es, cómo fue el proceso, los cambios y la entrega. dos minutos y nada a cambio.",
@@ -843,7 +843,7 @@
     "_comment": "La celda reseña: la página que se manda a un cliente para pedirle una reseña en google. `url` es el enlace oficial de la ficha (panel de Google Business → Pedir una reseña). Nada a cambio y a todos los clientes: las normas de google prohíben incentivos y elegir solo a los contentos.",
     "url": "https://g.page/r/Cc-RnS9P-nsLEBM/review",
     "es": {
-      "titulo": "¿me pones una reseña?",
+      "titulo": "¿nos pones una reseña?",
       "entrada": [
         "estamos abriendo el estudio en google, y lo que más ayuda a que otra gente nos encuentre es que quienes ya tienen su web cuenten cómo fue.",
         "¿qué puedes contar? qué web te hicimos y para qué la usas, cómo fue el proceso, los cambios y la entrega."
@@ -861,7 +861,7 @@
       "emoji": ["🐈‍⬛", "🦏", "⭐"]
     },
     "cat": {
-      "titulo": "em poses una ressenya?",
+      "titulo": "ens poses una ressenya?",
       "entrada": [
         "estem obrint l'estudi a google, i el que més ajuda que altra gent ens trobi és que qui ja té la seva web expliqui com va anar.",
         "què pots explicar? quina web et vam fer i per a què la fas servir, com va anar el procés, els canvis i l'entrega."
