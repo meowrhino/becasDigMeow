@@ -15,7 +15,8 @@
 // al salir del modo. Sin imports.
 
 const raiz = document.documentElement;
-const SITIOS = "a, button:not(.bm-casilla), summary, h1, h2, h3, .about-pregunta, body > .welcome-content .marquee-pista > span";
+// Los titulares de los pasos de la metodología son <p>: van aparte (manu, 2 dic 2026: «en los títulos no está»).
+const SITIOS = "a, button:not(.bm-casilla), summary, h1, h2, h3, .about-pregunta, .metodologia-titular, body > .welcome-content .marquee-pista > span";
 const MARQUEE = ".marquee-pista";
 const color = () => { const r = Math.random(); return r < 0.68 ? "#0000ff" : r < 0.94 ? "#008000" : "#ff0000"; };
 
@@ -65,13 +66,33 @@ function repasar() {
   }));
 }
 
-// Al pasar el ratón, sus letras se barajan. En el marquee no: las copias gemelas tienen que ir iguales.
+// Al pasar el ratón, sus letras se barajan (manu, 2 dic 2026: en todas partes,
+// también en el marquee de la portada).
+const letras = (el) => el.querySelectorAll("[data-letras] > span, :scope[data-letras] > span");
 document.addEventListener("pointerover", (e) => {
   if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse") return;
   const sitio = e.target.closest?.(SITIOS);
-  if (!sitio || sitio.closest(MARQUEE)) return;
-  sitio.querySelectorAll("[data-letras] > span").forEach(s => { s.style.color = color(); });
+  if (sitio && !sitio.closest(MARQUEE)) letras(sitio).forEach(s => { s.style.color = color(); });
 });
+
+// El marquee no recibe el ratón (pointer-events: none, para que la fila de webs
+// de debajo sí): se mira a mano si está encima, y al entrar se baraja la pista
+// entera, cada copia igual que su gemela (la de dos antes), o el bucle daría un salto.
+const PISTAS = `body > .welcome-content ${MARQUEE}`;
+let sobre = null;
+document.addEventListener("pointermove", (e) => {
+  if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse" || !document.querySelector(".celda.welcome.activa")) return;
+  const dentro = (r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  const pista = [...document.querySelectorAll(PISTAS)].find(p => [...p.children].some(s => dentro(s.getBoundingClientRect()))) || null;
+  if (pista && pista !== sobre) {
+    const copias = [...pista.children];
+    copias.forEach((copia, k) => {
+      const gemela = k >= 2 ? [...letras(copias[k - 2])] : [];
+      letras(copia).forEach((s, i) => { s.style.color = gemela[i]?.style.color || color(); });
+    });
+  }
+  sobre = pista;
+}, { passive: true });
 
 // Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro
 // idioma). Lo que hace `repasar` vuelve a avisar, pero la segunda pasada ya no
