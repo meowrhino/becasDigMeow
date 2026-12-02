@@ -130,7 +130,8 @@ function toques(g, quedan) {
 }
 
 function entrar() {
-  if (quieto.matches || aqui) return;
+  // En el buscaminas no hacen el cafre: juegan (buscaminas-solo.js).
+  if (quieto.matches || aqui || document.querySelector(".celda.buscaminas.activa")) return;
   const caja = document.createElement("div");
   caja.className = "huevo-rino";
   caja.setAttribute("aria-hidden", "true");

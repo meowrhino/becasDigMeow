@@ -2268,7 +2268,7 @@ a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-
    HUEVOS DE PASCUA — lo que pinta js/huevos/
    Cada bloque es de un archivo de esa carpeta y no depende de los demás:
    quitar un huevo es borrar su archivo, su línea en index.js y su bloque aquí.
-   (El buscaminas que juega solo y el título de la pestaña no necesitan CSS.)
+   (El título de la pestaña no necesita CSS.)
    ============================================ */
 
 /* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
@@ -2370,6 +2370,37 @@ body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: vis
 :root {
   transition: var(--modos-fundido, 0s) ease-in-out;
   transition-property: --bg, --bg-hover, --text, --text-content, --text-secondary, --text-muted, --border, --border-hover, --overlay-bg, --scrollbar-thumb, --fusion;
+}
+
+/* buscaminas-solo.js — el gato y el rinoceronte jugando al buscaminas, del
+   tamaño de una casilla, con lo que piensan en letra pequeña encima. El JS los
+   lleva (`translate`) de casilla en casilla; `.derecha` les da la vuelta. */
+.huevo-bm-bicho {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: calc(var(--z-header) + 1);
+  font-size: 1.8rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.huevo-bm-bicho i { display: block; font-style: normal; transition: scale 0.2s ease-out; }
+.huevo-bm-bicho.derecha i { scale: -1 1; }
+.huevo-bm-bicho.pulsa i { scale: 1.15 0.8; }
+.huevo-bm-bicho.derecha.pulsa i { scale: -1.15 0.8; }
+.huevo-bm-piensa {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -4px;
+  padding: 0.1em 0.45em;
+  background: var(--bg);
+  border: 1px solid var(--border-hover);
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1.3;
+  text-transform: lowercase;
+  white-space: nowrap;
 }
 
 /* modo-secreto.js — el aviso de que hay un modo nuevo: un enlace de texto, abajo en el centro. */
