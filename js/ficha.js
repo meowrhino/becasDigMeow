@@ -11,6 +11,11 @@ import { montarFila } from "./fila.js";
 import { emojiAlCentro, enMovil } from "./pegatinas.js";
 import { ZOOMS, modoActual, ponerModo, modosVisibles, cerrarAlClicarFuera } from "./controles.js";
 import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
+import { ponerTitulo } from "./titulo-corto.js";
+
+// En la pestaña, tras el primer gesto, el nombre de la página (el h1): «almudena gonzález · meowrhino».
+const h1 = document.querySelector("h1")?.textContent.replace(/\s+/g, " ").trim();
+if (h1) ponerTitulo(document.title, `${h1} · meowrhino`);
 
 // El modo secreto nace oculto en el HTML: sale si ya lo has desbloqueado.
 const visibles = modosVisibles();

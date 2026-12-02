@@ -32,7 +32,8 @@ import {
 } from "./pages.js";
 import { renderPortfolio } from "./portfolio.js";
 import { rutaCelda, celdaDeRuta, ORIGEN } from "./rutas.js";
-import { cabeceraCelda } from "./easy-template.js";
+import { cabeceraCelda, pickLang } from "./easy-template.js";
+import { ponerTitulo } from "./titulo-corto.js";
 import { setupKeyboardNav, setupResizeDebounce } from "./shell.js";
 import "./letras-1990.js";   // se arranca solo: los títulos del modo secreto
 
@@ -92,7 +93,9 @@ function sincronizarCabecera() {
   const celda = getNombrePagina();
   if (!data || !celda) return;
   const { titulo, descripcion } = cabeceraCelda(data, celda, currentLang);
-  if (titulo) document.title = titulo;
+  // En la pestaña, tras el primer gesto, el nombre de la celda como en el menú (js/titulo-corto.js).
+  const nombre = pickLang(data.zoneLabels?.[celda], currentLang) || celda;
+  if (titulo) ponerTitulo(titulo, celda === "welcome" ? "meowrhino studio" : `${nombre} · meowrhino`);
   const meta = document.querySelector('meta[name="description"]');
   if (meta && descripcion) meta.setAttribute("content", descripcion);
 }
