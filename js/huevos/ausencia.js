@@ -29,10 +29,11 @@ function actividad(e) {
   // Los clics que da un huevo (el buscaminas que juega solo) no son de nadie.
   if (!e.isTrusted) return;
   // Si algo se mueve bajo un ratón quieto, el navegador repite su último
-  // movimiento en el mismo sitio: eso no es volver.
+  // movimiento en el mismo sitio: eso no es volver. Sin `movementX/Y` se cuela
+  // el primero (un ratón que ya estaba encima al cargar la página).
   if (e.type === "pointermove") {
     const sitio = `${e.clientX},${e.clientY}`;
-    if (sitio === ultimoSitio) return;
+    if (sitio === ultimoSitio || !(e.movementX || e.movementY)) return;
     ultimoSitio = sitio;
   }
   esperas.forEach(armar);

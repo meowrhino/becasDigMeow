@@ -10,7 +10,7 @@
 // También dice a qué se le puede pegar: `algunTexto` (texto o, donde no lo hay,
 // las webs de la fila y lo que pasa por la portada).
 
-const TEXTO = ":is(.celda.activa .scroll-content, .proy-ficha) :is(p, h1, h2, h3, li, a)";   // el contenido de una página del lienzo o de una ficha: párrafos, títulos y enlaces sueltos (el correo, las redes, las filas de una lista)
+const TEXTO = ":is(.celda.activa .scroll-content, .proy-ficha) :is(p, h1, h2, h3, li, a, button, .metodologia-num)";   // el contenido de una página del lienzo o de una ficha: párrafos, títulos, enlaces sueltos (el correo, las redes, las filas de una lista), botones (las cabeceras de una lista, las casillas del buscaminas) y los números de la metodología
 const EN_PORTADA = "body:has(.celda.welcome.activa) >";   // lo que cuelga del body y solo se ve en la portada (en las demás sigue ahí, invisible)
 const BARRAS = `.header-topright .menu-btn, .controles summary, ${EN_PORTADA} .contacto-portada .menu-btn`;   // el menú, los controles y el contacto
 /**

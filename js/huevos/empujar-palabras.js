@@ -102,11 +102,27 @@ function encajar(raices) {
   return nuevas;
 }
 
-/** Empieza la pelea: las palabras de la página, hechas cajas. */
+/**
+ * Empieza la pelea: las palabras de la página, hechas cajas. Si ya había una
+ * (cambia el modo o la ventana), cada palabra que sigue ahí se queda apartada
+ * donde estaba: sin esto el texto se recolocaba solo, de golpe, sin que nadie volviera.
+ */
 function montar() {
-  recoger();   // lo de otra página o de otro tamaño de ventana
+  const antes = new Map();   // cada palabra que sigue ahí, por su texto y en orden (las de las barras repintadas ya no están)
+  palabras.forEach(p => {
+    if (!p.el.isConnected) return;
+    const t = p.el.textContent;
+    antes.set(t, [...(antes.get(t) ?? []), p]);
+  });
+  recoger();
   document.documentElement.classList.add(PELEA);
   palabras = encajar([...document.querySelectorAll(TEXTOS)]);
+  palabras.forEach(p => {
+    const v = antes.get(p.el.textContent)?.shift();
+    if (!v) return;
+    Object.assign(p, { dx: v.dx, dy: v.dy, vx: v.vx, vy: v.vy, giro: v.giro });
+    pintar(p);
+  });
 }
 
 // Si a media pelea cambia el modo (modos-solos.js), la barra se vuelve a pintar
