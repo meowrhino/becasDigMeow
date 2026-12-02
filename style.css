@@ -1451,6 +1451,10 @@ html.js #seo-prerender {
   font-size-adjust: var(--ojo-inknut);
 }
 :root[data-tinte="ebook"] :is(p, li) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
+/* Y sin color, como una pantalla de tinta: fotos, vídeos, pegatinas, el gato y el
+   rinoceronte, en grises (manu, 2 dic 2026). En el <i> y no en su caja: un
+   `filter` en la caja cambiaría desde dónde se colocan los que van dentro. */
+[data-tinte="ebook"] :is(img, video, .bloque-emoji i, .huevo-rino i, .huevo-bm-bicho i, .huevo-pum) { filter: grayscale(1); }
 /* Lo suyo: el parpadeo de tinta electrónica al pasar de página (js/modos/ebook.js).
    La pantalla entera se invierte, vuelve, se invierte a medias y se queda: a
    golpes, sin fundido, como un lector al refrescar. */
