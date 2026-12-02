@@ -128,10 +128,10 @@ export function renderProyectoHTML(proyecto, seo, lang = "es", rutas = {}, medir
     .map(([rel, texto, r]) => par(texto, `
           <a class="pie-enlace" href="${esc(r.href)}" rel="${rel}">${esc(r.nombre)}</a>`)).join("");
   const acciones = `
-      <div class="proy-pie">${visitar}${llamadaHTML(t.ctaBoton, t.asunto)}${vecinos ? `
-        <div class="pie-vecinos">${vecinos}
-        </div>` : ""}
-      </div>`;
+      <footer class="proy-pie">${visitar}${llamadaHTML(t.ctaBoton, t.asunto)}${vecinos ? `
+        <nav class="pie-vecinos">${vecinos}
+        </nav>` : ""}
+      </footer>`;
 
   // Dos datos encima del nombre, el año y qué tipo de web es (manu, 30 nov
   // 2026: «un poquito más de info»). El sector no: ya lo dice el resumen.
@@ -142,14 +142,14 @@ export function renderProyectoHTML(proyecto, seo, lang = "es", rutas = {}, medir
   // idioma) la pone el esqueleto de la página, en build-seo.js.
   return `
     <article class="proy proy-ficha about-content">
-      <div class="proy-cabecera">${datos ? `
+      <header class="proy-cabecera">${datos ? `
         <p class="proy-datos">${esc(datos)}</p>` : ""}
         <h1 class="proy-title about-pregunta">${esc(proyecto.nombre)}</h1>
         <p class="proy-resumen">${esc(pickLang(seo.resumen, lang))}</p>
-        <div class="about-entrada"${emojiHTML(seo.emoji)}><p class="proy-texto">${esc(pickLang(seo.texto, lang))}</p></div>
-      </div>
-      <div class="proy-galeria${enFila ? " proy-fila" : ""}">${galeria}
-      </div>${acciones}
+        <section class="about-entrada"${emojiHTML(seo.emoji)}><p class="proy-texto">${esc(pickLang(seo.texto, lang))}</p></section>
+      </header>
+      <figure class="proy-galeria${enFila ? " proy-fila" : ""}">${galeria}
+      </figure>${acciones}
     </article>`;
 }
 

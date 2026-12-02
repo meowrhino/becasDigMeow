@@ -76,11 +76,11 @@ export function renderTools(data) {
 
   el.innerHTML = `
     <div class="scroll-wrapper tools-scroll-wrapper">
-      <div class="scroll-content tools-content">
+      <article class="scroll-content tools-content">
         ${celdaHeadingHTML(data, "links", currentLang, "about-pregunta")}
-        <div class="plista plista-links"></div>
+        <table class="plista plista-links"></table>
         <img class="plista-captura" alt="" decoding="async">
-      </div>
+      </article>
     </div>
   `;
 
@@ -92,7 +92,7 @@ export function renderTools(data) {
     texto: (i, campo, lang) => (typeof i[campo] === "string" ? i[campo] : pick(i[campo], lang)).replace(/\*/g, ""),
     href: (i) => i.url,
   });
-  lista.querySelectorAll("a.plista-fila").forEach(a => {
+  lista.querySelectorAll(".plista-fila a").forEach(a => {
     a.rel = "noopener";
     if (!esMovil) a.target = "_blank";
   });
@@ -202,23 +202,23 @@ export function renderMetodologia(data) {
   // uno quedaba enterrado en mitad de la frase.
   const buildContent = (lang) => {
     const pasos = (data.metodologia[lang] || data.metodologia.es)?.pasos || [];
-    const lista = pasos.map((paso, i) => `
-      <div class="metodologia-paso"${emojiHTML(paso.emoji)}>
+    const lista = `<ol class="metodologia-pasos">${pasos.map((paso, i) => `
+      <li class="metodologia-paso"${emojiHTML(paso.emoji)}>
         <span class="metodologia-num">${String(i + 1).padStart(2, "0")}</span>
         <p class="metodologia-titular">${escapeHTML(paso.titular)}</p>
         ${(paso.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
-      </div>`).join("");
+      </li>`).join("")}</ol>`;
 
     // Los plazos, el dinero y lo que pasa si algo se para. Iba repartido entre
     // los pasos y convertía el segundo en una advertencia; aquí abajo es lo que
     // es: la información que necesitas para decidir, junta y sin tono de aviso.
     const imp = (data.metodologia[lang] || data.metodologia.es)?.importante;
     const importante = imp ? `
-      <div class="metodologia-importante"${emojiHTML(imp.emoji)}>
+      <section class="metodologia-importante"${emojiHTML(imp.emoji)}>
         <h2 class="metodologia-importante-titular">${escapeHTML(imp.titular)}</h2>
         ${(imp.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
         ${imp.enlace ? `<a class="metodologia-enlace" href="${escapeHTML(rutaCelda("condiciones", lang))}">${escapeHTML(imp.enlace)}</a>` : ""}
-      </div>` : "";
+      </section>` : "";
 
     // El nombre de la página, grande, como el título del about (manu, 21 nov 2026).
     return `<h2 class="about-pregunta">${escapeHTML(tituloCelda(data, "metodología", lang))}</h2>` + lista + importante + llamadaDe(data, lang);
@@ -226,7 +226,7 @@ export function renderMetodologia(data) {
 
   el.innerHTML = `
     <div class="scroll-wrapper metodologia-scroll-wrapper">
-      <div class="scroll-content metodologia-content">${buildContent(currentLang)}</div>
+      <article class="scroll-content metodologia-content">${buildContent(currentLang)}</article>
     </div>
   `;
 
@@ -285,7 +285,7 @@ export function renderCondiciones(data) {
     // título de página (manu, 30 nov 2026). Ahora cada parte es un apartado
     // más; la de trabajo no lleva rótulo porque sus apartados ya lo son.
     const titular = s.apartados ? "" : `<h3 class="footer-apartado-titular">${escapeHTML(s.label)}</h3>`;
-    return `<div class="footer-seccion"${emojiHTML(s.emoji)}>${titular}${body}</div>`;
+    return `<section class="footer-seccion"${emojiHTML(s.emoji)}>${titular}${body}</section>`;
   };
   const buildContent = (lang) =>
     `<h2 class="about-pregunta">${escapeHTML(tituloCelda(data, "condiciones", lang))}</h2>` +
@@ -294,7 +294,7 @@ export function renderCondiciones(data) {
   el.innerHTML = `
     ${celdaHeadingHTML(data, "condiciones", currentLang)}
     <div class="scroll-wrapper footer-scroll-wrapper">
-      <div class="scroll-content footer-content">${buildContent(currentLang)}</div>
+      <article class="scroll-content footer-content">${buildContent(currentLang)}</article>
     </div>
   `;
 
@@ -311,7 +311,7 @@ export function renderCondiciones(data) {
 function montarCeldaTexto(el, prefijo, buildContent) {
   el.innerHTML = `
     <div class="scroll-wrapper ${prefijo}-scroll-wrapper">
-      <div class="scroll-content ${prefijo}-content">${buildContent(currentLang)}</div>
+      <article class="scroll-content ${prefijo}-content">${buildContent(currentLang)}</article>
     </div>
   `;
   const content = el.querySelector(`.${prefijo}-content`);
@@ -352,10 +352,10 @@ export function renderAbout(data) {
 
     return `
       <h2 class="about-pregunta">${escapeHTML(d.pregunta)}</h2>
-      <div class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</div>
-      <div class="about-contacto">
+      <section class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</section>
+      <address class="about-contacto">
         <a class="contacto-email" href="${escapeHTML(buildMailto(lang))}">${escapeHTML(email)}</a>
-        <div class="contacto-row">
+        <nav class="contacto-row">
           ${(redes || []).map(a => {
             // /archive es nuestro y se abre en la misma pestaña; el resto es
             // de fuera y se va a la suya (en móvil, a la misma: ver esMovil).
@@ -363,9 +363,9 @@ export function renderAbout(data) {
             const blank = externo && !esMovil ? ' target="_blank"' : "";
             return `<a class="contacto-link${externo ? "" : " contacto-archive"}" href="${escapeHTML(a.url)}"${blank} rel="noopener">${escapeHTML(a.nombre)}</a>`;
           }).join("")}
-        </div>
-      </div>
-      <p class="about-enlaces">${enlaces(lang)}</p>`;
+        </nav>
+      </address>
+      <nav class="about-enlaces">${enlaces(lang)}</nav>`;
   };
 
   montarCeldaTexto(el, "about", buildContent);
@@ -402,7 +402,7 @@ export function renderStatement(data) {
       </section>`).join("");
     return `
       <h2 class="about-pregunta">${escapeHTML(d.titulo)}</h2>
-      <div class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</div>
+      <section class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</section>
       <div class="about-texto">${secciones}</div>${llamadaDe(data, lang)}`;
   };
 
@@ -425,7 +425,7 @@ export function renderResena(data) {
     if (!d) return "";
     return `
       <h2 class="about-pregunta">${escapeHTML(d.titulo)}</h2>
-      <div class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</div>
+      <section class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</section>
       <div class="about-contacto">
         <a class="contacto-email" href="${escapeHTML(r.url)}" target="_blank" rel="noopener">${escapeHTML(d.boton)}</a>
       </div>

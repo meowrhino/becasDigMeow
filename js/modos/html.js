@@ -1,33 +1,42 @@
 // ============================================
-// HTML — cada cosa en su caja, con la etiqueta que la abre y la que la cierra
+// HTML — la web enseña sus etiquetas
 // ============================================
 //
-// En el modo html (style.css, MODOS DE COLOR) los títulos, los párrafos y los
-// enlaces del contenido y la barra van en un recuadro fino con
-// su etiqueta de HTML escrita encima (<p>) y debajo (</p>), como en un editor
-// de código (manu, 2 dic 2026; antes se probó a escribirlas dentro del texto,
-// a colgarlas como en una tienda y en pestañas). La fila de webs, las listas
-// y los controles de abajo no llevan (en el móvil se amontonaban sobre el texto).
+// En el modo html (style.css, MODOS DE COLOR) cada cosa lleva escrita la
+// etiqueta de HTML que es de verdad (manu, 2 dic 2026; antes se probó a
+// escribirlas dentro del texto, a colgarlas como en una tienda y en pestañas).
+// Para que diga algo, la web se marcó ese día con las que le tocan: las
+// páginas son <article>, los pasos de la metodología un <ol>, el portfolio y
+// los links un <table>, el contacto un <address>, el pie de una ficha un
+// <footer>…
 //
-// Aquí solo se marca cada cosa (`con-etq`) y se le pone un <span class="etq">
-// vacío; el dibujo y los nombres son de style.css. Un enlace de dentro de un
-// texto lleva dos, delante y detrás, en su mismo renglón (encima y debajo
-// taparían los renglones vecinos). Sin letras dentro, no se copian al
-// seleccionar. Se arranca solo al importarlo (index.js) y lo quita
-// todo al salir del modo. Sin imports.
+// Dos dibujos (style.css):
+//  - las COSAS (títulos, párrafos, enlaces, botones): un recuadro fino y su
+//    etiqueta encima, la que cierra debajo. Un enlace de dentro de un texto
+//    lleva las dos en su renglón, delante y detrás (encima y debajo taparían
+//    los renglones vecinos);
+//  - las CAJAS (lo que contiene otras cosas): borde discontinuo y la etiqueta
+//    sobre el borde, como la leyenda de un <fieldset>.
+// La fila de webs de la portada (la obra manda), los controles de abajo y lo
+// que va en los bordes del buscaminas (en el móvil se amontonaban) no llevan.
+//
+// Aquí solo se marca cada una y se le pone un <span class="etq"> vacío; los
+// nombres los escriben sus seudoelementos, así no se copian al seleccionar.
+// Se arranca solo al importarlo (index.js) y lo quita todo al salir del modo.
 
 const raiz = document.documentElement;
-const CONTENIDO = "main :is(h1, h2, h3, p, a)";
-// Estos llevan el texto en otra etiqueta de dentro y se marcan igual.
-// shortcut: la barra es un <div> con el <nav> dentro (que no ocupa: display: contents) y «menú» al lado; el recuadro es el del <div> y la etiqueta dice <nav>.
-const SIEMPRE = ".header-topright, .contacto-portada a";
+const DONDE = ".celda.activa, .proy";   // el contenido: la página del lienzo que se ve, o una ficha
+const COSAS = "h1, h2, h3, p, a, button, strong, em";
+const CAJAS = "article, section, header, footer, nav, address, figure, ol, li, table, tr";
+// La barra (un <div> con el <nav> de las páginas dentro, que no ocupa: display: contents) y el contacto de la portada.
+const SIEMPRE = "body > .header-topright, body > .contacto-portada a";
 const NOMBRE = { ".header-topright": "nav" };
-const FUERA = ".wp, .plista, .pgrid-item, .menu-btn, .controles, .header-topright, .skip-link, [data-letras]";
+const FUERA = ".wp, .welcome-proyectos, .bm-tablero, .nav-slot, .menu-btn, .controles, .skip-link, .bloque-emoji, [data-letras], .plista :is(th, td), .menu-vecinos";
 
 const textoPropio = (el) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
 const esEtq = (n) => n?.nodeType === 1 && n.classList.contains("etq");
 
-const etq = (nombre, clase = "") => {
+const etq = (nombre, clase) => {
   const s = document.createElement("span");
   s.className = "etq " + clase;
   s.dataset.etq = nombre;
@@ -35,27 +44,27 @@ const etq = (nombre, clase = "") => {
   return s;
 };
 
-function marcar(el) {
-  const enLinea = el.tagName === "A" && getComputedStyle(el).display === "inline";
-  if (enLinea ? esEtq(el.nextSibling) : esEtq(el.lastChild)) return;
+function marcar(el, caja) {
+  const enLinea = !caja && el.tagName === "A" && getComputedStyle(el).display === "inline";
+  if (enLinea ? esEtq(el.nextSibling) : [...el.children].some(esEtq)) return;
   const nombre = Object.entries(NOMBRE).find(([sel]) => el.matches(sel))?.[1] || el.tagName.toLowerCase();
-  el.classList.add("con-etq");
-  if (enLinea) { el.before(etq(nombre)); return el.after(etq(nombre, "etq-cierra")); }
+  el.classList.add(caja ? "con-caja" : "con-etq");
+  if (enLinea) { el.before(etq(nombre, "")); return el.after(etq(nombre, "etq-cierra")); }
   // Las etiquetas se colocan desde su recuadro: si no era ya referencia de nada, lo es.
   if (getComputedStyle(el).position === "static") el.classList.add("etq-rel");
-  el.append(etq(nombre, "etq-caja"));
+  el.append(etq(nombre, caja ? "etq-borde" : "etq-caja"));
 }
 
 function repasar() {
   if (raiz.dataset.tinte !== "html") {
     document.querySelectorAll(".etq").forEach(e => e.remove());
-    return document.querySelectorAll(".con-etq").forEach(e => e.classList.remove("con-etq", "etq-rel"));
+    return document.querySelectorAll(".con-etq, .con-caja").forEach(e => e.classList.remove("con-etq", "con-caja", "etq-rel"));
   }
-  document.querySelectorAll(`${CONTENIDO}, ${SIEMPRE}`).forEach(el => {
-    // Sin lo que no es contenido, lo que no se ve (el h1 de 1 px de cada celda) ni lo que solo envuelve a otros.
-    if (!el.matches(SIEMPRE) && (el.closest(FUERA) || el.offsetWidth < 2 || !textoPropio(el))) return;
-    marcar(el);
-  });
+  const vale = (el) => el.closest(DONDE) && !el.closest(FUERA) && el.offsetWidth > 2;
+  document.querySelectorAll(CAJAS).forEach(el => { if (vale(el)) marcar(el, true); });
+  // Las cosas, solo las que tienen texto suyo (no las que solo envuelven a otras).
+  document.querySelectorAll(COSAS).forEach(el => { if (vale(el) && textoPropio(el)) marcar(el, false); });
+  document.querySelectorAll(SIEMPRE).forEach(el => marcar(el, false));
 }
 
 // Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro

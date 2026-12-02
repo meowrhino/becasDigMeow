@@ -179,10 +179,14 @@ a {
   border-radius: 2px;
 }
 
-p, h1, h2, h3 {
+p, h1, h2, h3, ol, figure {
   margin: 0;
   padding: 0;
 }
+/* Las etiquetas que tocan (manu, 2 dic 2026: la web marcada como HTML de
+   verdad, que el modo html enseña): sin lo que les pone el navegador. */
+ol { list-style: none; }
+address { font-style: normal; }
 
 /* Respeta la preferencia del sistema: anula transiciones y animaciones
    para usuarios con sensibilidad al movimiento. */
@@ -882,7 +886,7 @@ p, h1, h2, h3 {
 .archive-titulo { margin: 0 0 1.6rem; }
 
 /* La fila es un <div> (dentro van enlaces), así que el número y el apagado al
-   pasar, que en links cuelgan de a.plista-fila, se repiten aquí. */
+   pasar, que en links cuelgan de tbody .plista-fila, se repiten aquí. */
 .plista-archive .plista-fila { grid-template-columns: 2.2rem minmax(0, 1fr) minmax(0, 1fr); }
 .plista-archive .plista-fila::before { counter-increment: fila; content: counter(fila, decimal-leading-zero); color: var(--text-muted); }
 .plista-archive:hover .plista-fila:not(:hover) { opacity: 0.4; }
@@ -1450,7 +1454,7 @@ html.js #seo-prerender {
   --chico: 0.92rem;   /* la de palo es más estrecha que la Inknut: a 0.78rem la barra se quedaba diminuta */
   font-size-adjust: var(--ojo-inknut);
 }
-:root[data-tinte="ebook"] :is(p, li) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
+:root[data-tinte="ebook"] :is(p, li:not(.metodologia-paso)) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
 /* Y sin color, como una pantalla de tinta: fotos, vídeos, pegatinas, el gato y el
    rinoceronte, en grises (manu, 2 dic 2026). En el <i> y no en su caja: un
    `filter` en la caja cambiaría desde dónde se colocan los que van dentro. */
@@ -1523,16 +1527,15 @@ html.js #seo-prerender {
 [data-tinte="html"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular) { font-weight: 700; }
 [data-tinte="html"] body > .welcome-content :is(.welcome-title, .welcome-tagline) { color: #000000; text-decoration: none; }
 [data-tinte="html"] body > .welcome-content .welcome-title { font-weight: 700; }
-/* Cada cosa en su caja, con la etiqueta que la abre encima y la que la cierra
-   debajo, como en un editor de código (manu, 2 dic 2026). js/modos/html.js
-   marca con `con-etq` cada título, párrafo y enlace y la barra,
-   y les pone un <span class="etq" data-etq="p"> vacío: los nombres los
-   escriben sus seudoelementos, así no se copian al seleccionar. La que abre va
-   a la izquierda y la que cierra a la derecha: comparten el hueco entre dos
-   cajas. La caja, ceñida a su texto. */
+/* Lo suyo: cada cosa con la etiqueta de HTML que es de verdad (js/modos/html.js,
+   donde está el porqué). Las cosas (texto, enlaces, botones), con un recuadro
+   fino y la etiqueta encima y la que cierra debajo; las cajas (lo que contiene
+   otras), con borde discontinuo y la etiqueta sobre el borde, como la leyenda
+   de un <fieldset>. Los nombres los escriben los seudoelementos de un <span>
+   vacío: así no se copian al seleccionar. */
 [data-tinte="html"] .con-etq { outline: 1px solid var(--border-hover); }
 [data-tinte="html"] .etq-rel { position: relative; }
-[data-tinte="html"] main .etq-rel { width: fit-content; }
+[data-tinte="html"] main .con-etq.etq-rel { width: fit-content; }   /* las cosas, ceñidas a su texto; las cajas, de su ancho */
 /* El hueco para las etiquetas: casi todo va sin margen arriba y pegado a lo
    anterior. Las tres que ya traen el suyo, no. */
 [data-tinte="html"] main .etq-rel:not(.proy-datos, .footer-nota, .footer-frase) { margin-top: 1rem; }
@@ -1552,6 +1555,14 @@ html.js #seo-prerender {
 [data-tinte="html"] .etq-caja { position: absolute; inset: 0; }
 [data-tinte="html"] .etq-caja::before { position: absolute; left: 0; bottom: calc(100% + 1px); }
 [data-tinte="html"] .etq-caja::after { position: absolute; right: 0; top: calc(100% + 1px); }
+[data-tinte="html"] .con-caja { outline: 1px dashed var(--border-hover); outline-offset: 0.35rem; }
+/* Lo primero de una caja, más abajo: si no, su etiqueta caía encima de la de la caja. */
+[data-tinte="html"] main .con-caja > .etq-rel:first-child { margin-top: 1.4rem; }
+[data-tinte="html"] .etq-borde { position: absolute; inset: -0.35rem; }
+[data-tinte="html"] .etq-borde::before,
+[data-tinte="html"] .etq-borde::after { position: absolute; padding: 0 0.3em; line-height: 1; background: var(--bg); }
+[data-tinte="html"] .etq-borde::before { left: 0.6em; top: -0.5em; }
+[data-tinte="html"] .etq-borde::after { content: "</" attr(data-etq) ">"; right: 0.6em; bottom: -0.5em; }
 
 /* hora: el cielo de la hora de quien mira (`data-hora`, que pone
    js/controles.js con el sol de verdad: alba, dia, tarde y noche). El fondo es
@@ -1995,7 +2006,7 @@ html.js #seo-prerender {
   padding-top: 1.1rem;
   margin-top: 2.6rem;
 }
-.about-pregunta + .metodologia-paso, .about-pregunta + .footer-seccion > .footer-apartado:first-child > .footer-apartado-titular { margin-top: 0; }
+.about-pregunta + .metodologia-pasos > .metodologia-paso:first-child, .about-pregunta + .footer-seccion > .footer-apartado:first-child > .footer-apartado-titular { margin-top: 0; }
 /* La lista va de arriba abajo y se funde justo en el borde (manu, 21 nov
    2026): el degradado empieza en el mismo borde y acaba pasados los menús, así
    lo que pasa por debajo de ellos se ve medio transparente y el menú se lee. */
@@ -2205,6 +2216,14 @@ body:has(.celda.welcome.activa) > .contacto-portada { opacity: 1; visibility: vi
   font: inherit; color: var(--text-secondary); text-align: left;
 }
 .plista { font-family: var(--font-text); font-size: 0.9rem; max-width: min(56rem, 56dvw); counter-reset: fila; }
+/* Es un <table> (js/utils.js, pintarLista), pero cada fila sigue siendo una
+   rejilla: la tabla y sus grupos, de bloque, y las celdas, sin lo suyo. */
+table.plista, .plista > thead, .plista > tbody { display: block; }
+table.plista { border-spacing: 0; }
+.plista :is(th, td) { padding: 0; font-weight: inherit; text-align: left; }
+.plista tbody .plista-fila { cursor: pointer; }
+.plista tbody .plista-fila a { display: block; color: inherit; }   /* de bloque: llena su celda, como cuando la fila era el enlace */
+.plista th button { width: 100%; }
 .plista-fila > :not(:first-child) { color: var(--text-secondary); }
 .plista-fila {
   display: grid;
@@ -2217,8 +2236,8 @@ body:has(.celda.welcome.activa) > .contacto-portada { opacity: 1; visibility: vi
 }
 #portfolio-lista .plista-fila > :last-child { grid-column: 3 / -1; }   /* una columna menos que links: su descripción llega al borde */
 .plista-fila::before { content: ""; }
-a.plista-fila::before { counter-increment: fila; content: counter(fila, decimal-leading-zero); color: var(--text-muted); }
-.plista:hover a.plista-fila:not(:hover) { opacity: 0.4; }
+tbody .plista-fila::before { counter-increment: fila; content: counter(fila, decimal-leading-zero); color: var(--text-muted); }
+.plista:hover tbody .plista-fila:not(:hover) { opacity: 0.4; }
 .plista-captura {
   position: absolute;
   right: var(--margen);

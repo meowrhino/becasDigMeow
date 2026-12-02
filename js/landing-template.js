@@ -63,13 +63,13 @@ export function renderLandingHTML(landing, fichas, lang = "es", rutas = {}, medi
     <article class="proy proy-ficha landing about-content">
       <h1 class="proy-title about-pregunta">${esc(pickLang(landing.h1, lang))}</h1>
       <p class="proy-resumen">${esc(pickLang(landing.eyebrow, lang))}</p>
-      <div class="about-entrada">
+      <section class="about-entrada">
         ${intro}
-      </div>
+      </section>
       <div class="about-texto">${secciones}${cierre}
       </div>${llamadaHTML(pickLang(landing.cta, lang), pickLang(landing.asunto, lang))}
-      <p class="about-enlaces">
+      <nav class="about-enlaces">
         <a href="${esc(rutas.portfolio || "/portfolio")}">${esc(tl.verPortfolio)}</a>${otras}
-      </p>
+      </nav>
     </article>`;
 }

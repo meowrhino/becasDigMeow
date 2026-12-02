@@ -172,12 +172,12 @@ export function renderPortfolio(data) {
 
   el.innerHTML = `
     <div class="scroll-wrapper portfolio-scroll-wrapper">
-      <div class="scroll-content portfolio-scroll-content">
+      <article class="scroll-content portfolio-scroll-content">
         ${celdaHeadingHTML(data, "portfolio", currentLang, "about-pregunta")}
-        <div class="plista" id="portfolio-lista"></div>
+        <table class="plista" id="portfolio-lista"></table>
         <img class="plista-captura" alt="" decoding="async">
         <div class="portfolio-grid" id="portfolio-grid" hidden></div>
-      </div>
+      </article>
     </div>
   `;
 

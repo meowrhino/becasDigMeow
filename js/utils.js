@@ -39,12 +39,13 @@ export const emojiHTML = (e) => e?.length ? ` data-emoji="${escapeHTML([e].flat(
  * en fichas, landings, metodología y statement (manu, 30 nov 2026): antes cada
  * una pedía que le escribieras a su manera, o no lo pedía.
  * La pregunta va en <span>: las páginas de texto dan letra y márgenes a sus <p>.
+ * Es un <address>: los datos para escribirnos (style.css le quita la cursiva).
  */
 export const llamadaHTML = (pregunta, asunto, email = "hola@meowrhino.studio") => `
-      <div class="about-contacto">${pregunta ? `
+      <address class="about-contacto">${pregunta ? `
         <span class="llamada-pregunta">${escapeHTML(pregunta)}</span>` : ""}
         <a class="contacto-email" href="mailto:${escapeHTML(email)}?subject=${encodeURIComponent(asunto || "")}">${escapeHTML(email)}</a>
-      </div>`;
+      </address>`;
 
 /**
  * Fetch JSON con captura de error y log. Devuelve null si falla.
@@ -95,7 +96,7 @@ export async function fetchJson(url) {
 export function capturaAlPasar(lista, captura, items, src) {
   captura.onerror = () => captura.classList.remove("visible");   // una fila sin captura
   lista.addEventListener("mouseover", (e) => {
-    const fila = e.target.closest("a.plista-fila");
+    const fila = e.target.closest("tbody tr");
     if (!fila) return;
     const i = items.indexOf(fila.item);
     captura.style.setProperty("--dx", -((i * 7) % 19));
@@ -107,12 +108,24 @@ export function capturaAlPasar(lista, captura, items, src) {
   lista.addEventListener("mouseleave", () => captura.classList.remove("visible"));
 }
 
+/**
+ * `lista` es un <table> (manu, 2 dic 2026: la web con las etiquetas que le
+ * tocan): la cabecera en <th>, que ordena, y una <tr> por cosa. El enlace va
+ * en el nombre, y pulsar en cualquier sitio de la fila lo sigue. Se ve igual
+ * que cuando cada fila era un <a>: las filas siguen siendo una rejilla
+ * (style.css), y por eso llevan sus `role`, que un lector de pantalla no se
+ * pierda la tabla al cambiarle el `display`. Las celdas, en <td>; el número
+ * lo pone el CSS.
+ */
 export function pintarLista(lista, items, { campos, cols, texto, href }) {
+  const celda = (k) => k ? `<td role="cell"></td>` : `<td role="cell"><a></a></td>`;
+  lista.setAttribute("role", "table");
   lista.innerHTML = `
-    <div class="plista-fila plista-cabecera">${campos.map(c => `<button type="button" data-campo="${c}"></button>`).join("")}</div>
-    ${items.map(() => `<a class="plista-fila">${campos.map(() => "<span></span>").join("")}</a>`).join("")}`;
-  const filas = [...lista.querySelectorAll("a.plista-fila")];
-  filas.forEach((a, i) => { a.item = items[i]; });
+    <thead role="rowgroup"><tr class="plista-fila plista-cabecera" role="row">${campos.map(c => `<th role="columnheader"><button type="button" data-campo="${c}"></button></th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${items.map(() => `<tr class="plista-fila" role="row">${campos.map((c, k) => celda(k)).join("")}</tr>`).join("")}</tbody>`;
+  const cuerpo = lista.tBodies[0];
+  const filas = [...cuerpo.rows];
+  filas.forEach((tr, i) => { tr.item = items[i]; });
 
   // Pulsar una cabecera ordena por esa columna; volver a pulsarla, al revés.
   let lang;
@@ -123,15 +136,21 @@ export function pintarLista(lista, items, { campos, cols, texto, href }) {
     orden = { campo, dir: orden.campo === campo ? -orden.dir : 1 };
     filas
       .sort((a, b) => orden.dir * texto(a.item, campo, lang).localeCompare(texto(b.item, campo, lang), "es"))
-      .forEach(a => lista.appendChild(a));
+      .forEach(tr => cuerpo.appendChild(tr));
+  });
+  // La fila entera lleva a su sitio, como cuando era un <a>.
+  cuerpo.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr");
+    if (!tr || e.target.closest("a")) return;
+    tr.querySelector("a").click();
   });
 
   return (l) => {
     lang = l;
     lista.querySelectorAll(".plista-cabecera button").forEach((b, k) => { b.textContent = cols(l)[k]; });
-    filas.forEach(a => {
-      [...a.children].forEach((s, k) => { s.textContent = texto(a.item, campos[k], l); });
-      a.href = href(a.item, l);
+    filas.forEach(tr => {
+      [...tr.cells].forEach((td, k) => { (k ? td : td.firstChild).textContent = texto(tr.item, campos[k], l); });
+      tr.querySelector("a").href = href(tr.item, l);
     });
   };
 }

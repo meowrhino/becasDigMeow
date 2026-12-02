@@ -624,12 +624,12 @@ function pagina404() {
     cuerpo: `
     <article class="proy proy-ficha about-content">
       <h1 class="proy-title about-pregunta">404</h1>
-      <div class="about-entrada">
+      <section class="about-entrada">
         <p>esta página no existe, o se ha movido.</p>
         <p lang="en">this page doesn't exist, or it has moved.</p>
         <p lang="ca">aquesta pàgina no existeix, o s'ha mogut.</p>
-      </div>
-      <p class="about-enlaces"><a href="/">meowrhino studio</a><a href="${idioma.proyBase}">portfolio</a></p>
+      </section>
+      <nav class="about-enlaces"><a href="/">meowrhino studio</a><a href="${idioma.proyBase}">portfolio</a></nav>
     </article>`,
   });
 }
