@@ -1,11 +1,11 @@
 {
   "index.html": {
-    "huella": "3ac899ddf2bd",
-    "fecha": "2026-12-02"
+    "huella": "2be93b60f729",
+    "fecha": "2026-12-03"
   },
   "portfolio.html": {
-    "huella": "d84f8fd2806c",
-    "fecha": "2026-12-02"
+    "huella": "f6c011d413c7",
+    "fecha": "2026-12-03"
   },
   "about.html": {
     "huella": "c15d202a3c88",
@@ -28,20 +28,20 @@
     "fecha": "2026-12-02"
   },
   "links.html": {
-    "huella": "06701df200ff",
-    "fecha": "2026-12-02"
+    "huella": "45afc7b3295b",
+    "fecha": "2026-12-03"
   },
   "buscaminas.html": {
     "huella": "d85bfc202a60",
     "fecha": "2026-12-02"
   },
   "en.html": {
-    "huella": "9f42b60795ad",
-    "fecha": "2026-12-02"
+    "huella": "f29374583491",
+    "fecha": "2026-12-03"
   },
   "en/portfolio.html": {
-    "huella": "218d421ed37b",
-    "fecha": "2026-12-02"
+    "huella": "348da3457367",
+    "fecha": "2026-12-03"
   },
   "en/about.html": {
     "huella": "993fa501bbc3",
@@ -64,20 +64,20 @@
     "fecha": "2026-12-02"
   },
   "en/links.html": {
-    "huella": "19913adc66bc",
-    "fecha": "2026-12-02"
+    "huella": "35aefcadded3",
+    "fecha": "2026-12-03"
   },
   "en/minesweeper.html": {
     "huella": "6bad2f0dc50e",
     "fecha": "2026-12-02"
   },
   "ca.html": {
-    "huella": "af6c6b8deeba",
-    "fecha": "2026-12-02"
+    "huella": "c13cbd30a9ef",
+    "fecha": "2026-12-03"
   },
   "ca/portfolio.html": {
-    "huella": "120c4cdd5bc6",
-    "fecha": "2026-12-02"
+    "huella": "b8d0da6c0fb7",
+    "fecha": "2026-12-03"
   },
   "ca/about.html": {
     "huella": "44cd5737acaf",
@@ -100,8 +100,8 @@
     "fecha": "2026-12-02"
   },
   "ca/links.html": {
-    "huella": "02b2734f9dc0",
-    "fecha": "2026-12-02"
+    "huella": "90b64f35f75c",
+    "fecha": "2026-12-03"
   },
   "ca/buscamines.html": {
     "huella": "0adc1c1b496c",
@@ -135,25 +135,29 @@
     "huella": "c3e1f923ba1d",
     "fecha": "2026-12-02"
   },
-  "portfolio/oriol-colomer.html": {
-    "huella": "d8976f4f79ef",
-    "fecha": "2026-12-02"
-  },
-  "portfolio/pol-roig.html": {
-    "huella": "a13ecf825647",
-    "fecha": "2026-12-02"
-  },
-  "portfolio/almudena-gonzalez.html": {
-    "huella": "19df6cdfb4c3",
-    "fecha": "2026-12-02"
+  "portfolio/lasadcum.html": {
+    "huella": "f5597d69d1c8",
+    "fecha": "2026-12-03"
   },
   "portfolio/la-diegol.html": {
-    "huella": "4d4d3b72b53b",
-    "fecha": "2026-12-02"
+    "huella": "e8d904c7dc96",
+    "fecha": "2026-12-03"
+  },
+  "portfolio/pol-roig.html": {
+    "huella": "77e7826a0dfb",
+    "fecha": "2026-12-03"
+  },
+  "portfolio/oriol-colomer.html": {
+    "huella": "f90d0038228c",
+    "fecha": "2026-12-03"
+  },
+  "portfolio/almudena-gonzalez.html": {
+    "huella": "76c0e714be53",
+    "fecha": "2026-12-03"
   },
   "portfolio/tat-ara.html": {
-    "huella": "246a04e9c985",
-    "fecha": "2026-12-02"
+    "huella": "f86c0cd501b4",
+    "fecha": "2026-12-03"
   },
   "portfolio/quien-no-corre-vuela.html": {
     "huella": "860a1d909e9a",
@@ -248,28 +252,32 @@
     "fecha": "2026-12-02"
   },
   "portfolio/villagranota.html": {
-    "huella": "95881071fbe6",
-    "fecha": "2026-12-02"
+    "huella": "edc00a105e61",
+    "fecha": "2026-12-03"
   },
-  "en/portfolio/oriol-colomer.html": {
-    "huella": "49e3cb34ed0e",
-    "fecha": "2026-12-02"
-  },
-  "en/portfolio/pol-roig.html": {
-    "huella": "60120dbe3cc9",
-    "fecha": "2026-12-02"
-  },
-  "en/portfolio/almudena-gonzalez.html": {
-    "huella": "53ad8cd097ff",
-    "fecha": "2026-12-02"
+  "en/portfolio/lasadcum.html": {
+    "huella": "2e94c7eb3123",
+    "fecha": "2026-12-03"
   },
   "en/portfolio/la-diegol.html": {
-    "huella": "6d7d57a64c0f",
-    "fecha": "2026-12-02"
+    "huella": "6d9689c6aa60",
+    "fecha": "2026-12-03"
+  },
+  "en/portfolio/pol-roig.html": {
+    "huella": "a1f695228a15",
+    "fecha": "2026-12-03"
+  },
+  "en/portfolio/oriol-colomer.html": {
+    "huella": "c1f002377b4a",
+    "fecha": "2026-12-03"
+  },
+  "en/portfolio/almudena-gonzalez.html": {
+    "huella": "37c478907229",
+    "fecha": "2026-12-03"
   },
   "en/portfolio/tat-ara.html": {
-    "huella": "284cd63cf311",
-    "fecha": "2026-12-02"
+    "huella": "4f520d0e38de",
+    "fecha": "2026-12-03"
   },
   "en/portfolio/quien-no-corre-vuela.html": {
     "huella": "832dad9cf842",
@@ -364,28 +372,32 @@
     "fecha": "2026-12-02"
   },
   "en/portfolio/villagranota.html": {
-    "huella": "5a14cbbd4e7e",
-    "fecha": "2026-12-02"
+    "huella": "27dfe19eff1f",
+    "fecha": "2026-12-03"
   },
-  "ca/portfolio/oriol-colomer.html": {
-    "huella": "4b6e7d988364",
-    "fecha": "2026-12-02"
-  },
-  "ca/portfolio/pol-roig.html": {
-    "huella": "34c318af61dc",
-    "fecha": "2026-12-02"
-  },
-  "ca/portfolio/almudena-gonzalez.html": {
-    "huella": "56ba40e61684",
-    "fecha": "2026-12-02"
+  "ca/portfolio/lasadcum.html": {
+    "huella": "5264bbe3efa1",
+    "fecha": "2026-12-03"
   },
   "ca/portfolio/la-diegol.html": {
-    "huella": "3d9eae734ede",
-    "fecha": "2026-12-02"
+    "huella": "5491c89bdd41",
+    "fecha": "2026-12-03"
+  },
+  "ca/portfolio/pol-roig.html": {
+    "huella": "51d737edd800",
+    "fecha": "2026-12-03"
+  },
+  "ca/portfolio/oriol-colomer.html": {
+    "huella": "1e1fbe9fb28a",
+    "fecha": "2026-12-03"
+  },
+  "ca/portfolio/almudena-gonzalez.html": {
+    "huella": "a07db61310f4",
+    "fecha": "2026-12-03"
   },
   "ca/portfolio/tat-ara.html": {
-    "huella": "e71f26cf03bc",
-    "fecha": "2026-12-02"
+    "huella": "90e1aaf1305f",
+    "fecha": "2026-12-03"
   },
   "ca/portfolio/quien-no-corre-vuela.html": {
     "huella": "e4ed04ab1a96",
@@ -480,7 +492,7 @@
     "fecha": "2026-12-02"
   },
   "ca/portfolio/villagranota.html": {
-    "huella": "a4354be453e9",
-    "fecha": "2026-12-02"
+    "huella": "c67c6c7930f1",
+    "fecha": "2026-12-03"
   }
 }

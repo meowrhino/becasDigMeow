@@ -1,12 +1,55 @@
 {
-  "_comment": "Un bloque por web del portfolio, en el orden en que salen. Arriba, lo que pintan la rejilla, la lista y la portada (imagen, url, año, tipo, y sector, que en la lista es la columna «descripción»); abajo, lo que escribe su ficha (/portfolio/<slug> y sus variantes /en y /ca). Los textos van por idioma, {es,en,cat}. `slug` tiene que ser el que sale de `nombre` (el build lo comprueba). `emoji` es la pegatina del hueco de la derecha de su ficha: el navicon de esa web, que es un emoji o, si es un dibujo suyo, la ruta de su imagen (img/<carpeta>/navicon.webp o .svg; con `-tinta` en el nombre si es un dibujo en negro, para que en los modos oscuros salga en blanco). Las fotos de más (2.webp, 3.webp…) no se apuntan: el build las cuenta en la carpeta de `imagen`. Al navegador solo le llega la parte de arriba, dentro de data.json.",
+  "_comment": "Un bloque por web del portfolio, en el orden en que salen. Las nuevas van arriba (manu, 3 dic 2026). Arriba, lo que pintan la rejilla, la lista y la portada (imagen, url, año, tipo, y sector, que en la lista es la columna «descripción»); abajo, lo que escribe su ficha (/portfolio/<slug> y sus variantes /en y /ca). Los textos van por idioma, {es,en,cat}. `slug` tiene que ser el que sale de `nombre` (el build lo comprueba). `emoji` es la pegatina del hueco de la derecha de su ficha: el navicon de esa web, que es un emoji o, si es un dibujo suyo, la ruta de su imagen (img/<carpeta>/navicon.webp o .svg; con `-tinta` en el nombre si es un dibujo en negro, para que en los modos oscuros salga en blanco). Las fotos de más (2.webp, 3.webp…) no se apuntan: el build las cuenta en la carpeta de `imagen`. Al navegador solo le llega la parte de arriba, dentro de data.json.",
   "proyectos": [
     {
-      "nombre": "oriol colomer",
-      "slug": "oriol-colomer",
-      "emoji": ["img/oriolcolomer/navicon.svg"],
-      "imagen": "img/oriolcolomer/1.webp",
-      "url": "https://oriolcolomerdelgado.com",
+      "nombre": "lasadcum",
+      "slug": "lasadcum",
+      "emoji": ["🫵"],
+      "imagen": "img/lasadcum/1.webp",
+      "url": "https://lasadcum.com",
+      "año": "2026",
+      "tipo": {
+        "es": "web con blog",
+        "en": "website with a blog",
+        "cat": "web amb blog"
+      },
+      "sector": {
+        "es": "compañía de danza",
+        "en": "dance company",
+        "cat": "companyia de dansa"
+      },
+      "keyword": {
+        "es": "web para compañías de danza y artes escénicas",
+        "en": "website for dance and performing arts companies",
+        "cat": "web per a companyies de dansa i arts escèniques"
+      },
+      "title": {
+        "es": "una web para una compañía de danza — lasadcum.com · meowrhino studio",
+        "en": "a website for a dance company — lasadcum.com · meowrhino studio",
+        "cat": "una web per a una companyia de dansa — lasadcum.com · meowrhino studio"
+      },
+      "description": {
+        "es": "la web de lasadcum, la compañía de danza de guillem jiménez: trabajos, calendario y un blog que escriben desde el móvil. en catalán, castellano e inglés. hecha a medida en barcelona, sin cuotas mensuales.",
+        "en": "the website of lasadcum, guillem jiménez's dance company: works, calendar and a blog they write from their phone. in catalan, spanish and english. custom-made in barcelona, no monthly fees.",
+        "cat": "la web de lasadcum, la companyia de dansa del guillem jiménez: treballs, calendari i un blog que escriuen des del mòbil. en català, castellà i anglès. feta a mida a barcelona, sense quotes mensuals."
+      },
+      "resumen": {
+        "es": "una web para una compañía de danza",
+        "en": "a website for a dance company",
+        "cat": "una web per a una companyia de dansa"
+      },
+      "texto": {
+        "es": "lasadcum (barcelona, 2019) es el proyecto de danza del coreógrafo y bailarín guillem jiménez: piezas que hablan, desde la danza, de la cultura de después de internet, de la tecnología, del control y del consumo. desde 2026 es artista asociado al mercat de les flors. su web es blanca, con una sola letra y un solo tamaño, y su nombre gigante en la portada, partido en tres: la, sad y cum, cada trozo de un color distinto en cada visita, y que se repinta al pasarle por encima. al tocar en cualquier sitio saltan unos ✨ que caen como purpurina. los trabajos son dos listas de año y título, producciones propias y colaboraciones, y al pasar por un título aparece su foto; cada uno tiene su página, con sus créditos y sus vídeos. hay calendario, la bio y el cv de guillem, y un blog que escriben ellos desde el móvil, con la foto comprimida en el propio teléfono; cada domingo se guarda una copia del blog en su repositorio. en catalán, castellano e inglés.",
+        "en": "lasadcum (barcelona, 2019) is the dance project of choreographer and dancer guillem jiménez: pieces that talk, through dance, about post-internet culture, technology, control and consumption. since 2026 it has been an associate artist at the mercat de les flors. its website is white, with a single typeface in a single size, and its giant name on the home page, split in three: la, sad and cum, each piece in a different colour on every visit, repainting itself as you pass over it. tap anywhere and a few ✨ jump out and fall like glitter. the works are two lists of year and title, their own productions and collaborations, and hovering over a title brings up its photo; each one has its own page, with its credits and videos. there's a calendar, guillem's bio and cv, and a blog they write from their phone, with the photo compressed on the phone itself; every sunday a copy of the blog is saved to their repository. in catalan, spanish and english.",
+        "cat": "lasadcum (barcelona, 2019) és el projecte de dansa del coreògraf i ballarí guillem jiménez: peces que parlen, des de la dansa, de la cultura de després d'internet, de la tecnologia, del control i del consum. des del 2026 és artista associat al mercat de les flors. la seva web és blanca, amb una sola lletra i una sola mida, i el seu nom gegant a la portada, partit en tres: la, sad i cum, cada tros d'un color diferent a cada visita, i que es repinta quan hi passes per sobre. en tocar a qualsevol lloc salten uns ✨ que cauen com purpurina. els treballs són dues llistes d'any i títol, produccions pròpies i col·laboracions, i en passar per un títol apareix la seva foto; cadascun té la seva pàgina, amb els crèdits i els vídeos. hi ha calendari, la bio i el cv del guillem, i un blog que escriuen ells des del mòbil, amb la foto comprimida al mateix telèfon; cada diumenge se'n guarda una còpia al seu repositori. en català, castellà i anglès."
+      }
+    },
+    {
+      "nombre": "la diegol",
+      "slug": "la-diegol",
+      "emoji": ["img/ladiegol/navicon.webp"],
+      "imagen": "img/ladiegol/1.webp",
+      "url": "https://ladiegol.com",
       "año": "2026",
       "tipo": {
         "es": "portfolio",
@@ -14,34 +57,34 @@
         "cat": "portfolio"
       },
       "sector": {
-        "es": "luz y visuales en directo",
-        "en": "live lighting and visuals",
-        "cat": "llum i visuals en directe"
+        "es": "dirección de publicidad y videoclips",
+        "en": "directing ads and music videos",
+        "cat": "direcció de publicitat i videoclips"
       },
       "keyword": {
-        "es": "web para diseñadores de iluminación y visuales",
-        "en": "website for lighting and visual designers",
-        "cat": "web per a dissenyadors d'il·luminació i visuals"
+        "es": "web para directoras de publicidad y videoclips",
+        "en": "website for commercial and music video directors",
+        "cat": "web per a directores de publicitat i videoclips"
       },
       "title": {
-        "es": "una web en túnel para luz y visuales en directo — oriolcolomerdelgado.com · meowrhino studio",
-        "en": "a tunnel of a website for live lighting and visuals — oriolcolomerdelgado.com · meowrhino studio",
-        "cat": "una web en túnel per a llum i visuals en directe — oriolcolomerdelgado.com · meowrhino studio"
+        "es": "una web para una directora de publicidad y videoclips — ladiegol.com · meowrhino studio",
+        "en": "a website for a commercial and music video director — ladiegol.com · meowrhino studio",
+        "cat": "una web per a una directora de publicitat i videoclips — ladiegol.com · meowrhino studio"
       },
       "description": {
-        "es": "la web de oriol colomer delgado, diseñador de iluminación y visuales para música en directo. portfolio a medida hecho en barcelona, sin cuotas mensuales.",
-        "en": "oriol colomer delgado's website, lighting and visual designer for live music. custom portfolio made in barcelona, no monthly fees.",
-        "cat": "la web de l'oriol colomer delgado, dissenyador d'il·luminació i visuals per a música en directe. portfolio a mida fet a barcelona, sense quotes mensuals."
+        "es": "la web de la diegol (marta diego), directora de publicidad y videoclips en barcelona: loewe, cupra, fc barcelona. portfolio a medida, sin cuotas mensuales.",
+        "en": "the website of la diegol (marta diego), commercial and music video director in barcelona: loewe, cupra, fc barcelona. custom portfolio, no monthly fees.",
+        "cat": "la web de la diegol (marta diego), directora de publicitat i videoclips a barcelona: loewe, cupra, fc barcelona. portfolio a mida, sense quotes mensuals."
       },
       "resumen": {
-        "es": "una web en túnel para luz y visuales en directo",
-        "en": "a tunnel of a website for live lighting and visuals",
-        "cat": "una web en túnel per a llum i visuals en directe"
+        "es": "una web para una directora de publicidad y videoclips",
+        "en": "a website for a commercial and music video director",
+        "cat": "una web per a una directora de publicitat i videoclips"
       },
       "texto": {
-        "es": "oriol colomer diseña con luz y visuales, sobre todo para música en directo, del festival grec a la sala apolo. se formó en 3d y animación para videojuegos, y el título que mejor le describe, dice él, es technical artist. en su web se entra por una esfera que gira hacia el cursor, y lo que cambia al girar es dónde le da la luz. detrás, el trabajo es un túnel: los proyectos vienen de frente, del más reciente al más antiguo, sobre una línea del tiempo. quien busca algo concreto lo pasa a lista y ordena por proyecto, cliente, fecha o etiqueta. aparte hay un lab con piezas interactivas que funcionan en el mismo navegador. en catalán, castellano e inglés.",
-        "en": "oriol colomer designs with light and visuals, mostly for live music, from festival grec to sala apolo. he trained in 3d and animation for video games, and the title that describes him best, he says, is technical artist. you enter his website through a sphere that turns towards the cursor, and what changes as it turns is where the light falls on it. behind it, the work is a tunnel: projects come straight at you, newest first, along a timeline. if you're after something specific, switch to the list and sort by project, client, date or tag. there's also a lab with interactive pieces that run right in the browser. in catalan, spanish and english.",
-        "cat": "l'oriol colomer dissenya amb llum i visuals, sobretot per a música en directe, del festival grec a la sala apolo. es va formar en 3d i animació per a videojocs, i el títol que millor el descriu, diu ell, és technical artist. a la seva web s'hi entra per una esfera que gira cap al cursor, i el que canvia en girar és on li toca la llum. al darrere, la feina és un túnel: els projectes venen de cara, del més recent al més antic, sobre una línia del temps. qui busca alguna cosa concreta el passa a llista i ordena per projecte, client, data o etiqueta. a part hi ha un lab amb peces interactives que funcionen al mateix navegador. en català, castellà i anglès."
+        "es": "la diegol es marta diego, directora nacida y criada en barcelona. hace publicidad y videoclips, y entre sus clientes están loewe, samsung, cupra o el fc barcelona. viene de la danza y las artes escénicas, y el movimiento es central en cómo construye una escena. la web es negra: se entra por un pase de fotogramas suyos a pantalla completa, con el nombre encima, y debajo está la rejilla de trabajos, con un filtro que separa publicidad y videoclip. la portada de cada trabajo es la miniatura que el vídeo ya tiene en vimeo, así que no hay que prepararla aparte. el nombre va en wild trave y todo lo demás en una mono en mayúsculas.",
+        "en": "la diegol is marta diego, a director born and raised in barcelona. she makes commercials and music videos, and her clients include loewe, samsung, cupra and fc barcelona. she comes from dance and the performing arts, and movement is central to how she builds a scene. the website is black: you enter through a run of her stills, full screen, with her name on top, and below is the grid of work, with a filter that splits commercials from music videos. each cover is the thumbnail the video already has on vimeo, so there's no cover to prepare separately. her name is set in wild trave and everything else in an uppercase mono.",
+        "cat": "la diegol és la marta diego, directora nascuda i criada a barcelona. fa publicitat i videoclips, i entre els seus clients hi ha loewe, samsung, cupra o el fc barcelona. ve de la dansa i les arts escèniques, i el moviment és central en com construeix una escena. la web és negra: s'hi entra per una passada de fotogrames seus a pantalla completa, amb el nom a sobre, i a sota hi ha la graella de treballs, amb un filtre que separa publicitat i videoclip. la portada de cada treball és la miniatura que el vídeo ja té a vimeo, així que no cal preparar-la a part. el nom va en wild trave i tota la resta en una mono en majúscules."
       }
     },
     {
@@ -88,6 +131,49 @@
       }
     },
     {
+      "nombre": "oriol colomer",
+      "slug": "oriol-colomer",
+      "emoji": ["img/oriolcolomer/navicon.svg"],
+      "imagen": "img/oriolcolomer/1.webp",
+      "url": "https://oriolcolomerdelgado.com",
+      "año": "2026",
+      "tipo": {
+        "es": "portfolio",
+        "en": "portfolio",
+        "cat": "portfolio"
+      },
+      "sector": {
+        "es": "luz y visuales en directo",
+        "en": "live lighting and visuals",
+        "cat": "llum i visuals en directe"
+      },
+      "keyword": {
+        "es": "web para diseñadores de iluminación y visuales",
+        "en": "website for lighting and visual designers",
+        "cat": "web per a dissenyadors d'il·luminació i visuals"
+      },
+      "title": {
+        "es": "una web en túnel para luz y visuales en directo — oriolcolomerdelgado.com · meowrhino studio",
+        "en": "a tunnel of a website for live lighting and visuals — oriolcolomerdelgado.com · meowrhino studio",
+        "cat": "una web en túnel per a llum i visuals en directe — oriolcolomerdelgado.com · meowrhino studio"
+      },
+      "description": {
+        "es": "la web de oriol colomer delgado, diseñador de iluminación y visuales para música en directo. portfolio a medida hecho en barcelona, sin cuotas mensuales.",
+        "en": "oriol colomer delgado's website, lighting and visual designer for live music. custom portfolio made in barcelona, no monthly fees.",
+        "cat": "la web de l'oriol colomer delgado, dissenyador d'il·luminació i visuals per a música en directe. portfolio a mida fet a barcelona, sense quotes mensuals."
+      },
+      "resumen": {
+        "es": "una web en túnel para luz y visuales en directo",
+        "en": "a tunnel of a website for live lighting and visuals",
+        "cat": "una web en túnel per a llum i visuals en directe"
+      },
+      "texto": {
+        "es": "oriol colomer diseña con luz y visuales, sobre todo para música en directo, del festival grec a la sala apolo. se formó en 3d y animación para videojuegos, y el título que mejor le describe, dice él, es technical artist. en su web se entra por una esfera que gira hacia el cursor, y lo que cambia al girar es dónde le da la luz. detrás, el trabajo es un túnel: los proyectos vienen de frente, del más reciente al más antiguo, sobre una línea del tiempo. quien busca algo concreto lo pasa a lista y ordena por proyecto, cliente, fecha o etiqueta. aparte hay un lab con piezas interactivas que funcionan en el mismo navegador. en catalán, castellano e inglés.",
+        "en": "oriol colomer designs with light and visuals, mostly for live music, from festival grec to sala apolo. he trained in 3d and animation for video games, and the title that describes him best, he says, is technical artist. you enter his website through a sphere that turns towards the cursor, and what changes as it turns is where the light falls on it. behind it, the work is a tunnel: projects come straight at you, newest first, along a timeline. if you're after something specific, switch to the list and sort by project, client, date or tag. there's also a lab with interactive pieces that run right in the browser. in catalan, spanish and english.",
+        "cat": "l'oriol colomer dissenya amb llum i visuals, sobretot per a música en directe, del festival grec a la sala apolo. es va formar en 3d i animació per a videojocs, i el títol que millor el descriu, diu ell, és technical artist. a la seva web s'hi entra per una esfera que gira cap al cursor, i el que canvia en girar és on li toca la llum. al darrere, la feina és un túnel: els projectes venen de cara, del més recent al més antic, sobre una línia del temps. qui busca alguna cosa concreta el passa a llista i ordena per projecte, client, data o etiqueta. a part hi ha un lab amb peces interactives que funcionen al mateix navegador. en català, castellà i anglès."
+      }
+    },
+    {
       "nombre": "almudena gonzález",
       "slug": "almudena-gonzalez",
       "emoji": ["img/almarbra/navicon.svg"],
@@ -128,49 +214,6 @@
         "es": "almudena gonzález es artista visual e investigadora: trabaja entre la fotografía, la investigación de materiales y el tejido jacquard digital. su portada es un mapa que se arrastra, con las fotos de todos sus proyectos, y las de un mismo proyecto van unidas por un hilo fino de su color. al pasar por una foto se enciende su proyecto, y sus hilos se descosen y se vuelven a coser por otro camino. cada proyecto tiene su color, y otro en neón para el modo oscuro. el trabajo se reparte en arte textil y editorial, y los diarios son una página de fotos sueltas que salen en otro orden en cada visita, porque así lo pidió ella. en castellano, inglés y catalán.",
         "en": "almudena gonzález is a visual artist and researcher working between photography, material research and digital jacquard weaving. her home page is a map you can drag around, with the photos of all her projects, and the ones from the same project are joined by a fine thread in its colour. hover over a photo and its project lights up, while its threads come unstitched and sew themselves back along another path. each project has its own colour, plus a neon one for dark mode. the work is split into textile art and editorial, and the diaries are a page of loose photos that come up in a different order on every visit, because that's how she asked for it. in spanish, english and catalan.",
         "cat": "l'almudena gonzález és artista visual i investigadora: treballa entre la fotografia, la recerca de materials i el teixit jacquard digital. la seva portada és un mapa que s'arrossega, amb les fotos de tots els seus projectes, i les d'un mateix projecte van unides per un fil fi del seu color. en passar per una foto s'encén el seu projecte, i els seus fils es descusen i es tornen a cosir per un altre camí. cada projecte té el seu color, i un altre en neó per al mode fosc. la feina es reparteix en art tèxtil i editorial, i els diaris són una pàgina de fotos soltes que surten en un altre ordre a cada visita, perquè així ho va demanar ella. en castellà, anglès i català."
-      }
-    },
-    {
-      "nombre": "la diegol",
-      "slug": "la-diegol",
-      "emoji": ["img/ladiegol/navicon.webp"],
-      "imagen": "img/ladiegol/1.webp",
-      "url": "https://ladiegol.com",
-      "año": "2026",
-      "tipo": {
-        "es": "portfolio",
-        "en": "portfolio",
-        "cat": "portfolio"
-      },
-      "sector": {
-        "es": "dirección de publicidad y videoclips",
-        "en": "directing ads and music videos",
-        "cat": "direcció de publicitat i videoclips"
-      },
-      "keyword": {
-        "es": "web para directoras de publicidad y videoclips",
-        "en": "website for commercial and music video directors",
-        "cat": "web per a directores de publicitat i videoclips"
-      },
-      "title": {
-        "es": "una web para una directora de publicidad y videoclips — ladiegol.com · meowrhino studio",
-        "en": "a website for a commercial and music video director — ladiegol.com · meowrhino studio",
-        "cat": "una web per a una directora de publicitat i videoclips — ladiegol.com · meowrhino studio"
-      },
-      "description": {
-        "es": "la web de la diegol (marta diego), directora de publicidad y videoclips en barcelona: loewe, cupra, fc barcelona. portfolio a medida, sin cuotas mensuales.",
-        "en": "the website of la diegol (marta diego), commercial and music video director in barcelona: loewe, cupra, fc barcelona. custom portfolio, no monthly fees.",
-        "cat": "la web de la diegol (marta diego), directora de publicitat i videoclips a barcelona: loewe, cupra, fc barcelona. portfolio a mida, sense quotes mensuals."
-      },
-      "resumen": {
-        "es": "una web para una directora de publicidad y videoclips",
-        "en": "a website for a commercial and music video director",
-        "cat": "una web per a una directora de publicitat i videoclips"
-      },
-      "texto": {
-        "es": "la diegol es marta diego, directora nacida y criada en barcelona. hace publicidad y videoclips, y entre sus clientes están loewe, samsung, cupra o el fc barcelona. viene de la danza y las artes escénicas, y el movimiento es central en cómo construye una escena. la web es negra: se entra por un pase de fotogramas suyos a pantalla completa, con el nombre encima, y debajo está la rejilla de trabajos, con un filtro que separa publicidad y videoclip. la portada de cada trabajo es la miniatura que el vídeo ya tiene en vimeo, así que no hay que prepararla aparte. el nombre va en wild trave y todo lo demás en una mono en mayúsculas.",
-        "en": "la diegol is marta diego, a director born and raised in barcelona. she makes commercials and music videos, and her clients include loewe, samsung, cupra and fc barcelona. she comes from dance and the performing arts, and movement is central to how she builds a scene. the website is black: you enter through a run of her stills, full screen, with her name on top, and below is the grid of work, with a filter that splits commercials from music videos. each cover is the thumbnail the video already has on vimeo, so there's no cover to prepare separately. her name is set in wild trave and everything else in an uppercase mono.",
-        "cat": "la diegol és la marta diego, directora nascuda i criada a barcelona. fa publicitat i videoclips, i entre els seus clients hi ha loewe, samsung, cupra o el fc barcelona. ve de la dansa i les arts escèniques, i el moviment és central en com construeix una escena. la web és negra: s'hi entra per una passada de fotogrames seus a pantalla completa, amb el nom a sobre, i a sota hi ha la graella de treballs, amb un filtre que separa publicitat i videoclip. la portada de cada treball és la miniatura que el vídeo ja té a vimeo, així que no cal preparar-la a part. el nom va en wild trave i tota la resta en una mono en majúscules."
       }
     },
     {
