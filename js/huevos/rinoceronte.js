@@ -9,7 +9,7 @@
 // da la vuelta sin estamparse, y el gato se sube a las cosas sin tirarlas.
 
 import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
-import { golpe, algunTexto } from "./golpe.js";
+import { golpe, algunTexto, azar } from "./golpe.js";
 
 const PASO = 110;      // px por segundo: el rinoceronte, cuando solo anda
 const CARGA = 560;     // px por segundo cuando embiste
@@ -20,9 +20,7 @@ const ANDA = 140;      // px por segundo: el gato, cuando va hacia algo
 const SALTO = 130;     // px desde los que le salta encima
 const HUIDA = 350;     // ms que tardan en salir corriendo
 
-let aqui = null;       // { caja, gato, rino, relojes }, mientras están. De cada uno: { el, x, y, giro, mira, anda }
-
-const azar = (a, b) => a + Math.random() * (b - a);
+let aqui = null;       // { caja, gato, rino, reloj }, mientras están. De cada uno: { el, x, y, giro, mira, anda }
 
 /** Dónde y cómo está pintado: la esquina de arriba a la izquierda, lo que ha rodado, hacia dónde mira y lo aplastado que está. */
 const postura = (b, { x = b.x, y = b.y, giro = b.giro, aplasta = 1 } = {}) =>
@@ -73,7 +71,7 @@ function embestir(r) {
         const c = r.el.getBoundingClientRect();
         golpe(c.left + c.width * hocico, c.top + c.height / 2, c.height, manso ? 0.35 : 1);
       }, CADA * lento());
-      aqui.relojes.push(reloj);
+      aqui.reloj = reloj;   // el de la embestida de ahora; huir lo para
       mover(r, { x: pared }, { ms: Math.abs(pared - r.x) / (manso ? PASO : CARGA) * 1000, easing: manso ? "ease-in-out" : "cubic-bezier(0.5, 0, 1, 0.8)" }, () => {
         clearInterval(reloj);
         if (manso) return mover(r, {}, { ms: 1, espera: azar(...MAREO) }, () => {
@@ -140,7 +138,7 @@ function toques(g, quedan) {
 
 function entrar() {
   // En el buscaminas no hacen el cafre: juegan (buscaminas-solo.js).
-  if (quieto.matches || aqui || document.querySelector(".celda.buscaminas.activa")) return;
+  if (quieto() || aqui || document.querySelector(".celda.buscaminas.activa")) return;
   const caja = document.createElement("div");
   caja.className = "huevo-rino";
   caja.setAttribute("aria-hidden", "true");
@@ -151,7 +149,7 @@ function entrar() {
   const gato = { el: gatoEl, x: innerWidth + 20, y: azar(0.1, 0.7) * innerHeight, giro: 0, mira: 1 };
   const rino = { el: rinoEl, x: innerWidth + gatoEl.offsetWidth, y: azar(0.2, 0.6) * innerHeight, giro: 0, mira: 1 };
   [gato, rino].forEach(b => { b.el.style.transform = postura(b); });
-  aqui = { caja, gato, rino, relojes: [] };
+  aqui = { caja, gato, rino, reloj: 0 };
   acechar(gato);
   // El rinoceronte entra andando hasta verse entero y empieza.
   const dentro = innerWidth - rinoEl.offsetWidth - 30;
@@ -161,9 +159,9 @@ function entrar() {
 /** Quien ha vuelto no ve más golpes: los ve salir corriendo, cada uno por el lado que le pilla más cerca. */
 function huir() {
   if (!aqui) return;
-  const { caja, gato, rino, relojes } = aqui;
+  const { caja, gato, rino, reloj } = aqui;
   aqui = null;
-  relojes.forEach(clearInterval);
+  clearInterval(reloj);
   [gato, rino].forEach(b => {
     const ahora = new DOMMatrix(getComputedStyle(b.el).transform), ancho = b.el.offsetWidth;   // por dónde iba
     b.anda.onfinish = null;

@@ -9,7 +9,7 @@
 
 import { montarFila } from "./fila.js";
 import { emojiAlCentro, enMovil } from "./pegatinas.js";
-import { ZOOMS, modoActual, ponerModo, fundirModo, modosVisibles, rotular, cerrarAlClicarFuera } from "./controles.js";
+import { pasoZoom, modoActual, ponerModo, fundirModo, modosVisibles, rotular, cerrarAlClicarFuera } from "./controles.js";
 import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color (html, cielo, ebook y buscaminas)
 import { ponerTitulo } from "./titulo-corto.js";
 
@@ -41,20 +41,19 @@ marcarModo();
 // zoom(…): los mismos pasos que en el lienzo.
 let zoomIdx = 1;
 document.querySelectorAll("[data-zoom]").forEach(boton => {
-  boton.addEventListener("click", () => {
-    zoomIdx = Math.min(ZOOMS.length - 1, Math.max(0, zoomIdx + Number(boton.dataset.zoom)));
-    document.documentElement.style.setProperty("--zoom", ZOOMS[zoomIdx] / 100);
-    const caja = boton.closest(".desplegable");
-    rotular(caja.querySelector("summary"), `zoom(${ZOOMS[zoomIdx]}%)`);
-    caja.querySelector(".zoom-pct").textContent = `${ZOOMS[zoomIdx]}%`;
-  });
+  boton.addEventListener("click", () => { zoomIdx = pasoZoom(boton.closest(".desplegable"), zoomIdx, Number(boton.dataset.zoom)); });
 });
 
 cerrarAlClicarFuera();
 
 // La galería de la ficha, en la fila de la portada. Sin la rueda: aquí la
 // página baja, y la fila la atraparía al pasar el ratón por encima.
-document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => montarFila(p, { rueda: false }));
+// Solo se mueve (y suena) mientras está en pantalla: al bajar a leer, se para.
+document.querySelectorAll(".proy-fila .welcome-proyectos").forEach(p => {
+  let aLaVista = false;
+  const arrancar = montarFila(p, { rueda: false, activa: () => aLaVista });
+  new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; if (aLaVista) arrancar?.(); }).observe(p);
+});
 
 // Los emojis de la web (`emoji`, en proyectos.json), de pegatinas en el hueco
 // de la derecha del texto, como en las páginas de texto del lienzo.

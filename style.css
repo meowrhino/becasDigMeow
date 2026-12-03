@@ -73,23 +73,13 @@
   --border: rgba(0, 0, 0, 0.12);
   --border-hover: rgba(0, 0, 0, 0.35);
 
-  /* Shadows */
-
   /* Scrollbar */
   --scrollbar-thumb: rgba(0, 0, 0, 0.2);
 
-  /* Zone label */
-
-  /* Minimap */
+  /* Lo que tapa (el final del buscaminas): el fondo de cada modo al 97 %. Cada
+     modo lo repite a mano: con color-mix() desde --bg, Safari redondea un
+     punto distinto en calma, ebook y cielo. */
   --overlay-bg: rgba(255, 255, 255, 0.97);
-
-  /* Buttons (subtle) */
-  --btn-subtle: rgba(0, 0, 0, 0.3);
-  --btn-subtle-hover: rgba(0, 0, 0, 0.6);
-  --btn-subtle-strong: rgba(0, 0, 0, 0.35);
-  --btn-subtle-strong-hover: rgba(0, 0, 0, 0.7);
-
-  /* Gradient (scroll fade) */
 
   /* Tipografía */
   --font-serif: "Inknut Antiqua", serif;
@@ -125,23 +115,10 @@
   --border: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.25);
 
-  /* Shadows */
-
   /* Scrollbar */
   --scrollbar-thumb: rgba(255, 255, 255, 0.2);
 
-  /* Zone label */
-
-  /* Minimap */
   --overlay-bg: rgba(18, 18, 18, 0.97);
-
-  /* Buttons (subtle) */
-  --btn-subtle: rgba(255, 255, 255, 0.3);
-  --btn-subtle-hover: rgba(255, 255, 255, 0.6);
-  --btn-subtle-strong: rgba(255, 255, 255, 0.35);
-  --btn-subtle-strong-hover: rgba(255, 255, 255, 0.7);
-
-  /* Gradient (scroll fade) */
 }
 
 /* ============================================
@@ -154,7 +131,6 @@ html, body {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  box-sizing: border-box;
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.3;
@@ -226,7 +202,6 @@ address { font-style: normal; }
   left: 0;
   margin: 0;
   padding: 10dvh 10dvw;
-  box-sizing: border-box;
   background-color: transparent;
   color: var(--text);
   opacity: 0;
@@ -244,6 +219,12 @@ address { font-style: normal; }
   transition: opacity 0.6s ease-in-out, visibility 0s 0s; /* visibility visible inmediato al activar */
 }
 
+/* Las celdas de páginas con scroll apilan su contenido en columna. */
+.celda.tools, .celda.metodologia, .celda.about, .celda.statement,
+.celda.resena, .celda.footer, .celda.buscaminas {
+  flex-direction: column;
+}
+
 /* ============================================
    4. LA BARRA (esquina superior derecha)
    Las páginas unidas a esta y «menú». Su aspecto
@@ -252,14 +233,8 @@ address { font-style: normal; }
 
 .header-topright {
   position: fixed;
-  /* Medio punto más adentro que el resto de bordes (3dvh/3dvw): pegado del
-     todo se veía apretado contra la esquina. */
-  top: 4.5dvh;
-  right: 4.5dvw;
   z-index: var(--z-header);
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
   pointer-events: none;
 }
 
@@ -275,7 +250,6 @@ address { font-style: normal; }
   left: 0;
   width: 100dvw;
   height: 100dvh;
-  background: var(--overlay-bg);
   z-index: var(--z-modal);
   display: flex;
   flex-direction: column;
@@ -347,7 +321,6 @@ address { font-style: normal; }
    ============================================ */
 
 .celda.tools {
-  flex-direction: column;
   padding-left: 0;    /* como el portfolio: el margen lo pone el wrapper */
   padding-right: 0;
 }
@@ -355,7 +328,6 @@ address { font-style: normal; }
 .tools-scroll-wrapper {
   width: 100%;
   padding: 0 var(--margen);
-  box-sizing: border-box;
 }
 
 /* ============================================
@@ -387,10 +359,6 @@ address { font-style: normal; }
    Proceso de trabajo en 5 pasos, mismo formato que statement.
    ============================================ */
 
-.celda.metodologia {
-  flex-direction: column;
-}
-
 /* El texto en el color del cuerpo (también el titular de cada paso: este
    selector pesa más que el del titular). El resto, con las páginas de texto. */
 .metodologia-content p {
@@ -410,13 +378,6 @@ address { font-style: normal; }
    Es la celda más larga del lienzo: va con la misma caja de scroll que
    metodología, con la foto y los apartados dentro.
    ============================================ */
-
-.celda.about,
-.celda.statement,
-.celda.resena {
-  flex-direction: column;
-}
-
 
 /* Los enlaces DENTRO del texto, iguales en todas las páginas: del color del
    texto y subrayados, como ya iban en condiciones, metodología y las landings.
@@ -478,11 +439,6 @@ address { font-style: normal; }
   font-size: 1em;
 }
 
-/* Wrapper para centrar contenedor + barra verticalmente */
-.celda.footer {
-  flex-direction: column;
-}
-
 /* ============================================
    12b. PAGE: BUSCAMINAS
    La casilla de debajo del statement. Ver js/buscaminas.js
@@ -502,10 +458,6 @@ address { font-style: normal; }
    rejilla y el ⚑, no por los colores. Todo sale de
    --text y --bg, así que sigue a cada modo solo.
    ============================================ */
-
-.celda.buscaminas {
-  flex-direction: column;
-}
 
 /* Los bloques de esta celda se turnan (partida, cartel de final, botones de
    modo) y se esconden con la propiedad `hidden`. Casi todos son `display:
@@ -720,11 +672,6 @@ address { font-style: normal; }
 .portfolio-scroll-wrapper {
   width: 100%;
   height: 100%;
-  box-sizing: border-box;
-}
-
-.portfolio-scroll-content {
-  box-sizing: border-box;
 }
 
 .portfolio-scroll-content::-webkit-scrollbar { width: 6px; }
@@ -741,9 +688,6 @@ address { font-style: normal; }
 .pgrid-item {
   flex: 0 0 100%;
   max-width: 100%;
-}
-
-.pgrid-item {
   display: block;
   text-decoration: none;
   color: var(--text);
@@ -827,6 +771,9 @@ address { font-style: normal; }
   text-underline-offset: 0.22em;
   transition: color 0.3s ease;
 }
+.contacto-email:hover {
+  color: var(--text-secondary);
+}
 /* La pregunta de encima del correo (llamadaHTML, js/utils.js): como .about-enlaces. */
 .llamada-pregunta { font-size: 0.9rem; color: var(--text-secondary); }
 
@@ -850,10 +797,6 @@ address { font-style: normal; }
 .bloque-emoji img { display: block; height: 1em; width: auto; }
 [data-theme="dark"] .bloque-emoji img[src*="-tinta."] { filter: invert(1); }
 .easy-mode > .bloque-emoji { position: fixed; }   /* la de móvil, que ficha.js cuelga del body */
-
-.contacto-email:hover {
-  color: var(--text-secondary);
-}
 
 .contacto-link {
   font-size: clamp(0.7rem, 1dvw, 0.95rem);
@@ -1007,6 +950,7 @@ html.easy, html.easy body {
   width: 2.4rem; height: 2.4rem; display: grid; place-items: center;
   background: var(--bg); border: 1px solid var(--border); border-radius: 50%;
   font-size: 0.92rem; font-weight: 600; color: var(--text); line-height: 1;
+  transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
 }
 .easy-step-text { font-size: 1.05rem; color: var(--text-content); line-height: 1.65; padding-top: 0.35rem; }
 
@@ -1017,8 +961,6 @@ html.easy, html.easy body {
   top: 2.4rem; bottom: -0.1rem; width: 1px; background: var(--border);
   transition: background 0.45s ease;
 }
-
-.easy-step-num { transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease; }
 
 /* Titular de apartado dentro de una sección: los del about y el bloque de
    condiciones de metodología. Mismo tono que .easy-h, un punto menos de peso
@@ -1079,8 +1021,11 @@ html.easy, html.easy body {
 /* Encabezado de cada celda: existe para lectores de pantalla y buscadores,
    pero no se dibuja — el título que se VE es el zone label gigante del fondo,
    que vive fuera de la celda y es decorativo. Patrón estándar de
-   oculto-visualmente: sigue siendo accesible y enfocable, no se pinta. */
-.celda-h, .solo-lector {
+   oculto-visualmente: sigue siendo accesible y enfocable, no se pinta.
+   .control-valor: de los controles de abajo, solo el nombre, «zoom modo idioma»
+   (manu, 2 dic 2026): el valor (js/controles.js, rotular) se ve al desplegar,
+   subrayado. Lo sigue leyendo un lector de pantalla. */
+.celda-h, .solo-lector, .control-valor {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1280,7 +1225,7 @@ html.js #seo-prerender {
 .fondo ~ main { position: relative; z-index: 1; }
 
 .proy-ficha { max-width: none; margin: 0; padding-left: var(--margen); padding-right: var(--margen); }
-.proy-ficha .proy-texto { font-size: inherit; line-height: inherit; max-width: 33em; }   /* la misma columna que las páginas de texto */
+.proy-ficha .proy-texto { font-size: inherit; line-height: inherit; max-width: var(--columna); }   /* la misma columna que las páginas de texto */
 /* El año y el tipo de web, encima del nombre: como el resumen, y colgados hacia
    arriba para que el título siga a la misma altura que en las demás páginas. */
 .proy-ficha .proy-datos {
@@ -1457,7 +1402,7 @@ html.js #seo-prerender {
   --border-hover: rgba(28, 28, 28, 0.45);
   --overlay-bg: rgba(251, 244, 217, 0.97);
   --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-text: var(--font-serif);
   --fondo-trama: none;
   --chico: 0.92rem;   /* la de palo es más estrecha que la Inknut: a 0.78rem la barra se quedaba diminuta */
   font-size-adjust: var(--ojo-inknut);
@@ -1522,7 +1467,7 @@ html.js #seo-prerender {
   --text-muted: #444444;
   --fusion: #0000ee;
   --font-serif: "Times New Roman", Times, serif;
-  --font-text: "Times New Roman", Times, serif;
+  --font-text: var(--font-serif);
   --fondo-trama: none;
   --chico: 0.92rem;
   font-size-adjust: var(--ojo-inknut);
@@ -1757,6 +1702,10 @@ html.js #seo-prerender {
   --margen: clamp(1rem, 2.2dvw, 2rem);
   --barra: 1.3rem;      /* a qué altura va la barra */
   --chico: 0.78rem;     /* el tamaño de todo lo que no es texto largo */
+  --letra-texto: clamp(0.95rem, 0.35rem + 0.9vw, 1.3rem);   /* la de las páginas de texto (y de ahí, dónde acaba su columna) */
+  --columna: 33em;      /* el ancho de la columna de texto (por qué 33em: en las páginas de texto) */
+  --gris-fusion: #999;  /* el gris de lo que va con `difference` (controles, tagline, hover de la barra) */
+  --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);   /* el pop que se pasa un poco y vuelve */
 }
 
 /* --- La barra, arriba a la derecha y en una línea: las páginas vecinas y
@@ -1783,7 +1732,7 @@ html.js #seo-prerender {
   font-size: var(--chico);
   color: var(--fusion);
 }
-.menu-btn:hover { color: #999; }
+.menu-btn:hover { color: var(--gris-fusion); }
 .menu-vecinos .menu-btn::after { content: ","; margin-right: 0.45em; display: inline-block; }   /* inline-block: el subrayado de la página en la que estás no coge la coma */
 .menu-vecinos [aria-current] { text-decoration: underline; text-underline-offset: 0.25em; }
 
@@ -1806,18 +1755,8 @@ html.js #seo-prerender {
   gap: 0.2em calc(var(--chico) * 0.9);
   mix-blend-mode: difference;
 }
-/* Solo el nombre, «zoom modo idioma» (manu, 2 dic 2026): el valor (js/controles.js,
-   rotular) se ve al desplegar, subrayado. Lo sigue leyendo un lector de pantalla. */
-.control-valor {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .desplegable { position: relative; }
-.desplegable > summary { list-style: none; color: #999; }
+.desplegable > summary { list-style: none; color: var(--gris-fusion); }
 .desplegable > summary::-webkit-details-marker { display: none; }
 .desplegable > summary:hover, .desplegable[open] > summary { color: var(--fusion); }
 .controles:has(.desplegable[open]) { mix-blend-mode: normal; }
@@ -1836,7 +1775,6 @@ html.js #seo-prerender {
   justify-content: flex-end;
   width: max-content;
   max-width: calc(100dvw - 2 * var(--margen));
-  box-sizing: border-box;
 }
 .desplegable-opciones::after {      /* la punta */
   content: "";
@@ -1858,7 +1796,7 @@ html.js #seo-prerender {
 /* La letra crece con la pantalla: 15 px hasta unos 1000 px de ancho (el móvil
    no cambia) y hasta 21 px en una grande. En 15 px fijos, en un ordenador las
    páginas de texto se veían muy comprimidas (manu, 21 nov 2026). */
-.about-content, .metodologia-content, .footer-content { font-size: calc(clamp(0.95rem, 0.35rem + 0.9vw, 1.3rem) * var(--zoom, 1)); }
+.about-content, .metodologia-content, .footer-content { font-size: calc(var(--letra-texto) * var(--zoom, 1)); }
 
 /* --- El mapa que abre «menú»: una constelación. Cada página es un punto con su
    nombre y cada conexión una línea fina (js/navigation.js, pintarConstelacion).
@@ -1873,7 +1811,7 @@ html.js #seo-prerender {
 /* Con el mapa abierto, la barra («cerrar») y los controles siguen encima. */
 .menu-abierto .header-topright,
 .menu-abierto .controles { z-index: calc(var(--z-modal) + 1); }
-.control-btn { color: #999; }
+.control-btn { color: var(--gris-fusion); }
 .control-btn:hover { color: var(--fusion); }
 
 .constelacion {
@@ -1922,7 +1860,6 @@ html.js #seo-prerender {
   border: 1px solid currentColor;
   border-radius: 50%;
   background: var(--bg);
-  box-sizing: border-box;
 }
 .estrella-punto::before {   /* zona pulsable cómoda alrededor del punto */
   content: "";
@@ -2005,7 +1942,7 @@ html.js #seo-prerender {
 .about-scroll-wrapper, .metodologia-scroll-wrapper, .footer-scroll-wrapper, .tools-scroll-wrapper { height: 100%; }
 .about-content, .metodologia-content, .footer-content { padding-top: 18dvh; padding-bottom: 24dvh; }
 /* Links, portfolio y archive: el título a la misma altura que en las páginas de texto. */
-.tools-scroll-wrapper > .scroll-content { padding-top: 18dvh; padding-bottom: 24dvh; box-sizing: border-box; }
+.tools-scroll-wrapper > .scroll-content { padding-top: 18dvh; padding-bottom: 24dvh; }
 .about-content, .about-seccion, .metodologia-paso, .metodologia-importante, .footer-seccion {
   display: grid;
   /* Una sola columna en todas las páginas: hubo una segunda para el texto, con
@@ -2019,7 +1956,7 @@ html.js #seo-prerender {
 }
 /* El texto, a 33em: unas 70 letras por línea a cualquier tamaño de letra (a
    38rem eran más de 90). En em y no en rem: la columna crece con la letra. */
-.about-content > *, .about-seccion > *, .metodologia-paso > *, .metodologia-importante > *, .footer-seccion > * { grid-column: 1; max-width: 33em; }
+.about-content > *, .about-seccion > *, .metodologia-paso > *, .metodologia-importante > *, .footer-seccion > * { grid-column: 1; max-width: var(--columna); }
 .about-content > .about-texto { grid-column: 1 / -1; max-width: none; }
 .about-pregunta, .about-seccion-titular, .metodologia-num, .metodologia-titular,
 .metodologia-importante-titular, .footer-apartado-titular {
@@ -2116,7 +2053,7 @@ html.js #seo-prerender {
    nov 2026: «para que rellene ese espacio»; «solo uno visible»; «más pequeño y
    varias veces»). Lo pone emojiAlCentro (pages.js). En móvil no sale. --- */
 .footer-seccion > .footer-apartado { max-width: none; }
-.footer-apartado > p { max-width: 33em; }
+.footer-apartado > p { max-width: var(--columna); }
 @keyframes pegatina-pop { from { scale: 0; } }
 /* En móvil, un solo emoji arriba a la izquierda, en la línea de la barra, que
    va cambiando entre los del bloque (manu, 22 nov 2026). Mientras se ve, la
@@ -2136,7 +2073,7 @@ html.js #seo-prerender {
     transition: opacity 0.35s ease;
   }
   .bloque-emoji.visible { opacity: 1; }
-  .bloque-emoji i { display: block; font-style: normal; font-size: 1.15rem !important; line-height: 1; transform-origin: center; animation: pegatina-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; transition: scale 0.3s ease-in; }
+  .bloque-emoji i { display: block; font-style: normal; font-size: 1.15rem !important; line-height: 1; transform-origin: center; animation: pegatina-pop 0.45s var(--rebote) backwards; transition: scale 0.3s ease-in; }
   .bloque-emoji i:not(:first-child) { display: none; }
   .bloque-emoji i.fuera { scale: 0; }
   body:has(.celda.activa .bloque-emoji.visible) .header-topright { max-width: calc(100dvw - 2 * var(--margen) - 2.8rem); }
@@ -2148,7 +2085,7 @@ html.js #seo-prerender {
     top: 8dvh;
     bottom: 8dvh;
     /* donde acaba la columna de texto (33em de su letra, que crece con la pantalla y el zoom) más media pegatina grande y girada */
-    left: calc(var(--margen) + 33 * clamp(0.95rem, 0.35rem + 0.9vw, 1.3rem) * var(--zoom, 1) + 5.5rem);
+    left: calc(var(--margen) + 33 * var(--letra-texto) * var(--zoom, 1) + 5.5rem);
     right: calc(2dvw + 4rem);   /* sitio para media pegatina grande y girada: si no, a 1280 px alguna asomaba por el borde */
     line-height: 1;
     user-select: none;
@@ -2163,7 +2100,7 @@ html.js #seo-prerender {
     position: absolute;
     translate: -50% -50%;
     font-style: normal;
-    animation: pegatina-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;   /* sin «forwards»: si no, el encogerse de .fuera no se vería */
+    animation: pegatina-pop 0.45s var(--rebote) backwards;   /* sin «forwards»: si no, el encogerse de .fuera no se vería */
     transition: scale 0.3s ease-in;
   }
   .bloque-emoji i.fuera { scale: 0; }
@@ -2200,7 +2137,7 @@ html.js #seo-prerender {
   opacity: 0.25;
   scale: 0.78;
   translate: 0 calc(var(--dx, 0) * var(--wp-juego));
-  transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.3s ease, scale 0.45s var(--rebote);
 }
 .wp + .wp { margin-left: calc(var(--wp-ancho) * -0.2); }   /* se pisan una esquina */
 .wp.visible { opacity: 1; scale: 1.15; z-index: 1; }
@@ -2235,7 +2172,7 @@ body > .welcome-content a { pointer-events: none; }
 body > .welcome-content .welcome-title,
 body > .welcome-content .welcome-tagline { display: block; max-width: none; text-shadow: none; letter-spacing: 0; text-align: left; white-space: nowrap; }
 body > .welcome-content .welcome-title { color: var(--fusion); font-size: clamp(2.6rem, 8.5dvw, 10rem); line-height: 1.15; }
-body > .welcome-content .welcome-tagline { color: #999; font-size: clamp(0.9rem, 2dvw, 2rem); }
+body > .welcome-content .welcome-tagline { color: var(--gris-fusion); font-size: clamp(0.9rem, 2dvw, 2rem); }
 .marquee-pista { display: inline-flex; animation: marquee 60s linear infinite; }
 .marquee-pista > span { padding-right: 0.7em; }
 .welcome-tagline .marquee-pista { animation-direction: reverse; }
@@ -2367,8 +2304,8 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
 /* Con movimiento reducido el reset global deja la duración en nada pero no
    quita los retrasos: sin esto, todo saldría de golpe y tarde. */
 @media (prefers-reduced-motion: reduce) {
-  .entrando .fondo, .entrando .welcome-content, .entrando .wp-escena,
-  .entrando .scroll-wrapper, .entrando .header-topright { animation: none !important; }
+  .entrando .fondo, .entrando body > .welcome-content, .entrando .wp-escena,
+  .entrando .celda.activa > .scroll-wrapper, .entrando .header-topright { animation: none; }
 }
 
 /* --- Teléfono (hasta 600 px). Lo de las piezas de siempre que cambia en un
@@ -2420,6 +2357,11 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
    (El título de la pestaña no necesita CSS.)
    ============================================ */
 
+/* Las estrellas que dan vueltas encima de un bicho mareado: de rinoceronte.js
+   y de buscaminas-solo.js. Aquí y no en uno de los dos, para que quitar uno no
+   deje al otro sin ellas. */
+@keyframes mareo { to { rotate: 360deg; } }
+
 /* pegatinas-sueltas.js — en móvil solo se ve la primera pegatina; al soltarse
    (`data-quieta`) salen todas, desde el sitio de esa. */
 @media (max-width: 1024px) {
@@ -2453,9 +2395,8 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
   top: -0.3em;
   font-size: 0.45em;
   translate: -50% 0;
-  animation: rino-mareo 0.9s linear infinite;
+  animation: mareo 0.9s linear infinite;
 }
-@keyframes rino-mareo { to { rotate: 360deg; } }
 
 /* golpe.js — la explosión de cuando algo embiste contra el texto. */
 .huevo-pum {
@@ -2490,13 +2431,13 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
 .wp[data-golpeada] {
   translate: var(--gx, 0px) calc(var(--dx, 0) * var(--wp-juego) + var(--gy, 0px));
   rotate: var(--gr, 0deg);
-  transition: opacity 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-    translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.3s ease, scale 0.45s var(--rebote),
+    translate 0.45s var(--rebote), rotate 0.45s var(--rebote);
 }
 .marquee-pista > span[data-golpeada] {
   translate: var(--gx, 0px) var(--gy, 0px);
   rotate: var(--gr, 0deg);
-  transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: translate 0.45s var(--rebote), rotate 0.45s var(--rebote);
 }
 body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: visible; }
 
@@ -2509,8 +2450,8 @@ body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: vis
 @property --bg-hover { syntax: "<color>"; inherits: true; initial-value: #f7f7f7; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --text-content { syntax: "<color>"; inherits: true; initial-value: #333; }
-@property --text-secondary { syntax: "<color>"; inherits: true; initial-value: #767676; }
-@property --text-muted { syntax: "<color>"; inherits: true; initial-value: #737373; }
+@property --text-secondary { syntax: "<color>"; inherits: true; initial-value: #595959; }
+@property --text-muted { syntax: "<color>"; inherits: true; initial-value: #595959; }
 @property --border { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.12); }
 @property --border-hover { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.35); }
 @property --overlay-bg { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.97); }
@@ -2544,9 +2485,8 @@ body > .welcome-content:has([data-golpeada]) { overflow-x: clip; overflow-y: vis
   left: 0;
   top: -0.3em;
   font-size: 0.5em;
-  animation: bm-mareo 0.9s linear infinite;
+  animation: mareo 0.9s linear infinite;
 }
-@keyframes bm-mareo { to { rotate: 360deg; } }
 .huevo-bm-bicho.mareado .huevo-bm-piensa { left: 0; translate: 0 -4px; }
 .huevo-bm-bicho.mareado.contra-derecha .huevo-bm-piensa { left: auto; right: 0; }
 .huevo-bm-piensa {

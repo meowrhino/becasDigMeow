@@ -219,7 +219,7 @@ function alCambiar() {
 }
 
 function irse() {
-  if (quieto.matches || !document.querySelector(AQUI)) return;
+  if (quieto() || !document.querySelector(AQUI)) return;
   montar();
   ausente = true;
   if (andando) return;

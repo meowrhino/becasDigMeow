@@ -12,7 +12,10 @@
 //
 // El CSS no sabe colorear por letra: aquí se parte el texto en un <span> por
 // letra. Se arranca solo al importarlo (index.js) y deshace lo hecho
-// al salir del modo. Sin imports.
+// al salir del modo.
+
+import { vigilar } from "./vigilar.js";
+import { dentroDe } from "../utils.js";
 
 const raiz = document.documentElement;
 // Los titulares de los pasos de la metodología son <p>: van aparte (manu, 2 dic 2026: «en los títulos no está»).
@@ -66,9 +69,14 @@ function repasar() {
   }
   // Las hojas con texto de cada sitio (un enlace puede llevar un <span> dentro); sin hijos:
   // recién pintada, o repintada con texto nuevo (otro idioma, zoom(115%)). Las letras ya partidas se saltan.
-  document.querySelectorAll(SITIOS).forEach(sitio => [sitio, ...sitio.querySelectorAll("*")].forEach(el => {
-    if (!el.firstElementChild && el.textContent.trim() && !el.parentElement.closest("[data-letras]")) partir(el);
-  }));
+  document.querySelectorAll(SITIOS).forEach(sitio => { if (!sitio.parentElement.closest("[data-letras]")) recorrer(sitio); });
+}
+
+// Baja hasta las hojas sin entrar en lo ya partido: sus letras, un <span> cada
+// una, eran casi todo lo que se recorría en cada pasada.
+function recorrer(el) {
+  if (!el.firstElementChild) { if (el.textContent.trim()) partir(el); return; }
+  if (el.dataset.letras === undefined) for (const hijo of [...el.children]) recorrer(hijo);
 }
 
 // Al pasar el ratón, sus letras se barajan (manu, 2 dic 2026: en todas partes,
@@ -84,25 +92,26 @@ document.addEventListener("pointerover", (e) => {
 // de debajo sí): se mira a mano si está encima, y al entrar se baraja la pista
 // entera, cada copia igual que su gemela (la de dos antes), o el bucle daría un salto.
 const PISTAS = `body > .welcome-content ${MARQUEE}`;
-let sobre = null;
+let sobre = null, raton = null, mirando = 0;
 document.addEventListener("pointermove", (e) => {
-  if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse" || !document.querySelector(".celda.welcome.activa")) return;
-  const dentro = (r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-  const pista = [...document.querySelectorAll(PISTAS)].find(p => [...p.children].some(s => dentro(s.getBoundingClientRect()))) || null;
-  if (pista && pista !== sobre) {
-    const copias = [...pista.children];
-    copias.forEach((copia, k) => {
-      const gemela = k >= 2 ? [...letras(copias[k - 2])] : [];
-      letras(copia).forEach((s, i) => { s.style.color = gemela[i]?.style.color || color(); });
-    });
-  }
-  sobre = pista;
+  if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse") return;
+  raton = { x: e.clientX, y: e.clientY };
+  // Uno por fotograma: el ratón manda más movimientos que fotogramas se pintan.
+  mirando ||= requestAnimationFrame(() => {
+    mirando = 0;
+    if (!document.querySelector(".celda.welcome.activa")) return;
+    const pista = [...document.querySelectorAll(PISTAS)].find(p => [...p.children].some(s => dentroDe(s.getBoundingClientRect(), raton.x, raton.y))) || null;
+    if (pista && pista !== sobre) {
+      const copias = [...pista.children];
+      copias.forEach((copia, k) => {
+        const gemela = k >= 2 ? [...letras(copias[k - 2])] : [];
+        letras(copia).forEach((s, i) => { s.style.color = gemela[i]?.style.color || color(); });
+      });
+    }
+    sobre = pista;
+  });
 }, { passive: true });
 
 // Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro
-// idioma). Lo que hace `repasar` vuelve a avisar, pero la segunda pasada ya no
-// toca nada.
-let pendiente = 0;
-const avisar = () => { pendiente ||= requestAnimationFrame(() => { pendiente = 0; repasar(); }); };
-new MutationObserver(avisar).observe(raiz, { attributes: true, attributeFilter: ["data-tinte"], childList: true, subtree: true });
-repasar();
+// idioma); fuera del modo, solo para deshacerlo (vigilar.js).
+vigilar("noventa", repasar);

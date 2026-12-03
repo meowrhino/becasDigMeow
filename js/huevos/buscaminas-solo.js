@@ -233,7 +233,7 @@ async function jugar(mia) {
 
 function empezar() {
   const c = celda();
-  if (quieto.matches || !c?.querySelector(".bm-casilla") || bichos) return;
+  if (quieto() || !c?.querySelector(".bm-casilla") || bichos) return;
   if (c.querySelector(".bm-casilla:is(.abierta, .bandera)") && !acabada(c)) return;   // partida a medias (aunque solo haya banderas)
   if (acabada(c) && c.querySelector(".bm-fin-tiempo").textContent) return;             // una ganada se queda con su tiempo a la vista (solo las ganadas lo llevan)
   c.querySelector('.bm-modo[data-modo="abrir"]')?.click();             // en táctil, que abra y no marque

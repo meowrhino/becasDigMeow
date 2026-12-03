@@ -69,7 +69,7 @@ function cuadro() {
 document.addEventListener("visibilitychange", () => {
   clearInterval(reloj);
   if (document.hidden) {
-    if (quieto.matches) return;
+    if (quieto()) return;
     suyo ??= document.title;
     const n = Math.min([...suyo].length, ANCHO);
     bichos = visita(n);

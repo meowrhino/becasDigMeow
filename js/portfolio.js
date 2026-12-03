@@ -3,11 +3,10 @@
 // ============================================
 
 import { currentLang } from "./data.js";
-import { controlesDeCelda } from "./navigation.js";
+import { controlesDeCelda } from "./barra.js";
 import { etiquetaVista } from "./controles.js";
-import { slugify } from "./proyecto-template.js";
 import { altProyecto, pickLang as pick } from "./easy-template.js";
-import { rutaProyectos } from "./rutas.js";
+import { rutaProyectos, slugify } from "./rutas.js";
 import { pintarLista, capturaAlPasar } from "./utils.js";
 import { celdaHeadingHTML } from "./pages.js";
 
@@ -117,7 +116,7 @@ function observarVisibilidadPortfolio() {
     visibilityObserver = new MutationObserver(sincronizar);
     visibilityObserver.observe(celda, { attributes: true, attributeFilter: ["class"] });
   }
-  sincronizar(); // estado inicial (p.ej. entrada directa al portfolio por hash)
+  sincronizar(); // estado inicial (p.ej. entrada directa a /portfolio)
 }
 
 // Asigna el src real a las imágenes primarias (diferido hasta que el portfolio
@@ -215,21 +214,19 @@ const VISTA = {
 // La columna «descripción» es el campo `sector` de proyectos.json.
 const CAMPOS = ["nombre", "sector"];
 // `sector` va por idioma en proyectos.json; el nombre es un nombre propio.
-const textoCampo = (p, campo, lang) => (typeof p[campo] === "string" ? p[campo] : pick(p[campo], lang));
+const textoCampo = (p, campo) => (typeof p[campo] === "string" ? p[campo] : pick(p[campo], currentLang));
 
 /** La lista: una fila por web con sus datos, que se ordena al pulsar una columna. */
 function renderListaProyectos(el, proyectos) {
   const lista = el.querySelector("#portfolio-lista");
-  const pintar = pintarLista(lista, proyectos, {
+  pintarLista(lista, proyectos, {
     campos: CAMPOS,
-    cols: (lang) => (VISTA[lang] || VISTA.es).cols,
+    cols: (VISTA[currentLang] || VISTA.es).cols,
     texto: textoCampo,
-    href: (p, lang) => `${rutaProyectos(lang)}/${slugify(p.nombre)}`,
+    href: (p) => `${rutaProyectos(currentLang)}/${slugify(p.nombre)}`,
   });
 
   capturaAlPasar(lista, el.querySelector(".plista-captura"), proyectos, (p) => `/${p.imagen}`);
-
-  pintar(currentLang);
 }
 
 function renderGridProyectos(proyectos) {
@@ -315,7 +312,6 @@ function renderGridProyectos(proyectos) {
     nombre.textContent = proyecto.nombre;
     meta.appendChild(nombre);
 
-    // El texto se retraduce al cambiar de idioma.
     const caso = document.createElement("a");
     caso.classList.add("pgrid-caso");
     caso.href = href;

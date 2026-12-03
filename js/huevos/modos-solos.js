@@ -4,10 +4,11 @@
 // hubieran pulsado (el secreto, solo si lo has ganado), fundiéndose de uno a
 // otro (style.css). Al volver, el tuyo, deprisa.
 // shortcut: solo en el lienzo, que es donde la barra escucha `modos:cambian`
-// (js/navigation.js); en una ficha el golpe no cambia nada.
+// (js/barra.js); en una ficha el golpe no cambia nada.
 
 import { alAusentarse } from "./ausencia.js";
 import { modoActual, modosVisibles } from "../controles.js";
+import { dentroDe } from "../utils.js";
 
 let ausente = false;
 let suyo = null;   // el modo de quien se fue, mientras le cambian el suyo
@@ -28,8 +29,7 @@ const boton = () => [...document.querySelectorAll(".controles summary")].find(s 
 document.addEventListener("huevo:golpe", ({ detail: g }) => {
   if (!ausente || g.fuerza < 1 || performance.now() < respiro) return;
   const r = boton()?.getBoundingClientRect();
-  const cerca = g.radio / 2;
-  if (!r || g.x < r.left - cerca || g.x > r.right + cerca || g.y < r.top - cerca || g.y > r.bottom + cerca) return;
+  if (!r || !dentroDe(r, g.x, g.y, g.radio / 2)) return;
   respiro = performance.now() + RESPIRO;
   g.tocadas++;
   suyo ??= modoActual();

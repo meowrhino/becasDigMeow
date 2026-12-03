@@ -6,7 +6,7 @@
 // (manu, 2 dic 2026). La que necesita JavaScript va aquí, una por archivo y
 // ninguna sabe de las demás: se arranca sola al importarla, actúa solo con su
 // `data-tinte` y lo deshace al salir del modo. Para quitar una se borra su
-// línea de aquí (y su archivo). Las cargan main.js y ficha.js. El color y el
+// línea de aquí (y su archivo). Las cargan main.js, ficha.js y archive-main.js. El color y el
 // dibujo de cada modo están en style.css, sección MODOS DE COLOR.
 //
 // Sin archivo: claro y oscuro (no llevan nada), contraste (lo suyo es que se

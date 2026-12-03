@@ -68,20 +68,25 @@ export async function fetchJson(url) {
   }
 }
 
+/** Si el punto (x, y) cae dentro del rectángulo `r` (uno de getBoundingClientRect), con `margen` px de más por cada lado. */
+export const dentroDe = (r, x, y, margen = 0) =>
+  x >= r.left - margen && x <= r.right + margen && y >= r.top - margen && y <= r.bottom + margen;
+
 /**
- * Una lista en columnas, una fila-enlace por cosa, que se ordena al pulsar una
- * cabecera. La usan el portfolio y los links (estilos .plista en style.css).
- *
- * @param {HTMLElement} lista
- * @param {Object[]} items  — cada fila guarda el suyo en `fila.item`
- * @param {Object} o
- * @param {string[]} o.campos                             — una columna por campo
- * @param {(lang: string) => string[]} o.cols             — los títulos de las columnas
- * @param {(item, campo, lang) => string} o.texto         — el texto de una casilla
- * @param {(item, lang) => string} o.href                 — a dónde lleva la fila
- * @returns {(lang: string) => void} pone textos y enlaces en un idioma; hay que
- *   llamarla una vez al crear y otra en cada cambio de idioma
+ * Lo que sale en vez del lienzo si no llega su JSON (main.js, archive-main.js):
+ * el nombre de la página y cómo escribirnos.
  */
+export function errorDeCarga(titulo) {
+  const cont = document.getElementById("content");
+  if (!cont) return;
+  cont.innerHTML = `
+        <div style="max-width:38rem;margin:12vh auto;padding:0 1.5rem;text-align:center;line-height:1.6;">
+          <h1>${titulo}</h1>
+          <p>No se ha podido cargar el contenido. Recarga la página o escríbeme a
+             <a href="mailto:hola@meowrhino.studio">hola@meowrhino.studio</a>.</p>
+        </div>`;
+}
+
 /**
  * Al pasar por una fila aparece su captura, grande y cada vez en un sitio:
  * cada fila tiene el suyo, siempre el mismo, sacado de su posición en `items`
@@ -109,6 +114,9 @@ export function capturaAlPasar(lista, captura, items, src) {
 }
 
 /**
+ * Una lista en columnas, una fila-enlace por cosa, que se ordena al pulsar una
+ * cabecera. La usan el portfolio y los links (estilos .plista en style.css).
+ *
  * `lista` es un <table> (manu, 2 dic 2026: la web con las etiquetas que le
  * tocan): la cabecera en <th>, que ordena, y una <tr> por cosa. El enlace va
  * en el nombre, y pulsar en cualquier sitio de la fila lo sigue. Se ve igual
@@ -116,26 +124,35 @@ export function capturaAlPasar(lista, captura, items, src) {
  * (style.css), y por eso llevan sus `role`, que un lector de pantalla no se
  * pierda la tabla al cambiarle el `display`. Las celdas, en <td>; el número
  * lo pone el CSS.
+ *
+ * @param {HTMLElement} lista
+ * @param {Object[]} items  — cada fila guarda el suyo en `fila.item`
+ * @param {Object} o
+ * @param {string[]} o.campos                 — una columna por campo
+ * @param {string[]} o.cols                   — los títulos de las columnas
+ * @param {(item, campo) => string} o.texto   — el texto de una casilla
+ * @param {(item) => string} o.href           — a dónde lleva la fila
  */
 export function pintarLista(lista, items, { campos, cols, texto, href }) {
-  const celda = (k) => k ? `<td role="cell"></td>` : `<td role="cell"><a></a></td>`;
+  const celda = (item, c, k) => k
+    ? `<td role="cell">${escapeHTML(texto(item, c))}</td>`
+    : `<td role="cell"><a href="${escapeHTML(href(item))}">${escapeHTML(texto(item, c))}</a></td>`;
   lista.setAttribute("role", "table");
   lista.innerHTML = `
-    <thead role="rowgroup"><tr class="plista-fila plista-cabecera" role="row">${campos.map(c => `<th role="columnheader"><button type="button" data-campo="${c}"></button></th>`).join("")}</tr></thead>
-    <tbody role="rowgroup">${items.map(() => `<tr class="plista-fila" role="row">${campos.map((c, k) => celda(k)).join("")}</tr>`).join("")}</tbody>`;
+    <thead role="rowgroup"><tr class="plista-fila plista-cabecera" role="row">${campos.map((c, k) => `<th role="columnheader"><button type="button" data-campo="${c}">${escapeHTML(cols[k])}</button></th>`).join("")}</tr></thead>
+    <tbody role="rowgroup">${items.map(item => `<tr class="plista-fila" role="row">${campos.map((c, k) => celda(item, c, k)).join("")}</tr>`).join("")}</tbody>`;
   const cuerpo = lista.tBodies[0];
   const filas = [...cuerpo.rows];
   filas.forEach((tr, i) => { tr.item = items[i]; });
 
   // Pulsar una cabecera ordena por esa columna; volver a pulsarla, al revés.
-  let lang;
   let orden = { campo: null, dir: 1 };
   lista.querySelector(".plista-cabecera").addEventListener("click", (e) => {
     const campo = e.target.dataset.campo;
     if (!campo) return;
     orden = { campo, dir: orden.campo === campo ? -orden.dir : 1 };
     filas
-      .sort((a, b) => orden.dir * texto(a.item, campo, lang).localeCompare(texto(b.item, campo, lang), "es"))
+      .sort((a, b) => orden.dir * texto(a.item, campo).localeCompare(texto(b.item, campo), "es"))
       .forEach(tr => cuerpo.appendChild(tr));
   });
   // La fila entera lleva a su sitio, como cuando era un <a>.
@@ -144,13 +161,4 @@ export function pintarLista(lista, items, { campos, cols, texto, href }) {
     if (!tr || e.target.closest("a")) return;
     tr.querySelector("a").click();
   });
-
-  return (l) => {
-    lang = l;
-    lista.querySelectorAll(".plista-cabecera button").forEach((b, k) => { b.textContent = cols(l)[k]; });
-    filas.forEach(tr => {
-      [...tr.cells].forEach((td, k) => { (k ? td : td.firstChild).textContent = texto(tr.item, campos[k], l); });
-      tr.querySelector("a").href = href(tr.item, l);
-    });
-  };
 }

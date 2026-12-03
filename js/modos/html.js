@@ -29,6 +29,8 @@
 // nombres los escriben sus seudoelementos, así no se copian al seleccionar.
 // Se arranca solo al importarlo (index.js) y lo quita todo al salir del modo.
 
+import { vigilar } from "./vigilar.js";
+
 const raiz = document.documentElement;
 const DONDE = ".celda.activa, .proy";   // el contenido: la página del lienzo que se ve, o una ficha
 const COSAS = "h1, h2, h3, p, a, button, strong, em";
@@ -53,17 +55,29 @@ const etq = (nombre, clase) => {
   return s;
 };
 
+// Lo que hay que saber de `el` para marcarlo, leído sin escribir nada (y así
+// el navegador no recalcula la página entre una y otra); null si ya lo está.
+function medir(el, caja) {
+  const puedeEnLinea = !caja && ["A", "STRONG", "EM"].includes(el.tagName);
+  const conEtq = [...el.children].some(esEtq);
+  // Las ya marcadas se saltan antes de pedir su estilo, que es lo que cuesta.
+  if (puedeEnLinea ? el.classList.contains("con-etq") && (conEtq || esEtq(el.nextSibling)) : conEtq) return null;
+  if (caja && el.matches(".scroll-content")) return { enLinea: false };   // sus etiquetas van en el texto: no hace falta su estilo
+  const estilo = getComputedStyle(el);
+  const enLinea = puedeEnLinea && estilo.display === "inline";
+  if (enLinea ? esEtq(el.nextSibling) : conEtq) return null;
+  return { enLinea, estatica: !enLinea && estilo.position === "static" };
+}
+
 // `nombre` y `cierra`, para escribir otra cosa que la etiqueta del elemento
 // (las de la fila); `cierra` vacío, sin la que cierra.
-function marcar(el, caja, nombre, cierra) {
-  const enLinea = !caja && ["A", "STRONG", "EM"].includes(el.tagName) && getComputedStyle(el).display === "inline";
-  if (enLinea ? esEtq(el.nextSibling) : [...el.children].some(esEtq)) return;
+function marcar(el, caja, { enLinea, estatica }, nombre, cierra) {
   nombre ||= Object.entries(NOMBRE).find(([sel]) => el.matches(sel))?.[1] || el.tagName.toLowerCase();
   el.classList.add(caja ? "con-caja" : "con-etq");
   if (enLinea) { el.before(etq(nombre, "")); return el.after(etq(nombre, "etq-cierra")); }
   if (caja && el.matches(".scroll-content")) { el.prepend(etq(nombre, "etq-flujo")); return el.append(etq(nombre, "etq-flujo etq-cierra")); }
   // Las etiquetas se colocan desde su recuadro: si no era ya referencia de nada, lo es.
-  if (getComputedStyle(el).position === "static") el.classList.add("etq-rel");
+  if (estatica) el.classList.add("etq-rel");
   const s = etq(nombre, caja ? "etq-borde" : "etq-caja");
   if (cierra !== undefined) cierra ? (s.dataset.cierra = cierra) : s.classList.add("etq-vacia");
   el.append(s);
@@ -74,24 +88,29 @@ function repasar() {
     document.querySelectorAll(".etq").forEach(e => e.remove());
     return document.querySelectorAll(".con-etq, .con-caja").forEach(e => e.classList.remove("con-etq", "con-caja", "etq-rel"));
   }
+  // Dos fases: primero se mide todo y luego se marca. Mezcladas, cada marca
+  // obligaba a recalcular la página antes de medir la siguiente.
+  const toca = new Map();   // el → [caja, medidas, nombre, cierra]; un Map: cada una, una vez
+  const anotar = (el, caja, nombre, cierra) => {
+    if (toca.has(el)) return;
+    const m = medir(el, caja);
+    if (m) toca.set(el, [caja, m, nombre, cierra]);
+  };
   const vale = (el) => el.closest(DONDE) && !el.closest(FUERA) && el.offsetWidth > 2;
-  document.querySelectorAll(CAJAS).forEach(el => { if (vale(el)) marcar(el, true); });
+  document.querySelectorAll(CAJAS).forEach(el => { if (vale(el)) anotar(el, true); });
   // Las cosas, solo las que tienen texto suyo (no las que solo envuelven a otras).
-  document.querySelectorAll(COSAS).forEach(el => { if (vale(el) && textoPropio(el)) marcar(el, false); });
-  document.querySelectorAll(SIEMPRE).forEach(el => marcar(el, false));
+  document.querySelectorAll(COSAS).forEach(el => { if (vale(el) && textoPropio(el)) anotar(el, false); });
+  document.querySelectorAll(SIEMPRE).forEach(el => anotar(el, false));
   // Las webs de la fila (portada) y las capturas de una galería (ficha): una
   // sola línea con todo lo que llevan dentro, sin los <div> (que no salen en ningún sitio).
   document.querySelectorAll(".wp").forEach(wp => {
     const t = [wp, ...wp.children].map(e => e.tagName.toLowerCase()).filter(t => t !== "div");
-    marcar(wp, false, t.join("><"), t.filter(x => !VACIAS.includes(x)).reverse().join("></"));
+    anotar(wp, false, t.join("><"), t.filter(x => !VACIAS.includes(x)).reverse().join("></"));
   });
-  document.querySelectorAll(".bloque-emoji").forEach(el => { if (el.offsetWidth > 2) marcar(el, true); });
+  document.querySelectorAll(".bloque-emoji").forEach(el => { if (el.offsetWidth > 2) anotar(el, true); });
+  toca.forEach(([caja, m, nombre, cierra], el) => marcar(el, caja, m, nombre, cierra));
 }
 
 // Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro
-// idioma, otra pegatina). Lo que hace `repasar` vuelve a avisar, pero la
-// segunda pasada ya no toca nada.
-let pendiente = 0;
-const avisar = () => { pendiente ||= requestAnimationFrame(() => { pendiente = 0; repasar(); }); };
-new MutationObserver(avisar).observe(raiz, { attributes: true, attributeFilter: ["data-tinte"], childList: true, subtree: true });
-repasar();
+// idioma, otra pegatina); fuera del modo, solo para quitarlo todo (vigilar.js).
+vigilar("html", repasar);

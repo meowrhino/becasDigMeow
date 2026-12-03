@@ -8,7 +8,7 @@
 // Cuando una le da a algo lo dice en golpe.js, por si alguien quiere apartarse.
 
 import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
-import { golpe, algunTexto } from "./golpe.js";
+import { golpe, algunTexto, azar } from "./golpe.js";
 
 const PASO = 45;      // px por segundo cuando van de paseo
 const CARGA = 620;    // px por segundo cuando embisten
@@ -19,7 +19,6 @@ const PASITO = [{ transform: "translateY(0) rotate(0deg)" }, { transform: "trans
 
 let sueltas = [];     // { el, casa: [x, y], giro, mira, tam, brio, modo, paseo, paso, descanso }
 
-const azar = (a, b) => a + Math.random() * (b - a);
 const lejos = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 /** El punto que queda a `px` de `a` yendo hacia `b` (o alejándose, si es negativo). */
 const camino = (a, b, px) => { const d = lejos(a, b) || 1; return [a[0] + (b[0] - a[0]) * px / d, a[1] + (b[1] - a[1]) * px / d]; };
@@ -109,7 +108,7 @@ const MODOS = {
 const REPARTO = Object.keys(MODOS);
 
 function soltar() {
-  if (quieto.matches || sueltas.length) return;
+  if (quieto() || sueltas.length) return;
   document.querySelectorAll(".bloque-emoji.visible").forEach(caja => {
     if (caja.closest(".celda:not(.activa)")) return;   // la de otra página del lienzo
     caja.dataset.quieta = "1";                           // js/pegatinas.js deja de cambiarlas mientras tanto

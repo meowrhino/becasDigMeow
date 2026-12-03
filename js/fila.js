@@ -6,6 +6,8 @@
 // (proyecto-template.js + ficha.js). `filaHTML` es pura (la usa también el
 // build); `montarFila` le da vida en el navegador.
 
+import { enCalma, quieto, esMovil } from "./controles.js";
+
 /**
  * El HTML de la fila: tres copias iguales de las piezas; la buena es la del
  * medio, las otras son decorado para el bucle. `pieza(i, copia, primera)`
@@ -27,9 +29,12 @@ export function filaHTML(n, pieza) {
  *
  * @param {HTMLElement} pista  — el .welcome-proyectos
  * @param {Object} o
- * @param {() => boolean} [o.activa] — si se está viendo (la portada es una celda)
+ * @param {() => boolean} [o.activa] — si se está viendo (la portada es una celda;
+ *   en una ficha, si la galería está en pantalla). Si no, la fila se para del todo
  * @param {boolean} [o.rueda] — la rueda vertical mueve la fila; no en una página
  *   con scroll, donde atraparía la rueda al pasar por encima
+ * @returns {() => void} — para volver a arrancarla cuando se vuelva a ver (la
+ *   portada ya lo hace sola, con `vista:cambia`)
  */
 export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   const webs = [...pista.querySelectorAll(".wp")];
@@ -94,11 +99,15 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   };
   const mecer = (dt) => {
     const izq = pista.scrollLeft, ancho = webs[0]?.offsetWidth || 0, alto = pista.clientHeight;
+    // Todas las x de una vez, la primera vez que hacen falta y antes de escribir
+    // nada: leer una entre escrituras obliga a recalcular la página.
+    let xs;
     webs.forEach((a, i) => {
       const o = ola[i];
-      const cx = a.offsetLeft + ancho / 2 - izq;
       const quieta = !o.y && !o.vy && o.s === 1 && !o.vs;
-      if (quieta && (hx == null || Math.abs(cx - hx) > ancho * 1.5)) return;
+      if (quieta && hx == null) return;   // sin ratón y en su sitio: ni se mide
+      const cx = (xs ||= webs.map(w => w.offsetLeft))[i] + ancho / 2 - izq;
+      if (quieta && Math.abs(cx - hx) > ancho * 1.5) return;
       const g = hx == null ? 0 : Math.exp(-(((cx - hx) / (ancho * 0.55)) ** 2));
       const base = a.classList.contains("visible") ? 1.15 : 0.78;
       [o.y, o.vy] = muelle(o.y, o.vy, -g * alto * SUBE, 140, FRENO, dt);
@@ -116,9 +125,8 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   // demás enseñan su captura (el póster) sin bajarlo. Con ahorro de datos o conexión lenta, ni ese:
   // navigator.connection solo existe en Chrome y Android; en Safari, mientras carga, se ve la captura.
   // En móvil, una cosa cada vez: el vídeo suena solo con su web parada en el centro, y la fila
-  // espera a que dé una vuelta (o 8 s, si no llega a cargar: al abrir la página aún bajan las capturas) antes de seguir. La misma consulta que
-  // esMovil (pages.js), que no se importa: pages.js ya importa este archivo.
-  const movil = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  // espera a que dé una vuelta (o 8 s, si no llega a cargar: al abrir la página aún bajan las capturas) antes de seguir.
+  const movil = esMovil();
   const videos = webs.map(a => a.querySelector("video"));
   const red = navigator.connection;
   // El vídeo aparece (fundido, en el CSS) cuando ya pinta su primer fotograma, no antes.
@@ -129,8 +137,6 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
   // Cuánto le falta a la web k para llegar al centro (px; positivo: aún viene por la derecha).
   const alCentro = (k) => webs[k].offsetLeft + webs[k].offsetWidth / 2 - pista.scrollLeft - pista.clientWidth / 2;
   let esperar = false;   // la fila se queda quieta (móvil, mientras suena su primera vuelta)
-  // El modo «calma» no la para (quieta parecía rota y no se veía que se puede desplazar): va a cámara lenta (manu, 2 dic 2026).
-  const calma = () => document.documentElement.dataset.tinte === "calma";
   const sonar = (t) => {
     const lenta = !!red && (red.saveData || /2g|3g/.test(red.effectiveType));
     esperar = false;
@@ -150,17 +156,27 @@ export function montarFila(pista, { activa = () => true, rueda = true } = {}) {
       if (movil && toca && alCentro(k) <= 0.5) esperar = v.desde ? t - v.desde < v.duration * 1000 : t - v.centrada < 8000;
     });
   };
+  // Un solo bucle por fila (`bucle`, el fotograma pedido; 0 si está parada). Sin
+  // verse se para del todo: antes seguía en todas las páginas del lienzo.
+  let bucle = 0;
   const avanzar = (t) => {
-    const dt = Math.min(100, t - antes);
+    const dt = Math.min(100, t - (antes || t));   // al arrancar, 0: no salta lo que estuvo parada
     antes = t;
-    sonar(t);
-    if (copia && t - tocada > 3000 && activa() && !esperar) {
+    sonar(t);   // sin verse, aquí se pausan los vídeos
+    if (!activa()) { bucle = antes = 0; return; }
+    if (copia && t - tocada > 3000 && !esperar) {
       if (Math.abs(pista.scrollLeft - pos) > 2) pos = pista.scrollLeft;   // la movió alguien, o el salto del bucle
-      pos += dt * (calma() ? 0.01 : 0.03);   // 30 px por segundo; en calma, 10
+      // El modo «calma» no la para (quieta parecía rota y no se veía que se puede desplazar): va a cámara lenta (manu, 2 dic 2026).
+      pos += dt * (enCalma() ? 0.01 : 0.03);   // 30 px por segundo; en calma, 10
       pista.scrollLeft = pos;
     }
-    if (copia && activa()) mecer(Math.min(0.033, dt / 1000));
-    requestAnimationFrame(avanzar);
+    if (copia) mecer(Math.min(0.033, dt / 1000));
+    bucle = requestAnimationFrame(avanzar);
   };
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(avanzar);
+  const sinMovimiento = quieto();
+  const arrancar = () => { if (!bucle && !sinMovimiento) bucle = requestAnimationFrame(avanzar); };
+  // La portada vuelve a verse al volver a su celda (js/navigation.js).
+  document.addEventListener("vista:cambia", arrancar);
+  arrancar();
+  return arrancar;
 }

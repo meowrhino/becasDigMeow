@@ -8,9 +8,7 @@
 // inline en <head> (ver index.html) para evitar flash.
 
 import { currentLang } from "./data.js";
-import { NOMBRES_MODO, modoActual, ponerModo } from "./controles.js";
-
-export { modoActual };
+import { NOMBRES_MODO, ponerModo } from "./controles.js";
 
 /** El nombre de un modo en el idioma de la página. */
 export const nombreModo = (modo) => (NOMBRES_MODO[currentLang] || NOMBRES_MODO.es)[modo] || modo;
@@ -31,13 +29,10 @@ function getTema() {
  * Pone los logos de la subvención en la tinta que toca: NEGRO sobre claro,
  * BLANCO sobre oscuro.
  *
- * Sin filtrar por clase: `.footer-logo` es el del lienzo (lo pinta pages.js ya
- * con el tono bueno) y `.easy-logo` el de las páginas lineales, que son HTML
- * escrito de antemano y siempre nace en NEGRO. Por eso hace falta llamarla al
- * arrancar y no solo al cambiar de tema: quien abre /condiciones en oscuro
- * vería cuatro logos negros sobre fondo negro.
+ * Son los de condiciones (`.footer-logo`): pages.js los pinta ya con el tono
+ * del tema de entrada, así que solo hace falta al cambiar de modo.
  */
-export function sincronizarLogosTema(tema = getTema()) {
+function sincronizarLogosTema(tema = getTema()) {
   const tone = tema === "dark" ? "BLANCO" : "NEGRO";
   document.querySelectorAll("img[data-logo-name]").forEach(img => {
     img.src = `/img/LOGOS/${tone}/${img.dataset.logoName}.webp`;

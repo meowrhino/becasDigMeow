@@ -5,6 +5,8 @@
 // Funciones puras que devuelven strings de HTML a partir de data.json. Al no
 // tocar el DOM ni depender del navegador, se comparten entre:
 //   - build-seo.js (Node: pre-renderiza el contenido de cada celda en su HTML)
+//   - main.js, pages.js y portfolio.js (el navegador: cabeceras, textos, alts)
+//   - proyecto-template.js y landing-template.js (escape y textos por idioma)
 // Así el texto que ve Google es EXACTAMENTE el que ve el visitante, sin copias
 // que se desincronicen. Fuente única de contenido: data.json.
 
@@ -18,18 +20,36 @@ export { esc };
 export const pickLang = (obj, lang) => obj?.[lang] ?? obj?.es ?? "";
 
 /**
+ * Como pickLang, pero para el build: si `obj[campo]` no está en `lang`, para
+ * con un error que dice dónde. Un title o una ruta que cae al castellano sin
+ * avisar es una página en otro idioma que Google indexa mal (o que pisa otra).
+ */
+export function exigir(obj, campo, lang, donde) {
+  const valor = obj?.[campo]?.[lang];
+  if (!valor) {
+    throw new Error(`${donde}: falta «${campo}» en «${lang}». Sin él, esa página saldría ` +
+      (lang === "es" ? "vacía." : "con el texto en castellano."));
+  }
+  return valor;
+}
+
+/**
  * Title y description de una celda en un idioma. Los usan build-seo.js (para
  * escribirlos en el <head> de cada página) y main.js (para cambiarlos al
  * deslizar a otra celda). Tienen que salir de aquí los dos: si no, la pestaña
  * diría una cosa y el HTML servido otra.
  *
  * La portada usa `meta`, que es el title por el que compite el sitio entero;
- * las demás celdas, `seoCeldas`. `{n}` es el número de proyectos.
+ * las demás celdas, `seoCeldas`. `{n}` es el número de proyectos. Con
+ * `estricto` (el build), si falta una traducción para en vez de caer al castellano;
+ * el navegador no lo pide, porque llama también con celdas que no tienen cabecera.
  */
-export function cabeceraCelda(data, celda, lang) {
+export function cabeceraCelda(data, celda, lang, { estricto = false } = {}) {
   const fuente = celda === "welcome" ? data?.meta : data?.seoCeldas?.[celda];
   const n = String(data?.portfolio?.proyectos?.length ?? "");
-  const texto = (campo) => pickLang(fuente?.[campo], lang).replaceAll("{n}", n);
+  const donde = celda === "welcome" ? "data.json (meta)" : `data.json (seoCeldas.${celda})`;
+  const leer = (campo) => (estricto ? exigir(fuente, campo, lang, donde) : pickLang(fuente?.[campo], lang));
+  const texto = (campo) => leer(campo).replaceAll("{n}", n);
   return { titulo: texto("title"), descripcion: texto("description") };
 }
 
@@ -57,10 +77,9 @@ export const escConEnlaces = (s) => esc(s)
  * Textos de interfaz por idioma: los encabezados de sección y las etiquetas del
  * visor de portfolio.
  *
- * Estaban escritos a pelo en castellano, y como estas plantillas las comparten
- * El pre-renderizado de cada celda servía
- * «metodología», «contacto» y «visitar ↗» en castellano — que es justo el texto
- * que lee Google de la home inglesa y la catalana.
+ * Estaban escritos a pelo en castellano, así que el pre-renderizado de cada
+ * celda servía «metodología», «contacto» y «visitar ↗» en castellano — que es
+ * justo el texto que lee Google de la home inglesa y la catalana.
  *
  * `portfolio` se queda igual en los tres a propósito: es de los
  * mismos términos que usan los nombres de celda del grid.
@@ -87,7 +106,7 @@ export const HERO = {
  * Vive aquí y se exporta porque lo comparten los dos sitios donde salen las
  * capturas: el pre-render de la portada (`portfolioHTML`, abajo) y la rejilla
  * que pinta portfolio.js en caliente. Estaban desincronizados de dos maneras
- * distintas: el pre-render describía las 21 capturas en castellano también en
+ * distintas: el pre-render describía las capturas en castellano también en
  * /en y /ca, y la rejilla se limitaba a `p.nombre`, que no dice nada.
  *
  * Las tres cadenas ya existían en el UI de proyecto-template.js.
@@ -351,16 +370,12 @@ export function condicionesHTML(data, lang) {
 }
 
 /**
- * La celda de links: las herramientas y los experimentos que hay publicados.
- *
- * Son enlaces salientes a otros dominios; el valor de esta página es la lista
- * en sí, así que va entera en el HTML crudo.
- */
-/**
- * Links: los mismos seis grupos que pinta la celda, en el mismo orden.
+ * Links: los mismos seis grupos que pinta la celda, en el mismo orden. Son
+ * enlaces salientes a otros dominios; el valor de esta página es la lista en
+ * sí, así que va entera en el HTML crudo.
  *
  * Iba por su cuenta y se había quedado atrás: listaba cuatro grupos con el
- * reparto viejo, se dejaba fuera los formateadores y las 21 webs de clientes
+ * reparto viejo, se dejaba fuera los formateadores y las webs de clientes
  * —o sea los enlaces salientes que más valen— y titulaba «herramientas» en
  * inglés, porque ese grupo no tenía label y caía en su propia clave.
  *
@@ -374,7 +389,7 @@ export function linksHTML(data, lang) {
   const l = data.links || {};
   const etiqueta = (clave, porDefecto) => pickLang(l.labels?.[clave], lang) || porDefecto;
 
-  // Las webs terminadas salen del portfolio, no de `links`: son los mismos 21
+  // Las webs terminadas salen del portfolio, no de `links`: son los mismos
   // proyectos, aquí como enlace a la web del cliente y no a su ficha.
   const websTerminadas = (data.portfolio?.proyectos || []).map(p =>
     p.urls ? { urls: p.urls } : { nombre: p.nombre, url: p.url });
@@ -452,15 +467,15 @@ const BUSCAMINAS = {
 export function renderCeldaPrerenderHTML(data, lang, celda, enlaces = [], cuerpoPropio = null) {
   const cuerpo = {
     // La portada lleva el hero Y la rejilla del portfolio. No es decoración:
-    // en el HTML crudo de "/" no había NI UN enlace a las 21 fichas. Existían,
+    // en el HTML crudo de "/" no había NI UN enlace a las fichas. Existían,
     // pero los pintaba JavaScript dentro de la celda portfolio, así que solo
     // los veía quien renderiza (Google sí; Bing a ratos, los rastreadores de IA
     // y los de redes sociales, no) y encima dentro de un contenedor con
-    // `visibility:hidden`, que se pondera menos. Con esto, las 21 fichas del
+    // `visibility:hidden`, que se pondera menos. Con esto, las fichas del
     // idioma que toque están en el primer byte de la portada.
     //
     // No pesa: `html.js #seo-prerender` es `display:none`, así que el navegador
-    // nunca descarga estas 21 imágenes. Sin JS sí se cargan, y ahí es justo lo
+    // nunca descarga estas imágenes. Sin JS sí se cargan, y ahí es justo lo
     // que quieres — es la única versión navegable de la home.
     welcome: () => heroHTML(data, lang) + portfolioHTML(data, lang),
     about: () => aboutHTML(data, lang),

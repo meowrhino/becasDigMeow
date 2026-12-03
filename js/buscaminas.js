@@ -49,7 +49,7 @@ import { bordeCelda } from "./navigation.js";
 const DENSIDADES = { principiante: 0.125, intermedio: 0.156, experto: 0.206 };
 
 /** Las minas que le tocan a un tablero de w×h para una densidad dada. */
-export const minasPara = (w, h, densidad) =>
+const minasPara = (w, h, densidad) =>
   Math.max(1, Math.min(w * h - 1, Math.round(w * h * densidad)));
 
 const NIVELES = {
@@ -72,6 +72,7 @@ const LADOS = { min: 10, max: 30 };
  */
 const T = {
   es: {
+    titulo: "buscaminas",   // el h2 oculto, como zoneLabels.buscaminas de data.json
     ayuda: "clic para abrir · clic derecho para marcar",
     niveles: { easy: "fácil", medium: "medio", hard: "difícil" },
     minas: "minas", tiempo: "tiempo", mejor: "mejor",
@@ -80,6 +81,7 @@ const T = {
     otra: "otra vez",
   },
   en: {
+    titulo: "minesweeper",   // el h2 oculto, como zoneLabels.buscaminas de data.json
     ayuda: "click to open · right click to flag",
     niveles: { easy: "easy", medium: "medium", hard: "hard" },
     minas: "mines", tiempo: "time", mejor: "best",
@@ -88,6 +90,7 @@ const T = {
     otra: "again",
   },
   cat: {
+    titulo: "buscamines",   // el h2 oculto, como zoneLabels.buscaminas de data.json
     ayuda: "clic per obrir · clic dret per marcar",
     niveles: { easy: "fàcil", medium: "mitjà", hard: "difícil" },
     minas: "mines", tiempo: "temps", mejor: "millor",
@@ -344,7 +347,7 @@ export function renderBuscaminas() {
   let humano = true;        // todas las jugadas las dio una persona (no js/huevos/buscaminas-solo.js)
 
   el.innerHTML = `
-    <h2 class="celda-h">buscaminas</h2>
+    <h2 class="celda-h">${t(lang).titulo}</h2>
     <div class="bm-juego">
       <div class="bm-tablero" role="grid"></div>
       <div class="bm-pie">
@@ -389,7 +392,7 @@ export function renderBuscaminas() {
   // restarlo: sin eso la partida difícil en un móvil creía tener 375px cuando
   // tenía 300 y se salía por la derecha.
   //
-  // A lo alto hay que dejar libres los dos bordes ocupados —la navegación
+  // A lo alto hay que dejar libres los dos bordes ocupados —el marcador
   // arriba y los niveles abajo, los dos a 3dvh— y el pie de debajo del tablero.
   // Los huecos de 1px entre casillas también ocupan: sin descontarlos el nivel
   // medio se pasaba de largo por los 15 que tiene.
@@ -595,7 +598,6 @@ export function renderBuscaminas() {
     });
     $(".bm-modos").hidden = !tactil();
     $(".bm-ayuda").hidden = tactil();
-    textos();
   }
 
   let ajuste;

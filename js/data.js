@@ -49,7 +49,7 @@ function idiomaDeLaRuta() {
 }
 
 // Prioridad: idioma que impone la URL > navegador. Cambiar de idioma es ir a
-// otra URL (la barra, js/navigation.js), así que no cambia con la página abierta.
+// otra URL (la barra, js/barra.js), así que no cambia con la página abierta.
 export const currentLang = idiomaDeLaRuta() ?? detectarIdiomaNavegador();
 
 /**

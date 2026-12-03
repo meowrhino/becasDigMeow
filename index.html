@@ -16,7 +16,7 @@
   <meta property="og:image" content="{{SITE}}/favicon/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="meowrhino studio — estudio de diseño web en Barcelona">
+  <meta property="og:image:alt" content="{{OG_ALT}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{SITE}}/favicon/og-image.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
@@ -162,7 +162,7 @@
       })();
     })();
   </script>
-  <a href="#content" class="skip-link">saltar al contenido</a>
+  <a href="#content" class="skip-link">{{SALTAR}}</a>
   <main id="content" role="main" tabindex="-1">
     <!-- Contenido pre-renderizado por build-seo.js: el mismo texto que pintan
          las celdas del grid, disponible en el primer byte para los buscadores.
@@ -176,6 +176,7 @@
   </main>
   <!-- El lienzo mide lo que pinta: no arranca hasta que la hoja de estilos está
        puesta (los módulos bajan mientras tanto: los modulepreload del <head>). -->
-  <script type="module">window.__css.then(() => import("/js/main.js"));</script>
+  <!-- Si falla algún módulo, fuera el loader y que se vea la página sin JS (el pre-render). -->
+  <script type="module">window.__css.then(() => import("/js/main.js")).catch(() => { document.documentElement.classList.remove("js"); window.__carga(100); });</script>
 </body>
 </html>

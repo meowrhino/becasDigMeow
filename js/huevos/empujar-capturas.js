@@ -12,6 +12,7 @@
 
 import { alAusentarse } from "./ausencia.js";
 import { PIEZAS } from "./golpe.js";
+import { dentroDe } from "../utils.js";
 
 const EMPUJON = 38;    // px que la aparta una embestida (fuerza 1)
 const LEJOS = 80;      // px que puede acabar lejos de su sitio
@@ -47,7 +48,7 @@ document.addEventListener("huevo:golpe", ({ detail: g }) => {
   const ahora = performance.now();
   document.querySelectorAll(PIEZAS).forEach(el => {
     const r = el.getBoundingClientRect();
-    if (g.x < r.left || g.x > r.right || g.y < r.top || g.y > r.bottom) return;
+    if (!dentroDe(r, g.x, g.y)) return;
     const [primera] = copias(el);
     const a = apartadas.get(primera) ?? { dx: 0, dy: 0, giro: 0, respiro: 0 };
     // Los toques flojos (la pata del gato) entran todos; las embestidas, de una en una.

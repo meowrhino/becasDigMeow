@@ -2,7 +2,7 @@
 // CONTROLES — lo que comparten los desplegables de abajo (sin data.js)
 // ============================================
 //
-// Los pintan dos sitios: la barra del lienzo (js/navigation.js, en caliente) y
+// Los pintan dos sitios: la barra del lienzo (js/barra.js, en caliente) y
 // build-seo.js en el HTML de las fichas, las landings y la 404 (con vida en
 // js/ficha.js). Aquí van la lista de modos, sus nombres, los pasos del zoom,
 // las etiquetas y cómo se pone un modo, para que los dos se vean y se porten
@@ -106,6 +106,27 @@ export function rotular(resumen, texto) {
 /** Los aria-label del − y el + del zoom. */
 export const textosZoom = (lang) => (lang === "en" ? ["smaller text", "larger text"] : ["letra más pequeña", "letra más grande"]);
 
+/**
+ * Un paso del zoom desde `i` en el desplegable `caja`: pone `--zoom`, el
+ * `zoom(…%)` del rótulo y el % de entre el − y el +. Devuelve el paso nuevo.
+ */
+export function pasoZoom(caja, i, paso) {
+  i = Math.min(ZOOMS.length - 1, Math.max(0, i + paso));
+  document.documentElement.style.setProperty("--zoom", ZOOMS[i] / 100);
+  rotular(caja.querySelector("summary"), `zoom(${ZOOMS[i]}%)`);
+  caja.querySelector(".zoom-pct").textContent = `${ZOOMS[i]}%`;
+  return i;
+}
+
+// Preguntas que se hacen en muchos sitios. Funciones y no constantes: este
+// archivo también lo lee build-seo.js en node, donde no hay `document` ni `matchMedia`.
+/** En el modo «calma» todo va más tranquilo (cada uno decide cuánto). */
+export const enCalma = () => document.documentElement.dataset.tinte === "calma";
+/** Quien pide menos movimiento al sistema. */
+export const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Un móvil o una tableta: táctil y sin ratón. */
+export const esMovil = () => matchMedia("(hover: none) and (pointer: coarse)").matches;
+
 const TEMA = "meowrhino-theme";
 const TINTE = "meowrhino-tinte";
 
@@ -149,7 +170,7 @@ export function ponerModo(modo, recordar = true) {
 let fundido;
 export function fundirModo(modo, cambio) {
   const raiz = document.documentElement;
-  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return cambio();
+  if (!document.startViewTransition || quieto()) return cambio();
   const lento = [raiz.dataset.tinte, MODOS[modo]?.tinte].includes("calma");
   raiz.classList.add("fundiendo-modo");   // la duración, en style.css (MODOS DE COLOR)
   raiz.classList.toggle("fundiendo-lento", lento);

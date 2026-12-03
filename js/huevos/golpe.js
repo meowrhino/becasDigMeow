@@ -2,13 +2,18 @@
 // GOLPE — lo que comparten los huevos que pegan
 // ============================================
 //
-// Quien le da a algo (pegatinas-sueltas.js, rinoceronte.js) lo dice aquí. El
-// golpe se avisa con un evento, `huevo:golpe` ({ x, y, radio, fuerza, tocadas }),
-// por si alguien quiere apartarse: empujar-palabras.js lo oye y apunta en
-// `tocadas` a cuántas palabras ha dado. Si es fuerte y ha dado a alguna (o a
-// la ventana), sale una 💥 (style.css, .huevo-pum). Sin nadie que escuche no pasa nada.
+// Quien le da a algo (pegatinas-sueltas.js, rinoceronte.js y la explosión de
+// buscaminas-boom.js) lo dice aquí. El golpe se avisa con un evento,
+// `huevo:golpe` ({ x, y, radio, fuerza, tocadas }), por si alguien quiere
+// apartarse: lo oyen empujar-palabras.js (las palabras), empujar-capturas.js
+// (las webs de la fila y el marquee) y modos-solos.js (`modo(…)`), y cada uno
+// apunta en `tocadas` a cuántas cosas ha dado. Si es fuerte y ha dado a alguna
+// (o a la ventana), sale una 💥 (style.css, .huevo-pum). Sin nadie que escuche no pasa nada.
 // También dice a qué se le puede pegar: `algunTexto` (texto o, donde no lo hay,
 // las webs de la fila y lo que pasa por la portada).
+
+/** Un número al azar entre `a` y `b`. */
+export const azar = (a, b) => a + Math.random() * (b - a);
 
 const TEXTO = ":is(.celda.activa .scroll-content, .proy-ficha) :is(p, h1, h2, h3, li, td, a, button, .metodologia-num)";   // el contenido de una página del lienzo o de una ficha: párrafos, títulos, enlaces sueltos (el correo, las redes, las filas de una lista), botones (las cabeceras de una lista, las casillas del buscaminas) y los números de la metodología
 const EN_PORTADA = "body:has(.celda.welcome.activa) >";   // lo que cuelga del body y solo se ve en la portada (en las demás sigue ahí, invisible)

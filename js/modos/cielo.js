@@ -50,7 +50,7 @@ async function pasarElDia() {
   raiz.classList.add(PASANDO);
   for (const [t, cuando] of pasos) {
     if (mio !== turno) return;   // otro cambio de modo: él recoge
-    await document.startViewTransition(() => { raiz.dataset.hora = t; ponerLuz(cuando, t, sol); }).finished.catch(() => {});
+    await document.startViewTransition(() => { if (mio !== turno) return; raiz.dataset.hora = t; ponerLuz(cuando, t, sol); }).finished.catch(() => {});
   }
   if (mio === turno) raiz.classList.remove(PASANDO);
 }

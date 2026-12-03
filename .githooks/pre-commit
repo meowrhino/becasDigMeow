@@ -7,7 +7,15 @@
 #
 # Se activa una vez por ordenador:  git config core.hooksPath .githooks
 
-node build-seo.js > /dev/null || {
+# El build lee los archivos del disco, no lo preparado: con cambios sin
+# preparar, valida algo distinto de lo que se commitea.
+git diff --quiet || echo "· hay cambios sin preparar: el build valida el árbol de trabajo, no solo lo que se commitea." >&2
+
+# En su propia carpeta, para no pisar el dist/ que sirve `npm run dev`.
+DIST=dist-commit node build-seo.js > /dev/null
+estado=$?
+rm -rf dist-commit
+[ $estado -eq 0 ] || {
   echo "✗ build-seo.js falló; commit abortado." >&2
   exit 1
 }

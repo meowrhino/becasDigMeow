@@ -28,7 +28,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join, posix } from "node:path";
 import {
-  esc, pickLang as pick, renderCeldaPrerenderHTML, cabeceraCelda,
+  esc, pickLang as pick, exigir, renderCeldaPrerenderHTML, cabeceraCelda,
 } from "./js/easy-template.js";
 import {
   enlacesDe, renderIndiceHTML, renderProyectoHTML,
@@ -104,28 +104,23 @@ function modulepreloadHTML(entrada) {
 }
 
 /**
- * Idiomas de la home. `code` es la clave dentro de data.json; `htmlLang` el
+ * Idiomas del sitio. `code` es la clave dentro de data.json; `htmlLang` el
  * código BCP-47 que va en <html lang> y en hreflang (catalán se guarda como
- * "cat" pero se declara como "ca"); `file` el archivo generado y `path` su URL
- * pública (Cloudflare sirve en.html en /en).
+ * "cat" pero se declara como "ca"). Sus rutas están en RUTA_CELDAS (js/rutas.js).
  */
 const IDIOMAS = [
-  { code: "es",  htmlLang: "es", ogLocale: "es_ES", file: "index.html", path: "/" },
-  { code: "en",  htmlLang: "en", ogLocale: "en_GB", file: "en.html",    path: "/en" },
-  { code: "cat", htmlLang: "ca", ogLocale: "ca_ES", file: "ca.html",    path: "/ca" },
+  { code: "es",  htmlLang: "es", ogLocale: "es_ES" },
+  { code: "en",  htmlLang: "en", ogLocale: "en_GB" },
+  { code: "cat", htmlLang: "ca", ogLocale: "ca_ES" },
 ].map(i => ({
   ...i,
   // Las fichas cuelgan de la celda portfolio (/portfolio/<slug>…): la base sale
   // de la tabla de rutas y no se escribe dos veces.
   proyBase: RUTA_CELDAS[i.code].portfolio,
-  proyDir: RUTA_CELDAS[i.code].portfolio.slice(1),
 }));
 
 /** El idioma por defecto: la raíz y el x-default de los hreflang. */
 const POR_DEFECTO = IDIOMAS[0];
-
-/** URL absoluta de una variante. */
-const urlDe = (idioma) => `${SITE}${idioma.path}`;
 
 /** Sustituye el bloque entre los marcadores BUILD:<marker>. */
 function reemplazarBloque(html, marker, contenido) {
@@ -157,7 +152,7 @@ function jsonLdHTML(data, idioma) {
     "@type": "ProfessionalService",
     name: "meowrhino studio",
     description: pick(data.meta?.description, idioma.code),
-    url: urlDe(idioma),
+    url: `${SITE}${rutaCeldaEn("welcome")(idioma)}`,
     email: "hola@meowrhino.studio",
     // El mismo número que publica la ficha de Google Business Profile: si no
     // coinciden, Google los trata como dos negocios distintos.
@@ -277,7 +272,7 @@ function enlacesEntreCeldas(data, idioma, celdaActual) {
   const nombreVisible = (c) => pick(zone[c], idioma.code) || c;
 
   // El portfolio sale de la tabla como las demás: es la página que enlaza las
-  // 21 fichas, y estar en este pie es lo que evita que quede huérfana.
+  // fichas, y estar en este pie es lo que evita que quede huérfana.
   return Object.entries(tabla)
     .filter(([c]) => c !== celdaActual)
     .map(([c, ruta]) => ({ href: ruta, texto: nombreVisible(c) }));
@@ -296,7 +291,7 @@ function enlacesLandings(landingsDoc, idioma) {
 
 /** Cabecera de una página de celda: su title, su description y su canonical. */
 function headCeldaHTML(data, idioma, celda, url) {
-  const { titulo, descripcion: desc } = cabeceraCelda(data, celda, idioma.code);
+  const { titulo, descripcion: desc } = cabeceraCelda(data, celda, idioma.code, { estricto: true });
 
   return [
     `  <meta name="description" content="${esc(desc)}">`,
@@ -327,7 +322,7 @@ function headCeldaHTML(data, idioma, celda, url) {
 
 /**
  * El pre-render de la celda portfolio es el índice que antes vivía suelto en
- * /proyectos: las 21 con su resumen y enlazadas a su ficha. Es lo que lee un
+ * /proyectos: todas con su resumen y enlazadas a su ficha. Es lo que lee un
  * buscador y lo único navegable sin JS; con JS se ve la rejilla de capturas.
  */
 const cuerpoPortfolio = (fichas, idioma, landings) =>
@@ -352,8 +347,16 @@ function coloresModosHTML() {
   return `  <style>\n${reglas.join("\n")}\n  </style>`;
 }
 
-/** «cargando», lo que dice el loader, en cada idioma. */
-const CARGANDO = { es: "cargando", en: "loading", cat: "carregant" };
+/** Los textos fijos de index.html, en cada idioma: donde la plantilla dice {{NOMBRE}}. */
+const TEXTOS_PLANTILLA = {
+  CARGANDO: { es: "cargando", en: "loading", cat: "carregant" },   // el loader
+  SALTAR: { es: "saltar al contenido", en: "skip to content", cat: "salta al contingut" },
+  OG_ALT: {
+    es: "meowrhino studio — estudio de diseño web en Barcelona",
+    en: "meowrhino studio — web design studio in Barcelona",
+    cat: "meowrhino studio — estudi de disseny web a Barcelona",
+  },
+};
 
 /** El HTML de una página de celda, a partir de la plantilla de la home. */
 function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDoc) {
@@ -362,7 +365,6 @@ function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDo
   const cuerpo = renderCeldaPrerenderHTML(data, idioma.code, celda, enlaces,
     celda === "portfolio" ? cuerpoPortfolio(fichas, idioma, landings) : null);
   let html = reemplazarBloque(plantilla, "head", headCeldaHTML(data, idioma, celda, url));
-  html = reemplazarBloque(html, "preload", modulepreloadHTML("main.js"));
   // En la portada, la captura del centro de la fila se pide ya, sin esperar a
   // que el JS pinte la fila (es lo más grande que se ve al llegar). Es la
   // primera de la lista, que es por la que empieza siempre la fila
@@ -373,8 +375,9 @@ function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDo
   const primera = celda === "welcome" && (data.portfolio?.proyectos || []).find(p => p?.imagen && p?.nombre);
   html = reemplazarBloque(html, "captura", primera
     ? `  <script>window.__captura = new Image(); __captura.fetchPriority = "high"; __captura.src = ${JSON.stringify("/" + primera.imagen)};</script>` : "");
-  html = reemplazarBloque(html, "colores", coloresModosHTML());
-  html = html.replace("{{CARGANDO}}", CARGANDO[idioma.code] || CARGANDO.es);
+  for (const [nombre, textos] of Object.entries(TEXTOS_PLANTILLA)) {
+    html = html.replaceAll(`{{${nombre}}}`, textos[idioma.code] || textos.es);
+  }
   html = reemplazarBloque(html, "home", cuerpo);
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${idioma.htmlLang}"`);
   return html;
@@ -390,8 +393,8 @@ function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDo
 // mayor parte del contenido indexable del sitio: la home compite por "diseño web
 // barcelona", que está saturada, y estas por búsquedas que sí podemos ganar.
 //
-// Van en un directorio y no en la raíz porque son 21 archivos por idioma y
-// ensuciarían el árbol. A cambio, sus rutas a assets tienen que ser absolutas
+// Van en un directorio y no en la raíz porque son un archivo por proyecto y
+// idioma, y ensuciarían el árbol. A cambio, sus rutas a assets tienen que ser absolutas
 // (ver la nota en js/proyecto-template.js).
 //
 // Las tres variantes por idioma cuelgan de la celda portfolio:
@@ -496,6 +499,8 @@ function fichasDeProyecto(doc) {
       throw new Error(`proyectos.json: "${seo.nombre}" no tiene su portada ` +
         `(${seo.imagen ?? "falta el campo imagen"}).`);
     }
+    // Los textos de la ficha se quedan fuera de `proyecto`, que viaja en data.json
+    // (keyword también: no la lee nadie, pero así no pesa en cada visita).
     const { slug, keyword, title, description, resumen, texto, emoji, ...proyecto } = seo;
     // Las fotos de más no se apuntan en el JSON: se cuentan en la carpeta.
     proyecto.imagenesSecundarias = contarSecundarias(seo.imagen);
@@ -515,7 +520,7 @@ function jsonLdProyecto(proyecto, seo, idioma) {
     name: proyecto.nombre,
     headline: pick(seo.title, idioma.code),
     description: pick(seo.description, idioma.code),
-    url: `${SITE}${idioma.proyBase}/${seo.slug}`,
+    url: `${SITE}${rutaFichaEn(seo.slug)(idioma)}`,
     image: `${SITE}/${proyecto.imagen}`,
     inLanguage: idioma.htmlLang,
     creator: {
@@ -545,7 +550,8 @@ function scriptLdHTML(schema) {
 }
 
 /**
- * Esqueleto común de las fichas de proyecto (/portfolio/<slug>).
+ * Esqueleto común de las páginas lineales: las fichas de proyecto
+ * (/portfolio/<slug>), las landings y la 404.
  *
  * Reutiliza el CSS del modo fácil (html.easy + body.easy-mode): son páginas de
  * scroll lineal, igual que /easy, así que heredan tipografía, ritmo vertical y
@@ -555,8 +561,8 @@ function scriptLdHTML(schema) {
  * las de toda la web y «menú» (barraHTML), abajo a la derecha modo e
  * idioma, y la trama de puntos de fondo. Los modos los mueve js/ficha.js.
  */
-function paginaProyectoHTML({ title, description, url, imagen, jsonLd, cuerpo, idioma, hreflang,
-                             ogType = "article", idiomas = [], noindex = false, zoom = true }) {
+function paginaLinealHTML({ data, title, description, url, imagen, jsonLd, cuerpo, idioma, hreflang,
+                           ogType = "article", idiomas = [], noindex = false, zoom = true }) {
   return `<!DOCTYPE html>
 <html lang="${idioma.htmlLang}" class="easy">
 <head>
@@ -593,7 +599,7 @@ ${scriptTemaHTML()}
 <body class="easy-mode">
   <div class="fondo" aria-hidden="true"></div>
   <div class="header-topright">
-    ${barraHTML(idioma)}
+    ${barraHTML(data, idioma)}
   </div>
   <main id="easy" role="main">
 ${cuerpo}
@@ -610,9 +616,8 @@ ${controlesHTML(idioma, idiomas, zoom)}
  * js/controles.js) como enlaces, y «menú», que aquí lleva a la portada con el
  * mapa abierto (`#menu`, lo lee js/main.js): estas páginas no cargan el lienzo.
  */
-let zonas = null;
-function barraHTML(idioma) {
-  zonas ??= leerJSON("data.json").zoneLabels || {};
+function barraHTML(data, idioma) {
+  const zonas = data.zoneLabels || {};
   const tabla = RUTA_CELDAS[idioma.code];
   const paginas = BARRA.map(({ nombre, texto }) =>
     `<a class="menu-btn barra-pagina" href="${esc(tabla[nombre])}">${esc(texto || pick(zonas[nombre], idioma.code) || nombre)}</a>`).join("");
@@ -621,7 +626,7 @@ function barraHTML(idioma) {
 }
 
 /**
- * Abajo a la derecha, como en el lienzo (navigation.js, pintarVecinosHeader):
+ * Abajo a la derecha, como en el lienzo (barra.js, pintarVecinosHeader):
  * `zoom(…)` (en las que tienen texto que leer), `modo(…)` con todos los modos
  * e `idioma(…)` con las tres versiones de esta página. Mismos <details>,
  * mismas clases y mismas etiquetas (js/controles.js), así que se ven igual.
@@ -647,10 +652,10 @@ function controlesHTML(idioma, idiomas, zoom = true) {
  * La 404, con la barra y la maqueta de las demás. Una sola para los tres
  * idiomas: quien llega a una ruta que no existe no tiene idioma todavía.
  */
-function pagina404() {
+function pagina404(data) {
   const idioma = IDIOMAS[0];
-  return paginaProyectoHTML({
-    idioma,
+  return paginaLinealHTML({
+    data, idioma,
     title: "esta página no existe · meowrhino studio",
     description: "esta página no existe.",
     url: `${SITE}/404`,
@@ -673,32 +678,29 @@ function pagina404() {
   });
 }
 
+/**
+ * El selector de idioma de una página lineal: las mismas URLs que ya declara
+ * el hreflang, pero clicables. La etiqueta es el código corto porque es lo que
+ * usa la home ("es en cat") y así las pantallas se leen igual.
+ */
+const selectorIdiomas = (rutaEn, actual) => IDIOMAS.map(i => ({
+  etiqueta: i.code, htmlLang: i.htmlLang, href: rutaEn(i), activo: i.code === actual.code,
+}));
+
 /** Página de un proyecto, en un idioma. */
-function paginaProyecto({ proyecto, seo }, idioma, vecinos = {}) {
+function paginaProyecto(data, { proyecto, seo }, idioma, vecinos = {}) {
+  const donde = `proyectos.json ("${seo.nombre}")`;
+  const vecino = (v) => v && { nombre: v.proyecto.nombre, href: rutaFichaEn(v.seo.slug)(idioma) };
   const rutas = {
-    // El selector de idioma de ESTA ficha: las mismas tres URLs que ya declara
-    // el hreflang, pero clicables. La etiqueta es el código corto porque es lo
-    // que usa la home ("es en cat") y así las dos pantallas se leen igual.
-    idiomas: IDIOMAS.map(i => ({
-      etiqueta: i.code,
-      htmlLang: i.htmlLang,
-      href: `${i.proyBase}/${seo.slug}`,
-      activo: i.code === idioma.code,
-    })),
-    anterior: vecinos.anterior && {
-      nombre: vecinos.anterior.proyecto.nombre,
-      href: `${idioma.proyBase}/${vecinos.anterior.seo.slug}`,
-    },
-    siguiente: vecinos.siguiente && {
-      nombre: vecinos.siguiente.proyecto.nombre,
-      href: `${idioma.proyBase}/${vecinos.siguiente.seo.slug}`,
-    },
+    idiomas: selectorIdiomas(rutaFichaEn(seo.slug), idioma),
+    anterior: vecino(vecinos.anterior),
+    siguiente: vecino(vecinos.siguiente),
   };
-  return paginaProyectoHTML({
-    idioma,
-    title: pick(seo.title, idioma.code),
-    description: pick(seo.description, idioma.code),
-    url: `${SITE}${idioma.proyBase}/${seo.slug}`,
+  return paginaLinealHTML({
+    data, idioma,
+    title: exigir(seo, "title", idioma.code, donde),
+    description: exigir(seo, "description", idioma.code, donde),
+    url: `${SITE}${rutaFichaEn(seo.slug)(idioma)}`,
     imagen: `${SITE}/${proyecto.imagen}`,
     hreflang: hreflangHTML(rutaFichaEn(seo.slug)),
     jsonLd: jsonLdProyecto(proyecto, seo, idioma),
@@ -721,7 +723,7 @@ function paginaProyecto({ proyecto, seo }, idioma, vecinos = {}) {
 /** Las landings de un idioma: su ruta, el archivo que la sirve y su URL. */
 function landingsDe(landingsDoc, idioma) {
   return landingsDoc.landings.map(landing => {
-    const ruta = pick(landing.ruta, idioma.code);
+    const ruta = exigir(landing, "ruta", idioma.code, `landings.json (${landing.id})`);
     return { landing, ruta, archivo: archivoDeRuta(ruta), url: `${SITE}${ruta}` };
   });
 }
@@ -754,29 +756,28 @@ function fichasDeLanding(landing, fichas) {
 }
 
 /** Página long-tail en un idioma. */
-function paginaLanding({ landing, url }, idioma, fichas, landingsDoc) {
+function paginaLanding(data, { landing, ruta, url }, idioma, fichas, landingsDoc) {
   const propias = fichasDeLanding(landing, fichas);
-  const title = pick(landing.title, idioma.code);
-  const description = pick(landing.description, idioma.code);
+  const donde = `landings.json (${landing.id})`;
+  const title = exigir(landing, "title", idioma.code, donde);
+  const description = exigir(landing, "description", idioma.code, donde);
+  const h1 = exigir(landing, "h1", idioma.code, donde);
   const rutas = {
     portfolio: idioma.proyBase,
-    idiomas: IDIOMAS.map(i => ({
-      etiqueta: i.code, htmlLang: i.htmlLang,
-      href: pick(landing.ruta, i.code), activo: i.code === idioma.code,
-    })),
+    idiomas: selectorIdiomas(rutaLandingEn(landing), idioma),
     // El pie enlaza las DEMÁS landings: la otra búsqueda que puede estar
     // haciendo quien ha llegado aquí.
-    otras: enlacesLandings(landingsDoc, idioma).filter(o => o.href !== pick(landing.ruta, idioma.code)),
+    otras: enlacesLandings(landingsDoc, idioma).filter(o => o.href !== ruta),
   };
-  return paginaProyectoHTML({
-    idioma, title, description, url,
+  return paginaLinealHTML({
+    data, idioma, title, description, url,
     ogType: "website",
     imagen: `${SITE}/favicon/og-image.png`,
     hreflang: hreflangHTML(rutaLandingEn(landing)),
     jsonLd: scriptLdHTML({
       "@context": "https://schema.org",
       "@type": "Service",
-      name: pick(landing.h1, idioma.code),
+      name: h1,
       description,
       url,
       inLanguage: idioma.htmlLang,
@@ -806,34 +807,38 @@ function leerLastmod() {
   try { return JSON.parse(readFileSync(LASTMOD_PATH, "utf8")); } catch { return {}; }
 }
 
+/** Una entrada del sitemap; con `rutaEn`, también sus alternativas de idioma. */
+const urlXML = (ruta, rutaEn, fecha, frecuencia, prioridad) => `  <url>
+    <loc>${SITE}${ruta}</loc>${rutaEn ? `\n${alternasXML(rutaEn)}` : ""}
+    <lastmod>${fecha}</lastmod>
+    <changefreq>${frecuencia}</changefreq>
+    <priority>${prioridad}</priority>
+  </url>`;
+
 /**
- * Sitemap con las tres variantes de la home, el archivo y las de proyecto.
+ * Sitemap con las celdas de cada idioma, las landings, el archivo y las fichas.
  * `lastmod` trae la fecha de cada página generada, por nombre de archivo.
  */
-function sitemapXML(fichas = [], lastmod = {}, landingsDoc = { landings: [] }) {
+function sitemapXML(fichas, lastmod, landingsDoc) {
   const fechaDe = (archivo) => lastmod[archivo].fecha;
 
   // Una entrada por celda y por idioma. La portada mantiene prioridad 1.0; las
   // demás celdas son páginas de contenido, no la puerta del sitio. Cada
   // variante declara sus alternativas también aquí: es la forma que recomienda
   // Google para que no dependa solo de las etiquetas del HTML.
-  const homes = IDIOMAS.flatMap(i => celdasDe(i).map(({ celda, url, archivo }) => `  <url>
-    <loc>${url}</loc>
-${alternasXML(rutaCeldaEn(celda))}
-    <lastmod>${fechaDe(archivo)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${celda === "welcome" ? "1.0" : celda === "buscaminas" ? "0.3" : "0.8"}</priority>
-  </url>`)).join("\n");
+  const homes = IDIOMAS.flatMap(i => celdasDe(i).map(({ celda, ruta, archivo }) =>
+    urlXML(ruta, rutaCeldaEn(celda), fechaDe(archivo), "monthly",
+      celda === "welcome" ? "1.0" : celda === "buscaminas" ? "0.3" : "0.8"))).join("\n");
 
   // Las landings, con sus alternativas: son páginas de contenido, como las
   // celdas, así que llevan su misma prioridad.
-  const landings = IDIOMAS.flatMap(i => landingsDe(landingsDoc, i).map(({ landing, url, archivo }) => `  <url>
-    <loc>${url}</loc>
-${alternasXML(rutaLandingEn(landing))}
-    <lastmod>${fechaDe(archivo)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`)).join("\n");
+  const landings = IDIOMAS.flatMap(i => landingsDe(landingsDoc, i).map(({ landing, ruta, archivo }) =>
+    urlXML(ruta, rutaLandingEn(landing), fechaDe(archivo), "monthly", "0.8"))).join("\n");
+
+  const proyectos = fichas.flatMap(({ seo }) => IDIOMAS.map(i => {
+    const ruta = rutaFichaEn(seo.slug)(i);
+    return urlXML(ruta, rutaFichaEn(seo.slug), fechaDe(archivoDeRuta(ruta)), "yearly", "0.6");
+  })).join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generado por build-seo.js. No editar a mano. -->
@@ -843,19 +848,8 @@ ${alternasXML(rutaLandingEn(landing))}
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${homes}
 ${landings}
-  <url>
-    <loc>${SITE}/archive</loc>
-    <lastmod>${fechaDe("archive.html")}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-${fichas.flatMap(({ seo }) => IDIOMAS.map(i => `  <url>
-    <loc>${SITE}${i.proyBase}/${seo.slug}</loc>
-${alternasXML(rutaFichaEn(seo.slug))}
-    <lastmod>${fechaDe(`${i.proyDir}/${seo.slug}.html`)}</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>`)).join("\n")}
+${urlXML("/archive", null, fechaDe("archive.html"), "monthly", "0.5")}
+${proyectos}
 </urlset>
 `;
 }
@@ -890,94 +884,121 @@ function copiarEstaticos() {
   }
 }
 
+/**
+ * Lee los JSON y las plantillas y resuelve los proyectos: todo lo que puede
+ * fallar por los datos, ANTES de borrar nada, para que un error deje el dist/
+ * anterior intacto y no a medio generar.
+ */
+function leer() {
+  const data = leerJSON("data.json");
+  const proyectosDoc = leerJSON("proyectos.json");
+  const landingsDoc = leerJSON("landings.json");
+  const archiveData = leerJSON("archive-data.json");
+  // Las plantillas no llevan el dominio ni el script del tema: se los pone el build.
+  const plantilla = (nombre, tema) => reemplazarBloque(
+    readFileSync(join(ROOT, nombre), "utf8").replaceAll("{{SITE}}", SITE), "tema", scriptTemaHTML(tema));
+  // Los modulepreload y los colores de los modos son los mismos en todas las celdas: se ponen una vez.
+  const plantillaHome = reemplazarBloque(reemplazarBloque(plantilla("index.html", { marcarJS: true }),
+    "preload", modulepreloadHTML("main.js")), "colores", coloresModosHTML());
+  const plantillaArchive = plantilla("archive.html", { oscuroPorDefecto: true, marcarJS: true });
+
+  const fichas = fichasDeProyecto(proyectosDoc);
+  data.portfolio = { proyectos: fichas.map(f => f.proyecto) };
+  return { data, landingsDoc, archiveData, fichas, plantillaHome, plantillaArchive };
+}
+
+/**
+ * Escribe dist/ de cero. Devuelve, de cada página del sitemap, su huella y su
+ * fecha: lo que se apunta en lastmod.json.
+ */
+function generarDist({ data, landingsDoc, archiveData, fichas, plantillaHome, plantillaArchive }, previo) {
+  // Fecha LOCAL, no UTC: `toISOString()` convierte a UTC, así que un build
+  // lanzado de madrugada en Barcelona (00:30 CEST = 22:30 UTC del día
+  // anterior) sellaba el sitemap con la fecha de ayer. "sv" formatea como
+  // YYYY-MM-DD, que es justo lo que pide <lastmod>.
+  const hoy = new Date().toLocaleDateString("sv");
+  const lastmod = {};
+  const generar = (nombre, contenido) => {
+    // Dos páginas con la misma ruta se pisarían en silencio y una desaparecería del sitio.
+    if (lastmod[nombre]) {
+      throw new Error(`${nombre} sale dos veces: dos páginas tienen la misma ruta y una ` +
+        `pisaría a la otra. Mira las rutas de landings.json (que no repitan la de otra ` +
+        `landing o la de una celda de js/rutas.js) y los slugs de proyectos.json.`);
+    }
+    const huella = createHash("sha1").update(contenido).digest("hex").slice(0, 12);
+    // Una página sin huella apuntada es nueva: hoy es su fecha de publicación.
+    lastmod[nombre] = { huella, fecha: previo[nombre]?.huella === huella ? previo[nombre].fecha : hoy };
+    escribir(nombre, contenido);
+  };
+
+  rmSync(DIST, { recursive: true, force: true });
+
+  // Una página por celda y por idioma. La portada (index.html, en.html,
+  // ca.html) es la celda `welcome` y sale de aquí como las demás.
+  for (const idioma of IDIOMAS) {
+    for (const pagina of celdasDe(idioma)) {
+      generar(pagina.archivo, paginaCelda(plantillaHome, data, idioma, pagina, fichas, landingsDoc));
+    }
+  }
+
+  // Las páginas long-tail, una por idioma, al lado de las celdas de su idioma.
+  for (const idioma of IDIOMAS) {
+    for (const pagina of landingsDe(landingsDoc, idioma)) {
+      generar(pagina.archivo, paginaLanding(data, pagina, idioma, fichas, landingsDoc));
+    }
+  }
+
+  // /archive está en el sitemap pero se monta entero por JS sobre un <main>
+  // vacío: sin pre-render, un rastreador sin JS vería la página en blanco.
+  generar("archive.html", reemplazarBloque(
+    reemplazarBloque(plantillaArchive, "preload", modulepreloadHTML("archive-main.js")),
+    "archive", renderArchivePrerenderHTML(archiveData)));
+
+  // Las fichas de cada idioma, en el directorio de su celda portfolio. El
+  // índice ya ha salido arriba: es la propia celda.
+  for (const idioma of IDIOMAS) {
+    // Los vecinos salen del orden de proyectos.json, que es el mismo que
+    // el de la rejilla. La lista es circular a propósito: desde el último,
+    // "siguiente" vuelve al primero. Un cul-de-sac al final de la lista es
+    // peor que dar la vuelta.
+    fichas.forEach((ficha, i) => {
+      const vecinos = {
+        anterior: fichas[(i - 1 + fichas.length) % fichas.length],
+        siguiente: fichas[(i + 1) % fichas.length],
+      };
+      generar(archivoDeRuta(rutaFichaEn(ficha.seo.slug)(idioma)),
+        paginaProyecto(data, ficha, idioma, vecinos));
+    });
+  }
+
+  // La página de «no existe»: Cloudflare la sirve con un 404 en cualquier
+  // ruta que no encuentre (wrangler.jsonc, not_found_handling). Fuera del
+  // sitemap y de lastmod: no es una página que se busque.
+  escribir("404.html", pagina404(data));
+
+  escribir("sitemap.xml", sitemapXML(fichas, lastmod, landingsDoc));
+  escribir("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  // El data.json que baja el navegador: el de la raíz más los proyectos, sin
+  // sus textos de ficha ni las notas `_comment`, y en una línea.
+  escribir("data.json", JSON.stringify(data, (clave, valor) => (clave === "_comment" ? undefined : valor)));
+  copiarEstaticos();
+  return lastmod;
+}
+
+/** Guarda lastmod.json, solo si ha cambiado (lo sube el hook de pre-commit). */
+function apuntarLastmod(lastmod, previo) {
+  const apuntado = JSON.stringify(lastmod, null, 2) + "\n";
+  if (apuntado !== JSON.stringify(previo, null, 2) + "\n") writeFileSync(LASTMOD_PATH, apuntado);
+}
+
 function main() {
   try {
-    const data = leerJSON("data.json");
-    const proyectosDoc = leerJSON("proyectos.json");
-    const landingsDoc = leerJSON("landings.json");
-    const archiveData = leerJSON("archive-data.json");
-    // Las plantillas no llevan el dominio ni el script del tema: se los pone el build.
-    const plantilla = (nombre, tema) => reemplazarBloque(
-      readFileSync(join(ROOT, nombre), "utf8").replaceAll("{{SITE}}", SITE), "tema", scriptTemaHTML(tema));
-    const plantillaHome = plantilla("index.html", { marcarJS: true });
-    const plantillaArchive = plantilla("archive.html", { oscuroPorDefecto: true, marcarJS: true });
-
-    // Se resuelve ANTES de escribir nada: si a un proyecto le falta algo,
-    // mejor fallar con el dist/ anterior intacto que a medio generar.
-    const fichas = fichasDeProyecto(proyectosDoc);
-    data.portfolio = { proyectos: fichas.map(f => f.proyecto) };
-
-    // Fecha LOCAL, no UTC: `toISOString()` convierte a UTC, así que un build
-    // lanzado de madrugada en Barcelona (00:30 CEST = 22:30 UTC del día
-    // anterior) sellaba el sitemap con la fecha de ayer. "sv" formatea como
-    // YYYY-MM-DD, que es justo lo que pide <lastmod>.
-    const hoy = new Date().toLocaleDateString("sv");
+    const entrada = leer();
     const previo = leerLastmod();
-    const lastmod = {};
-    const generar = (nombre, contenido) => {
-      const huella = createHash("sha1").update(contenido).digest("hex").slice(0, 12);
-      // Una página sin huella apuntada es nueva: hoy es su fecha de publicación.
-      lastmod[nombre] = { huella, fecha: previo[nombre]?.huella === huella ? previo[nombre].fecha : hoy };
-      escribir(nombre, contenido);
-    };
-
-    rmSync(DIST, { recursive: true, force: true });
-
-    // Una página por celda y por idioma. La portada (index.html, en.html,
-    // ca.html) es la celda `welcome` y sale de aquí como las demás.
-    for (const idioma of IDIOMAS) {
-      for (const pagina of celdasDe(idioma)) {
-        generar(pagina.archivo, paginaCelda(plantillaHome, data, idioma, pagina, fichas, landingsDoc));
-      }
-    }
-
-    // Las páginas long-tail, una por idioma, al lado de las celdas de su idioma.
-    for (const idioma of IDIOMAS) {
-      for (const pagina of landingsDe(landingsDoc, idioma)) {
-        generar(pagina.archivo, paginaLanding(pagina, idioma, fichas, landingsDoc));
-      }
-    }
-
-    // /archive está en el sitemap pero se monta entero por JS sobre un <main>
-    // vacío: sin pre-render, un rastreador sin JS vería la página en blanco.
-    generar("archive.html", reemplazarBloque(
-      reemplazarBloque(plantillaArchive, "preload", modulepreloadHTML("archive-main.js")),
-      "archive", renderArchivePrerenderHTML(archiveData)));
-
-    // Las fichas de cada idioma, en el directorio de su celda portfolio. El
-    // índice ya ha salido arriba: es la propia celda.
-    for (const idioma of IDIOMAS) {
-      // Los vecinos salen del orden de proyectos.json, que es el mismo que
-      // el de la rejilla. La lista es circular a propósito: desde el último,
-      // "siguiente" vuelve al primero. Un cul-de-sac al final de una lista de
-      // 21 es peor que dar la vuelta.
-      fichas.forEach((ficha, i) => {
-        const vecinos = {
-          anterior: fichas[(i - 1 + fichas.length) % fichas.length],
-          siguiente: fichas[(i + 1) % fichas.length],
-        };
-        generar(`${idioma.proyDir}/${ficha.seo.slug}.html`,
-          paginaProyecto(ficha, idioma, vecinos));
-      });
-    }
-
-    // La página de «no existe»: Cloudflare la sirve con un 404 en cualquier
-    // ruta que no encuentre (wrangler.jsonc, not_found_handling). Fuera del
-    // sitemap y de lastmod: no es una página que se busque.
-    escribir("404.html", pagina404());
-
-    escribir("sitemap.xml", sitemapXML(fichas, lastmod, landingsDoc));
-    escribir("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-    // El data.json que baja el navegador: el de la raíz más los proyectos, sin
-    // sus textos de ficha ni las notas `_comment`, y en una línea.
-    escribir("data.json", JSON.stringify(data, (clave, valor) => (clave === "_comment" ? undefined : valor)));
-    copiarEstaticos();
-
-    const apuntado = JSON.stringify(lastmod, null, 2) + "\n";
-    if (apuntado !== JSON.stringify(previo, null, 2) + "\n") writeFileSync(LASTMOD_PATH, apuntado);
-
+    const lastmod = generarDist(entrada, previo);
+    apuntarLastmod(lastmod, previo);
     console.log(`✓ ${NOMBRE_DIST}/: ${Object.keys(lastmod).length} páginas · ${IDIOMAS.length} idiomas · ` +
-      `${fichas.length} proyectos · ${landingsDoc.landings.length} páginas long-tail.`);
+      `${entrada.fichas.length} proyectos · ${entrada.landingsDoc.landings.length} páginas long-tail.`);
   } catch (err) {
     console.error(`✗ ${err.message}`);
     process.exit(1);

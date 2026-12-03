@@ -17,33 +17,27 @@
 import { esc, pickLang } from "./easy-template.js";
 import { emojiHTML, llamadaHTML } from "./utils.js";
 import { filaHTML } from "./fila.js";
-// `slugify` se mudó a rutas.js (lo necesita también easy-template.js, y tenerlo
-// aquí montaba un import circular). Se re-exporta para no romper a quien lo pida.
-export { slugify } from "./rutas.js";
 
 /**
  * Textos de interfaz de estas páginas, por idioma. Van aquí y no en data.json
  * porque solo los usan estas plantillas; data.json es el contenido del sitio.
  */
 export const UI = {
-  es:  { eyebrow: "proyecto", visitar: "visitar", indiceTitulo: "portfolio", indiceEyebrow: "estudio de diseño web · barcelona",
+  es:  { visitar: "visitar", indiceTitulo: "portfolio", indiceEyebrow: "estudio de diseño web · barcelona",
          ctaBoton: "¿quieres una web así?",
          asunto: "quiero una web!", detalle: "detalle", disenada: "web diseñada por meowrhino studio, Barcelona",
-         anterior: "anterior", siguiente: "siguiente", idiomas: "idioma",
-         intro: (n) => `${n} webs hechas a medida, desde cero y sin plantillas, para artistas, fotógrafos, músicos y pequeños negocios. cada una cuenta cómo se hizo y por qué acabó siendo así.`,
-         navegar: "seguir navegando" },
-  en:  { eyebrow: "project", visitar: "visit", indiceTitulo: "portfolio", indiceEyebrow: "web design studio · barcelona",
+         anterior: "anterior", siguiente: "siguiente",
+         intro: (n) => `${n} webs hechas a medida, desde cero y sin plantillas, para artistas, fotógrafos, músicos y pequeños negocios. cada una cuenta cómo se hizo y por qué acabó siendo así.` },
+  en:  { visitar: "visit", indiceTitulo: "portfolio", indiceEyebrow: "web design studio · barcelona",
          ctaBoton: "want a website like this?",
          asunto: "i want a website!", detalle: "detail", disenada: "website designed by meowrhino studio, Barcelona",
-         anterior: "previous", siguiente: "next", idiomas: "language",
-         intro: (n) => `${n} websites built from scratch, custom-made and without templates, for artists, photographers, musicians and small businesses. each one tells how it was made and why it ended up like this.`,
-         navegar: "keep browsing" },
-  cat: { eyebrow: "projecte", visitar: "visitar", indiceTitulo: "portfolio", indiceEyebrow: "estudi de disseny web · barcelona",
+         anterior: "previous", siguiente: "next",
+         intro: (n) => `${n} websites built from scratch, custom-made and without templates, for artists, photographers, musicians and small businesses. each one tells how it was made and why it ended up like this.` },
+  cat: { visitar: "visitar", indiceTitulo: "portfolio", indiceEyebrow: "estudi de disseny web · barcelona",
          ctaBoton: "vols una web així?",
          asunto: "vull una web!", detalle: "detall", disenada: "web dissenyada per meowrhino studio, Barcelona",
-         anterior: "anterior", siguiente: "següent", idiomas: "idioma",
-         intro: (n) => `${n} webs fetes a mida, des de zero i sense plantilles, per a artistes, fotògrafs, músics i petits negocis. cadascuna explica com es va fer i per què va acabar sent així.`,
-         navegar: "seguir navegant" },
+         anterior: "anterior", siguiente: "següent",
+         intro: (n) => `${n} webs fetes a mida, des de zero i sense plantilles, per a artistes, fotògrafs, músics i petits negocis. cadascuna explica com es va fer i per què va acabar sent així.` },
 };
 
 /** Carpeta de imágenes del proyecto, deducida de `imagen`. */
@@ -158,7 +152,7 @@ export function tarjetaProyectoHTML({ proyecto, seo }, lang = "es", base = "/por
   // Las capturas van `lazy` y sin medidas no reservaban sitio: al entrar, la
   // página saltaba entera cada vez que llegaba una. Las fichas ya medían sus
   // imágenes (medidasDe, en build-seo.js); el índice no, y era justo la página
-  // donde más se notaba porque hay veintiuna a la vez.
+  // donde más se notaba porque están todas a la vez.
   const m = medirImagen?.(proyecto.imagen);
   const tamano = m ? ` width="${m.ancho}" height="${m.alto}"` : "";
   return `
@@ -179,13 +173,13 @@ function altDe(proyecto, i, t) {
 }
 
 /**
- * Índice del portfolio: la rejilla con las 21, cada una a su ficha. Es el
+ * Índice del portfolio: la rejilla con todas, cada una a su ficha. Es el
  * pre-render de la celda portfolio (lo que ve un buscador en /portfolio). No
  * lleva pie propio: el de navegación entre celdas lo pone la página.
  *
  * Bajo el nombre va `resumen`, no `keyword`: la keyword está escrita en plural
  * y en genérico («web para músicos barcelona») porque su sitio es el <title> y
- * la etiqueta <meta>, donde compite en una búsqueda. En una rejilla de veinte
+ * la etiqueta <meta>, donde compite en una búsqueda. En una rejilla entera
  * suena a catálogo repetido; el resumen habla de ESE proyecto en concreto
  * («un portfolio que es una disquetera»).
  */

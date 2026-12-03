@@ -8,26 +8,11 @@
 // `data-emoji` lo escribe emojiHTML (js/utils.js), que también corre en node.
 
 import { escapeHTML } from "./utils.js";
+import { quieto, enCalma } from "./controles.js";
 
-/**
- * El emoji de un bloque de texto (about, metodología, statement, condiciones). El
- * bloque solo lo lleva apuntado (`data-emoji`); en la página hay uno solo, el
- * del bloque que pasa por el centro, y entra y sale con un fundido (manu,
- * 22 nov 2026). Sale repetido y pequeño, como pegatinas sueltas por el hueco
- * de la derecha que van saliendo y escondiéndose: en grande el emoji del
- * sistema se veía borroso. En móvil sale uno solo, arriba a la izquierda en la
- * barra, y va cambiando (style.css, `.bloque-emoji`).
- *
- * En una ficha `el` y `content` son la misma caja (la cabecera, que no tiene
- * scroll propio): hay un solo bloque y sus pegatinas se van con el texto al bajar.
- */
 // Una pegatina puede ser una imagen en vez de un emoji: el navicon de una web
 // del portfolio cuando es un dibujo suyo (proyectos.json, `emoji`).
 const ES_IMAGEN = /\.(svg|webp|png)$/;
-// Quien pide menos movimiento al sistema no las ve cambiar. En el modo «calma» cambian, pero más
-// despacio (manu, 2 dic 2026; lo mismo que js/huevos/ausencia.js).
-const quieto = matchMedia("(prefers-reduced-motion: reduce)");
-const calma = () => document.documentElement.dataset.tinte === "calma";
 export const enMovil = matchMedia("(max-width: 1024px)");   // ahí solo se ve la primera, en la barra (style.css)
 
 /**
@@ -54,7 +39,20 @@ const pegatina = (emoji, caja, otras, retraso = 0) => {
 const ocupadas = (span, salvo) => [...span.children].filter(i => i !== salvo)
   .map(i => ({ x: +i.dataset.x, y: +i.dataset.y, r: +i.dataset.r }));
 
-/** Pone el emoji de la celda y devuelve su caja (el .bloque-emoji). */
+/**
+ * Pone el emoji de la celda y devuelve su caja (el .bloque-emoji).
+ *
+ * El emoji de un bloque de texto (about, metodología, statement, condiciones). El
+ * bloque solo lo lleva apuntado (`data-emoji`); en la página hay uno solo, el
+ * del bloque que pasa por el centro, y entra y sale con un fundido (manu,
+ * 22 nov 2026). Sale repetido y pequeño, como pegatinas sueltas por el hueco
+ * de la derecha que van saliendo y escondiéndose: en grande el emoji del
+ * sistema se veía borroso. En móvil sale uno solo, arriba a la izquierda en la
+ * barra, y va cambiando (style.css, `.bloque-emoji`).
+ *
+ * En una ficha `el` y `content` son la misma caja (la cabecera, que no tiene
+ * scroll propio): hay un solo bloque y sus pegatinas se van con el texto al bajar.
+ */
 export function emojiAlCentro(el, content) {
   const span = document.createElement("span");
   span.className = "bloque-emoji";
@@ -64,8 +62,10 @@ export function emojiAlCentro(el, content) {
   // Mientras se lee un bloque, cada poco una pegatina se va y sale en otro sitio.
   setInterval(() => {
     // En el lienzo, solo en la celda que se ve; en una ficha `el` no es una celda.
-    if (calma() && ++tic % 3) return;   // en calma, una de cada tres veces
-    if (!actual || quieto.matches || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (js/huevos/pegatinas-sueltas.js)
+    // Quien pide menos movimiento al sistema no las ve cambiar. En el modo «calma» cambian, pero más
+    // despacio (manu, 2 dic 2026; lo mismo que js/huevos/ausencia.js): una de cada tres veces.
+    if (enCalma() && ++tic % 3) return;
+    if (!actual || quieto() || el.matches(".celda:not(.activa)") || span.dataset.quieta) return;   // `data-quieta` en la caja: nadie las cambia (js/huevos/pegatinas-sueltas.js)
     const vieja = enMovil.matches ? span.children[0] : span.children[Math.floor(Math.random() * span.children.length)];
     if (!vieja || vieja.classList.contains("fuera")) return;
     vieja.classList.add("fuera");

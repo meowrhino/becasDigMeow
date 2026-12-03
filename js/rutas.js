@@ -84,7 +84,7 @@ export const slugify = (s) => String(s ?? "")
 // decía /about), así que compartir, recargar o volver atrás mentían. Ahora las
 // dos tienen ruta como las demás.
 //
-// Y el portfolio se come a `/proyectos`: el índice lineal de las 21 (con sus
+// Y el portfolio se come a `/proyectos`: el índice lineal de todas (con sus
 // resúmenes, para quien no ejecuta JS) es ahora el pre-render de la celda, y
 // las fichas cuelgan de ella, /portfolio/<slug>. Una sola página para el
 // trabajo en vez de la rejilla por un lado y la lista por otro. «portfolio» se

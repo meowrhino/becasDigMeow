@@ -25,7 +25,7 @@ const UI_LANDING = {
  * Cuerpo de una landing.
  *
  * `fichas` son los proyectos a enseñar, ya resueltos por quien llama:
- * `{ porApartado: [[{proyecto, seo}…]…], cierre: [{proyecto, seo}…] }`. `rutas`: { portfolio, home, idiomas[], otras[] } — `otras` son
+ * `{ porApartado: [[{proyecto, seo}…]…], cierre: [{proyecto, seo}…] }`. `rutas`: { portfolio, idiomas[], otras[] } — `otras` son
  * los enlaces del pie a las demás landings.
  */
 export function renderLandingHTML(landing, fichas, lang = "es", rutas = {}, medirImagen = null) {

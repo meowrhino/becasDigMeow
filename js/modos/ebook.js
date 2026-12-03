@@ -7,15 +7,16 @@
 // instante, a golpes (manu, 2 dic 2026, viendo el vídeo de prueba; un
 // «leído(34%)» en los controles se probó y se quedó fuera). El dibujo es de
 // style.css (.ebook-parpadeo). Quien pide menos movimiento no lo ve.
-// Se arranca solo al importarlo (index.js). Sin imports.
+// Se arranca solo al importarlo (index.js).
+
+import { quieto } from "../controles.js";
 
 const raiz = document.documentElement;
-const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 const enEbook = () => raiz.dataset.tinte === "ebook";
 
 function parpadear() {
   // Dos a la vez se anularían (invertir dos veces es no invertir).
-  if (!enEbook() || quieto.matches || document.querySelector(".ebook-parpadeo")) return;
+  if (!enEbook() || quieto() || document.querySelector(".ebook-parpadeo")) return;
   const tinta = document.createElement("div");
   tinta.className = "ebook-parpadeo";
   tinta.setAttribute("aria-hidden", "true");

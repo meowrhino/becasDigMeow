@@ -8,18 +8,13 @@ import { cargarDatos, obtenerDatos, currentLang, LANGS } from "./data.js";
 import {
   configurarNavegacion,
   crearCeldas,
-  crearHeader,
-  crearOverlay,
   leerURL,
   actualizarVista,
-  pintarConstelacion,
-  cerrarMinimapExpandido,
-  abrirMinimapExpandido,
   setTraductorNombres,
-  getOverlayEl,
-  irHacia,
   getNombrePagina,
 } from "./navigation.js";
+import { crearHeader } from "./barra.js";
+import { crearOverlay, abrirMinimapExpandido } from "./mapa.js";
 import { BARRA } from "./controles.js";
 import {
   renderTools,
@@ -29,12 +24,13 @@ import {
   renderAbout,
   renderStatement,
   renderResena,
+  tituloCelda,
 } from "./pages.js";
 import { renderPortfolio } from "./portfolio.js";
 import { rutaCelda, celdaDeRuta, ORIGEN } from "./rutas.js";
-import { cabeceraCelda, pickLang } from "./easy-template.js";
+import { cabeceraCelda } from "./easy-template.js";
 import { ponerTitulo } from "./titulo-corto.js";
-import { setupKeyboardNav, setupResizeDebounce } from "./shell.js";
+import { errorDeCarga } from "./utils.js";
 import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color (html, cielo, ebook y buscaminas)
 
 // ============================================
@@ -44,18 +40,7 @@ import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color
 async function renderizarContenido() {
   await cargarDatos();
   const data = obtenerDatos();
-  if (!data) {
-    const cont = document.getElementById("content");
-    if (cont) {
-      cont.innerHTML = `
-        <div style="max-width:38rem;margin:12vh auto;padding:0 1.5rem;text-align:center;line-height:1.6;">
-          <h1>meowrhino studio</h1>
-          <p>No se ha podido cargar el contenido. Recarga la página o escríbeme a
-             <a href="mailto:hola@meowrhino.studio">hola@meowrhino.studio</a>.</p>
-        </div>`;
-    }
-    return;
-  }
+  if (!data) return errorDeCarga("meowrhino studio");
 
   renderTools(data);
   renderWelcome(data);
@@ -94,23 +79,11 @@ function sincronizarCabecera() {
   if (!data || !celda) return;
   const { titulo, descripcion } = cabeceraCelda(data, celda, currentLang);
   // En la pestaña, tras el primer gesto, el nombre de la celda como en el menú (js/titulo-corto.js).
-  const nombre = pickLang(data.zoneLabels?.[celda], currentLang) || celda;
+  const nombre = tituloCelda(data, celda, currentLang);
   if (titulo) ponerTitulo(titulo, celda === "welcome" ? "meowrhino studio" : `${nombre} · meowrhino`);
   const meta = document.querySelector('meta[name="description"]');
   if (meta && descripcion) meta.setAttribute("content", descripcion);
 }
-
-// ============================================
-// Event Listeners (shell compartido)
-// ============================================
-
-setupKeyboardNav({
-  getOverlayEl, cerrarMinimapExpandido,
-  irHacia,
-});
-setupResizeDebounce({
-  pintarConstelacion,
-});
 
 // ============================================
 // Inicialización
@@ -158,24 +131,16 @@ if (prerender) {
 // es el pre-render de la celda portfolio, en `/portfolio`, que es donde le sirve
 // a un buscador.
 //
-// La rejilla sale del reparto fijo de rutas.js (ORIGEN: casilla `y_x` → celda),
-// sobre un terreno de 8×8. Los minimapas dibujan solo el rectángulo ocupado.
-const grid = Array.from({ length: 8 }, () => Array(8).fill(0));
-for (const k of Object.keys(ORIGEN)) { const [y, x] = k.split("_"); grid[y][x] = 1; }
-
+// La rejilla sale del reparto fijo de rutas.js (ORIGEN: casilla `y_x` → celda).
+// El mapa de «menú» dibuja solo el rectángulo ocupado.
 configurarNavegacion({
-  grid,
   nombres: { ...ORIGEN },
+  // La clase css de cada celda, si no es su nombre.
   clasesCss: {
     "links": "tools",
-    "about": "about",
-    "statement": "statement",
     "reseña": "resena",
     "metodología": "metodologia",
-    "welcome": "welcome",
     "condiciones": "footer",
-    "portfolio": "portfolio",
-    "buscaminas": "buscaminas",
   },
   redirects: {
     "links": ["tools"],
@@ -212,11 +177,7 @@ const listo = renderizarContenido().then(() => {
   // css) NO cambian; solo el texto visible. Los que faltan en `zoneLabels` (o
   // los 3 idiomas iguales: portfolio, links…) se muestran con su identificador.
   const data = obtenerDatos();
-  const zoneLabels = data?.zoneLabels || {};
-  setTraductorNombres((nombre) => {
-    const t = zoneLabels[nombre];
-    return t ? (t[currentLang] ?? t.es ?? nombre) : nombre;
-  });
+  setTraductorNombres((nombre) => tituloCelda(data, nombre, currentLang));
   // Sin empujar historial: es la página a la que se ha llegado. Entrando con
   // hash (`/#menu` desde una ficha, un `/#portfolio` de fuera) empujaba una
   // entrada de más y el primer «atrás» no hacía nada.

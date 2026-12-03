@@ -15,7 +15,7 @@ document.addEventListener("click", (e) => { pisada = e.target.closest?.(".bm-cas
 const centro = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
 
 document.addEventListener("buscaminas:fin", (e) => {
-  if (e.detail.gano || quieto.matches || calma()) return;
+  if (e.detail.gano || quieto() || calma()) return;
   const minas = [...e.target.querySelectorAll(".bm-casilla.mina")];
   const primera = minas.includes(pisada) ? pisada : minas[0];
   if (!primera) return;
