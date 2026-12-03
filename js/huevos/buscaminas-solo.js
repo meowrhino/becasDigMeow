@@ -1,10 +1,11 @@
-// HUEVO — el gato y el rinoceronte juegan al buscaminas, y se les ve pensar.
+// HUEVO — el gato y el rinoceronte juegan al buscaminas.
 // Si lo dejas abierto, entran los dos de rinoceronte.js (que aquí no hacen el
-// cafre) y van por turnos de casilla en casilla diciendo lo que piensan. Lo
+// cafre) y van por turnos de casilla en casilla, sin decir nada (los bocadillos
+// con lo que pensaban se quitaron: manu, 3 dic 2026, «no molan nada»). Lo
 // seguro lo hace quien toque; arriesgar, siempre el rinoceronte. Juegan como
 // jugaría alguien: lee solo lo que se ve (casillas
 // abiertas, números, banderas) y no sabe dónde están las minas. Cuando no puede
-// deducir nada, arriesga en la casilla menos peligrosa y lo dice: a veces pierde.
+// deducir nada, arriesga en la casilla menos peligrosa: a veces pierde.
 // Cada partida, un nivel más (fácil, medio, difícil y vuelta a empezar). Si
 // pisan una mina, la explosión (buscaminas-boom.js) los manda contra las
 // paredes y se quedan mareados un rato.
@@ -17,37 +18,6 @@ import { alAusentarse, quieto, calma, lento } from "./ausencia.js";
 const MIRAR = 2500;   // ms que deja el cartel del final antes de repartir otra
 const MAREO = 4500;   // ms que se quedan contra la pared después de una explosión
 const NIVELES = ["easy", "medium", "hard"];
-
-const FRASES = {
-  es: {
-    esquina: "empiezo por una esquina",
-    mina: (n, k) => k === 1 ? `un ${n} con una sola tapada: mina` : `un ${n} con ${k} tapadas: todas minas`,
-    abrir: (n) => n === 1 ? "ya tiene su bandera: abro las demás" : `ya tiene sus ${n} banderas: abro las demás`,
-    par: (a, b) => `el ${a} y el ${b} juntos: lo tengo`,
-    nada: "no quedan minas: abro lo que queda",
-    arriesgo: (p) => `ni idea… ${p}% de mina: ¡embisto!`,
-    gano: "hecho", pierdo: "¿qué ha pasado…?",
-  },
-  en: {
-    esquina: "starting in a corner",
-    mina: (n, k) => k === 1 ? `a ${n} with one covered: mine` : `a ${n} with ${k} covered: all mines`,
-    abrir: (n) => n === 1 ? "it has its flag: opening the rest" : `it has its ${n} flags: opening the rest`,
-    par: (a, b) => `the ${a} and the ${b} together: got it`,
-    nada: "no mines left: opening the rest",
-    arriesgo: (p) => `no idea… ${p}% mine: charge!`,
-    gano: "done", pierdo: "what just happened…?",
-  },
-  ca: {
-    esquina: "començo per una cantonada",
-    mina: (n, k) => k === 1 ? `un ${n} amb una sola tapada: mina` : `un ${n} amb ${k} tapades: totes mines`,
-    abrir: (n) => n === 1 ? "ja té la seva bandera: obro les altres" : `ja té les seves ${n} banderes: obro les altres`,
-    par: (a, b) => `el ${a} i el ${b} junts: ja ho tinc`,
-    nada: "no queden mines: obro la resta",
-    arriesgo: (p) => `ni idea… ${p}% de mina: envesteixo!`,
-    gano: "fet", pierdo: "què ha passat…?",
-  },
-};
-const frases = () => FRASES[document.documentElement.lang] || FRASES.es;
 
 // --- La cabeza: qué jugar, a partir de lo que se ve ---
 
@@ -66,17 +36,17 @@ function leer(c) {
 }
 
 /**
- * La próxima jugada: { casilla, accion: "abrir" | "marcar", frase, duda }.
+ * La próxima jugada: { casilla, accion: "abrir" | "marcar", duda }.
  * Primero lo seguro (las dos reglas de siempre y, si no, dos números juntos);
  * si no hay nada seguro, la casilla con menos pinta de mina. `cerca` elige,
  * entre las seguras, la más próxima al cursor, como haría una mano.
  */
-export function decidir({ w, h, minas, casillas }, cerca = { x: 0, y: 0 }, f = FRASES.es) {
+export function decidir({ w, h, minas, casillas }, cerca = { x: 0, y: 0 }) {
   const vecinas = (k) => casillas.filter(v => Math.abs(v.x - k.x) <= 1 && Math.abs(v.y - k.y) <= 1 && v !== k);
   const tapadas = casillas.filter(k => !k.abierta && !k.bandera);
   if (casillas.every(k => !k.abierta)) {
     const esquinas = tapadas.filter(k => (k.x === 0 || k.x === w - 1) && (k.y === 0 || k.y === h - 1));
-    return { casilla: esquinas[Math.floor(Math.random() * esquinas.length)] || tapadas[0], accion: "abrir", frase: f.esquina, duda: true };
+    return { casilla: esquinas[Math.floor(Math.random() * esquinas.length)] || tapadas[0], accion: "abrir", duda: true };
   }
 
   // Cada número abierto que toca tapadas: cuántas minas le faltan y entre cuáles.
@@ -87,18 +57,18 @@ export function decidir({ w, h, minas, casillas }, cerca = { x: 0, y: 0 }, f = F
 
   const seguras = [];
   for (const r of numeros) {
-    if (r.falta === 0) r.sitio.forEach(k => seguras.push({ casilla: k, accion: "abrir", frase: f.abrir(r.n) }));
-    else if (r.falta === r.sitio.length) r.sitio.forEach(k => seguras.push({ casilla: k, accion: "marcar", frase: f.mina(r.n, r.sitio.length) }));
+    if (r.falta === 0) r.sitio.forEach(k => seguras.push({ casilla: k, accion: "abrir" }));
+    else if (r.falta === r.sitio.length) r.sitio.forEach(k => seguras.push({ casilla: k, accion: "marcar" }));
   }
   // Si las tapadas de un número están todas entre las de otro, lo que sobra se sabe.
   if (!seguras.length) for (const a of numeros) for (const b of numeros) {
     if (a === b || a.sitio.length >= b.sitio.length || !a.sitio.every(k => b.sitio.includes(k))) continue;
     const resto = b.sitio.filter(k => !a.sitio.includes(k)), faltan = b.falta - a.falta;
-    if (faltan === 0) resto.forEach(k => seguras.push({ casilla: k, accion: "abrir", frase: f.par(a.n, b.n) }));
-    else if (faltan === resto.length) resto.forEach(k => seguras.push({ casilla: k, accion: "marcar", frase: f.par(a.n, b.n) }));
+    if (faltan === 0) resto.forEach(k => seguras.push({ casilla: k, accion: "abrir" }));
+    else if (faltan === resto.length) resto.forEach(k => seguras.push({ casilla: k, accion: "marcar" }));
   }
   const quedan = minas - casillas.filter(k => k.bandera).length;
-  if (!seguras.length && quedan <= 0) tapadas.forEach(k => seguras.push({ casilla: k, accion: "abrir", frase: f.nada }));
+  if (!seguras.length && quedan <= 0) tapadas.forEach(k => seguras.push({ casilla: k, accion: "abrir" }));
   if (seguras.length) {
     const d = (k) => Math.hypot(k.x - cerca.x, k.y - cerca.y);
     return seguras.reduce((a, b) => d(b.casilla) < d(a.casilla) ? b : a);
@@ -114,7 +84,7 @@ export function decidir({ w, h, minas, casillas }, cerca = { x: 0, y: 0 }, f = F
   const puntos = tapadas.map(k => ({ k, p: riesgo(k), v: vecinas(k).length, azar: Math.random() }));
   puntos.sort((a, b) => a.p - b.p || a.v - b.v || a.azar - b.azar);   // menos riesgo; a igual, una esquina
   const { k, p } = puntos[0];
-  return { casilla: k, accion: "abrir", frase: f.arriesgo(Math.round(p * 100)), duda: true };
+  return { casilla: k, accion: "abrir", duda: true };
 }
 
 // --- Los que juegan: el gato y el rinoceronte ---
@@ -134,7 +104,7 @@ function entrar(c) {
     const el = document.createElement("div");
     el.className = "huevo-bm-bicho";
     el.setAttribute("aria-hidden", "true");
-    el.innerHTML = `<i>${cara}</i><span class="huevo-bm-piensa" hidden></span>`;
+    el.innerHTML = `<i>${cara}</i>`;
     document.body.append(el);
     const b = { el, x, y: r.bottom - el.offsetHeight };
     el.style.translate = `${b.x}px ${b.y}px`;
@@ -142,15 +112,10 @@ function entrar(c) {
   });
 }
 
-/** Lo que piensa `b`, en su bocadillo; el del otro se calla. */
-function pensar(b, texto) {
-  bichos.forEach(o => { const s = o.el.querySelector(".huevo-bm-piensa"); s.hidden = o !== b || !texto; s.textContent = o === b ? texto : ""; });
-}
-
 /** Lleva a `b` hasta ponerle las patas en `el`, a su paso: más rato cuanto más lejos, y el rinoceronte arrancando de golpe. */
 async function ir(b, el, prisa = false) {
   const r = el.getBoundingClientRect();
-  b.el.classList.remove("mareado", "contra-derecha");
+  b.el.classList.remove("mareado");
   b.el.firstChild.style.rotate = "";
   b.el.style.fontSize = `${Math.max(18, Math.min(29, r.width * 1.15))}px`;   // en el difícil las casillas son pequeñas
   const x = r.left + r.width / 2 - b.el.offsetWidth / 2, y = r.top + r.height / 2 - b.el.offsetHeight * 0.85;
@@ -174,7 +139,6 @@ function volar(desde) {
     b.el.style.translate = `${x}px ${y}px`;
     b.el.firstChild.style.rotate = `${(dx > 0 ? 1 : -1) * (380 + Math.random() * 60)}deg`;   // acaba torcido
     b.el.classList.add("mareado");
-    b.el.classList.toggle("contra-derecha", dx > 0);   // el bocadillo, hacia dentro de la pantalla
     Object.assign(b, { x, y });
   });
 }
@@ -188,13 +152,12 @@ function pulsar(b, el, accion) {
 
 async function jugar(mia) {
   const [gato, rino] = bichos;
-  let turno = 0, dicho = "", ultimo = rino, pisada = null, volado = false;
+  let turno = 0, pisada = null, volado = false;
   const sigue = () => mia === partida && celda();
   while (sigue()) {
     const c = celda();
     if (acabada(c)) {
       const gano = !!c.querySelector(".bm-fin-tiempo").textContent;
-      if (gano) pensar(gato, frases().gano);
       await esperar(gano ? MIRAR : MAREO);
       if (!sigue()) return;
       const ahora = c.querySelector(".bm-nivel.activo")?.dataset.nivel;
@@ -202,7 +165,6 @@ async function jugar(mia) {
       await ir(gato, otro);
       if (!sigue()) return;
       pulsar(gato, otro);
-      pensar(gato, dicho = "");
       volado = false;
       await esperar(600);
       continue;
@@ -212,15 +174,12 @@ async function jugar(mia) {
     if (c.querySelector(".bm-casilla.mina") && !volado && pisada) {
       volado = true;
       if (!calma()) volar(pisada);   // en calma no hay explosión (buscaminas-boom.js): se quedan donde están
-      pensar(ultimo, dicho = frases().pierdo);
     }
     if (c.querySelector(".bm-casilla.mina") || t.casillas.filter(k => !k.abierta).length === t.minas) { await esperar(400); continue; }
     const quien = turno++ % 2 ? rino : gato;
     const tab = c.querySelector(".bm-tablero").getBoundingClientRect(), paso = t.casillas[0].el.offsetWidth + 1;
-    const j = decidir(t, { x: (quien.x - tab.left) / paso, y: (quien.y - tab.top) / paso }, frases());
+    const j = decidir(t, { x: (quien.x - tab.left) / paso, y: (quien.y - tab.top) / paso });
     const b = j.duda ? rino : quien;   // arriesgar es cosa del rinoceronte
-    if (j.frase !== dicho || b !== ultimo) pensar(b, dicho = j.frase);
-    ultimo = b;
     await esperar(j.duda ? 1400 : 250 + Math.random() * 300);   // arriesgar se piensa más
     if (!sigue()) return;
     await ir(b, j.casilla.el, j.duda);
