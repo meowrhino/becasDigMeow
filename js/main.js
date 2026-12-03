@@ -207,7 +207,7 @@ crearOverlay();
 // enlace a la portada con `#menu`: se lee antes de que la URL se limpie.
 const llegaAlMenu = window.location.hash === "#menu";
 leerURL();
-renderizarContenido().then(() => {
+const listo = renderizarContenido().then(() => {
   // Los nombres de las celdas, traducidos: los identificadores (ruta, clase
   // css) NO cambian; solo el texto visible. Los que faltan en `zoneLabels` (o
   // los 3 idiomas iguales: portfolio, links…) se muestran con su identificador.
@@ -224,5 +224,14 @@ renderizarContenido().then(() => {
   if (llegaAlMenu) abrirMinimapExpandido();
 });
 
-// Los huevos de pascua (js/huevos/), aparte y al final: la página no los espera.
-import("./huevos/index.js");
+// El loader (index.html, `window.__carga`) llega a 80 con la página pintada y a
+// 100, que es cuando se va, con lo primero que se ve: en la portada, la captura
+// del centro de la fila. Y entonces, no antes, los huevos de pascua
+// (js/huevos/): la página no los espera y así no le quitan red a la captura.
+listo.finally(() => {
+  window.__carga?.(80);
+  const fin = () => { window.__carga?.(100); import("./huevos/index.js"); };
+  const captura = getNombrePagina() === "welcome" && document.querySelector(".celda.welcome .wp.visible img");
+  if (!captura || captura.complete) fin();
+  else ["load", "error"].forEach(t => captura.addEventListener(t, fin, { once: true }));
+});

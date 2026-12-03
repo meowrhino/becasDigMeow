@@ -26,7 +26,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { dirname, join, posix } from "node:path";
 import {
   esc, pickLang as pick, renderCeldaPrerenderHTML, cabeceraCelda,
 } from "./js/easy-template.js";
@@ -86,7 +86,12 @@ function grafoDeModulos(entrada) {
     } catch {
       throw new Error(`modulepreload: js/${actual} no existe (lo importa otro módulo).`);
     }
-    for (const m of src.matchAll(/from\s+"\.\/([\w.-]+\.js)"/g)) cola.push(m[1]);
+    // También los `import "./x.js"` sin `from` (los modos se arrancan solos) y los
+    // de otra carpeta: sin ellos, js/modos/ bajaba en dos viajes de más. Los
+    // `import("…")` de dentro del código no cuentan: esos se piden más tarde.
+    for (const m of src.matchAll(/(?:\bfrom|^import)\s+"(\.{1,2}\/[\w./-]+\.js)"/gm)) {
+      cola.push(posix.join(posix.dirname(actual), m[1]));
+    }
   }
   return orden;
 }
@@ -328,6 +333,28 @@ function headCeldaHTML(data, idioma, celda, url) {
 const cuerpoPortfolio = (fichas, idioma, landings) =>
   renderIndiceHTML(fichas, idioma.code, { base: idioma.proyBase, landings }, medidasDe);
 
+/**
+ * El fondo y el color del texto de cada modo, leídos de style.css, para el
+ * rato en que la hoja aún no ha llegado (index.html la pide sin bloquear, para
+ * que el loader se pinte antes): sin esto, quien tiene el modo oscuro vería la
+ * página en blanco hasta que llega. Dejan de aplicarse en cuanto `html` lleva
+ * la clase `css`.
+ */
+function coloresModosHTML() {
+  const css = readFileSync(join(ROOT, "style.css"), "utf8");
+  // El bloque de variables de cada modo: `:root {`, `[data-theme="dark"] {` y los `:root[data-tinte="…"]… {`.
+  const reglas = [...css.matchAll(/^(:root|\[data-theme="dark"\]|:root(?:\[data-(?:tinte|hora)="\w+"\])+) \{([^}]*)\}/gm)]
+    .map(([, selector, cuerpo]) => {
+      const fondo = cuerpo.match(/--bg:\s*([^;]+);/)?.[1], texto = cuerpo.match(/--text:\s*([^;]+);/)?.[1];
+      return fondo && texto ? `    html.js:not(.css)${selector.replace(":root", "")} { background: ${fondo}; color: ${texto}; }` : "";
+    }).filter(Boolean);
+  if (reglas.length < 2) throw new Error("No encuentro en style.css los colores de los modos (--bg y --text en `:root {` y en `[data-theme=\"dark\"] {`): los necesita el loader de index.html.");
+  return `  <style>\n${reglas.join("\n")}\n  </style>`;
+}
+
+/** «cargando», lo que dice el loader, en cada idioma. */
+const CARGANDO = { es: "cargando", en: "loading", cat: "carregant" };
+
 /** El HTML de una página de celda, a partir de la plantilla de la home. */
 function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDoc) {
   const landings = enlacesLandings(landingsDoc, idioma);
@@ -336,6 +363,18 @@ function paginaCelda(plantilla, data, idioma, { celda, url }, fichas, landingsDo
     celda === "portfolio" ? cuerpoPortfolio(fichas, idioma, landings) : null);
   let html = reemplazarBloque(plantilla, "head", headCeldaHTML(data, idioma, celda, url));
   html = reemplazarBloque(html, "preload", modulepreloadHTML("main.js"));
+  // En la portada, la captura del centro de la fila se pide ya, sin esperar a
+  // que el JS pinte la fila (es lo más grande que se ve al llegar). Es la
+  // primera de la lista, que es por la que empieza siempre la fila
+  // (js/pages.js). Con un `new Image()` y no con lo que tocaría, por WebKit:
+  // un <link rel="preload"> lo baja dos veces si en la página hay otra imagen
+  // igual con `loading="lazy"` (el pre-render y la fila las tienen), y un <img>
+  // en el HTML no le deja pintar el loader hasta que llega la hoja de estilos.
+  const primera = celda === "welcome" && (data.portfolio?.proyectos || []).find(p => p?.imagen && p?.nombre);
+  html = reemplazarBloque(html, "captura", primera
+    ? `  <script>window.__captura = new Image(); __captura.fetchPriority = "high"; __captura.src = ${JSON.stringify("/" + primera.imagen)};</script>` : "");
+  html = reemplazarBloque(html, "colores", coloresModosHTML());
+  html = html.replace("{{CARGANDO}}", CARGANDO[idioma.code] || CARGANDO.es);
   html = reemplazarBloque(html, "home", cuerpo);
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${idioma.htmlLang}"`);
   return html;

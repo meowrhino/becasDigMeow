@@ -23,15 +23,145 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
   <link rel="icon" href="/favicon/favicon.ico">
-  <link rel="preload" href="/fonts/inknut-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
   <!-- El tema antes del primer pintado (y html.js): lo escribe build-seo.js, scriptTemaHTML. -->
   <!-- BUILD:tema:start -->
   <!-- BUILD:tema:end -->
+  <!-- EL LOADER. Con mala red (el metro) o un ordenador viejo la página tarda:
+       mientras, el rinoceronte empuja una barra y el gato corre por delante. Va
+       todo aquí dentro, y no en style.css, porque tiene que pintarse ANTES de
+       que llegue la hoja: por eso la hoja se pide sin bloquear (el script de
+       más abajo) y, hasta que llega, de la página solo se ve el loader. Sale
+       si la carga pasa de 0,4 s; con buena red no se ve nunca. Sin JS no hay
+       loader y la hoja se carga como siempre (el <noscript>).
+       Los colores de cada modo para ese rato los escribe build-seo.js
+       (coloresModosHTML), leídos de style.css. -->
+  <!-- BUILD:colores:start -->
+  <!-- BUILD:colores:end -->
+  <style>
+    html.js:not(.css) body > :not(.cargador) { display: none; }
+    .cargador { display: none; }
+    html.js .cargador {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; opacity: 0; animation: cargador-entra 0.25s 0.4s forwards;
+      font: 0.72rem/1 Georgia, "Times New Roman", serif; letter-spacing: 0.04em; text-transform: lowercase;
+      --p: 0;   /* cuánto va, de 0 a 1: lo mueve el script del loader */
+    }
+    .cargador.fuera { animation: cargador-sale 0.2s forwards; }
+    .cargador-pista { position: relative; width: 15rem; max-width: 66vw; margin: 1.9rem 0 0.7rem; }
+    /* La barra es un <canvas> vacío (lo lleno es su fondo) y no un <div>, a
+       propósito: mientras bajan la hoja y la captura, Safari no pinta nada
+       hasta ver «contenido suficiente» (200 letras, o un lienzo o una imagen
+       de más de 32 × 32 px), y con un <div> el loader no llegaba a salir. */
+    .cargador-barra {
+      display: block; box-sizing: border-box; width: 100%; height: 0.5rem; border: 1px solid; padding: 2px;
+      background: linear-gradient(currentColor, currentColor) content-box no-repeat;
+      background-size: calc(var(--p) * 100%) 100%;
+    }
+    /* Los dos van encima de la barra, donde acaba lo lleno. El filo del color
+       del texto es para el gato negro, que sobre fondo oscuro no se veía. */
+    .cargador-pista span {
+      position: absolute; left: calc(var(--p) * 100%); bottom: 100%; margin-bottom: 0.2rem;
+      font-size: 1.35rem; line-height: 1;
+      filter: drop-shadow(0 0 0.6px currentColor) drop-shadow(0 0 0.6px currentColor);
+    }
+    /* Los emojis miran a la izquierda: se les da la vuelta para ir hacia la derecha. */
+    .cargador-pista i { display: block; font-style: normal; transform: scaleX(-1); animation: cargador-paso 0.45s ease-in-out infinite alternate; }
+    .cargador-rino { transform: translateX(-100%); }   /* detrás de lo lleno, empujando */
+    .cargador-gato { font-size: 1.05rem; animation: cargador-sprint 2.4s ease-in-out infinite; }   /* por delante, a sprints */
+    .cargador-gato i { animation-duration: 0.3s; }
+    .cargador p { margin: 0; }
+    .cargador b { font-weight: normal; font-variant-numeric: tabular-nums; }
+    .cargador-puntos { display: inline-block; width: 1.2em; }
+    .cargador-puntos i { font-style: normal; animation: cargador-punto-1 1.2s step-end infinite; }
+    .cargador-puntos i:nth-child(2) { animation-name: cargador-punto-2; }
+    .cargador-puntos i:nth-child(3) { animation-name: cargador-punto-3; }
+    @keyframes cargador-entra { to { opacity: 1; } }
+    @keyframes cargador-sale { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes cargador-paso { to { transform: scaleX(-1) translateY(-0.1em) rotate(4deg); } }
+    @keyframes cargador-sprint { 0%, 15% { transform: translateX(0.3rem); } 40%, 70% { transform: translateX(2.6rem); } 100% { transform: translateX(0.3rem); } }
+    @keyframes cargador-punto-1 { 0% { opacity: 0; } 25% { opacity: 1; } }
+    @keyframes cargador-punto-2 { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes cargador-punto-3 { 0% { opacity: 0; } 75% { opacity: 1; } }
+    /* Lo suyo de cada modo, como en style.css: ebook en gris y con letra de palo,
+       html con la Times, calma a un tercio de la velocidad. */
+    html[data-tinte="ebook"] .cargador { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    [data-tinte="ebook"] .cargador-pista span { filter: grayscale(1); }
+    html[data-tinte="html"] .cargador { font-family: "Times New Roman", Times, serif; }
+    [data-tinte="calma"] .cargador-pista i { animation-duration: 1.35s; }
+    [data-tinte="calma"] .cargador-gato { animation-duration: 7.2s; }
+    [data-tinte="calma"] .cargador-gato i { animation-duration: 0.9s; }
+    [data-tinte="calma"] .cargador-puntos i { animation-duration: 3.6s; }
+    /* Con «reducir movimiento» nadie corre: solo avanza la barra, que es el dato. */
+    @media (prefers-reduced-motion: reduce) {
+      .cargador-pista i, .cargador-gato, .cargador-puntos i { animation: none; }
+    }
+  </style>
+  <script>
+    // Lo que hace falta para pintar se pide ya, sin esperar a nada: los datos
+    // (los usa js/data.js) y la hoja de estilos, que así no frena el loader.
+    // main.js no arranca hasta que la hoja está puesta (al final del <body>).
+    window.__datos = fetch("/data.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    window.__css = new Promise(function (hecho) {
+      var hoja = document.createElement("link");
+      // Si la hoja falla se sigue igual: una página sin estilos es mejor que un loader para siempre.
+      var puesta = function () { document.documentElement.classList.add("css"); hecho(); };
+      var poner = function () { hoja.onload = hoja.onerror = puesta; hoja.rel = "stylesheet"; };
+      hoja.href = "/style.css";
+      // Primero como precarga y, al llegar, como hoja: Safari no pinta nada (ni
+      // el loader) mientras tiene una hoja a medio bajar, aunque la haya puesto
+      // un script. Un navegador que no sabe precargar la pone directamente.
+      if (hoja.relList && hoja.relList.supports && hoja.relList.supports("preload")) {
+        hoja.rel = "preload";
+        hoja.as = "style";
+        hoja.onload = poner;
+        hoja.onerror = puesta;
+      } else poner();
+      document.head.appendChild(hoja);
+    });
+  </script>
+  <noscript><link rel="stylesheet" href="/style.css"></noscript>
+  <!-- En la portada, la primera captura de la fila, pedida ya (build-seo.js). -->
+  <!-- BUILD:captura:start -->
+  <!-- BUILD:captura:end -->
+  <link rel="preload" href="/fonts/inknut-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- BUILD:preload:start -->
   <!-- BUILD:preload:end -->
 </head>
 <body>
+  <div class="cargador" aria-hidden="true">
+    <div class="cargador-pista">
+      <canvas class="cargador-barra" width="240" height="8"></canvas>
+      <span class="cargador-rino"><i>🦏</i></span><span class="cargador-gato"><i>🐈‍⬛</i></span>
+    </div>
+    <p>{{CARGANDO}}<span class="cargador-puntos"><i>.</i><i>.</i><i>.</i></span> <b>0</b> %</p>
+  </div>
+  <script>
+    // El tanto por ciento es de verdad: sube con lo que va llegando. 35, la hoja
+    // de estilos; 55, los datos; 80, la página pintada, y 100, lo primero que
+    // se ve (estos dos los avisa js/main.js con `window.__carga`). Al llegar a
+    // 100 el loader se va.
+    (function () {
+      var caja = document.querySelector(".cargador"), numero = caja.querySelector("b");
+      var meta = 10, va = 0, desde = performance.now();
+      window.__carga = function (hito) { if (hito > meta) meta = hito; };
+      window.__css.then(function () { window.__carga(35); });
+      window.__datos.then(function () { window.__carga(55); });
+      (function cuadro() {
+        // Entre hito e hito sigue arañando un poco, que no parezca colgado.
+        var tope = meta >= 100 ? 100 : meta + 14;
+        va += (tope - va) * (meta >= 100 ? 0.4 : 0.025);
+        if (meta >= 100 && va > 99.4) va = 100;
+        caja.style.setProperty("--p", (va / 100).toFixed(3));
+        numero.textContent = Math.round(va);
+        if (va < 100) return requestAnimationFrame(cuadro);
+        // Si aún no había salido (carga rápida), se quita sin más; si no, se funde.
+        var visto = performance.now() - desde > 400;
+        if (visto) caja.className += " fuera";
+        setTimeout(function () { if (caja.parentNode) caja.parentNode.removeChild(caja); }, visto ? 200 : 0);
+      })();
+    })();
+  </script>
   <a href="#content" class="skip-link">saltar al contenido</a>
   <main id="content" role="main" tabindex="-1">
     <!-- Contenido pre-renderizado por build-seo.js: el mismo texto que pintan
@@ -44,6 +174,8 @@
   <!-- BUILD:home:end -->
     </div>
   </main>
-  <script type="module" src="/js/main.js"></script>
+  <!-- El lienzo mide lo que pinta: no arranca hasta que la hoja de estilos está
+       puesta (los módulos bajan mientras tanto: los modulepreload del <head>). -->
+  <script type="module">window.__css.then(() => import("/js/main.js"));</script>
 </body>
 </html>

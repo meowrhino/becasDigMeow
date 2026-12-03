@@ -77,7 +77,8 @@ export async function cargarDatos() {
   // aplicación se sirve en /about y en /en/about, y una ruta relativa buscaría
   // el JSON en /en/data.json. Misma razón en las rutas de imagen del portfolio
   // y de los logos del pie.
-  dataCache = await fetchJson("/data.json");
+  // index.html ya lo pidió desde el <head>, antes de que bajara el JS (`window.__datos`).
+  dataCache = (await window.__datos) ?? await fetchJson("/data.json");
   return dataCache;
 }
 
