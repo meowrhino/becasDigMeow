@@ -1538,7 +1538,8 @@ html.js #seo-prerender {
 /* Lo suyo: cada cosa con la etiqueta de HTML que es de verdad (js/modos/html.js,
    donde está el porqué). Las cosas (texto, enlaces, botones), con un recuadro
    fino y la etiqueta encima y la que cierra debajo; las cajas (lo que contiene
-   otras), con borde discontinuo y la etiqueta sobre el borde, como la leyenda
+   otras), con borde discontinuo por dentro (por fuera lo recortaba el
+   <article> que hace scroll) y la etiqueta sobre el borde, como la leyenda
    de un <fieldset>. Los nombres los escriben los seudoelementos de un <span>
    vacío: así no se copian al seleccionar. */
 [data-tinte="html"] .con-etq { outline: 1px solid var(--border-hover); }
@@ -1546,7 +1547,7 @@ html.js #seo-prerender {
 [data-tinte="html"] main .con-etq.etq-rel { width: fit-content; }   /* las cosas, ceñidas a su texto; las cajas, de su ancho */
 /* El hueco para las etiquetas: casi todo va sin margen arriba y pegado a lo
    anterior. Las tres que ya traen el suyo, no. */
-[data-tinte="html"] main .etq-rel:not(.proy-datos, .footer-nota, .footer-frase) { margin-top: 1rem; }
+[data-tinte="html"] main .etq-rel:not(.proy-datos, .footer-nota, .footer-frase, .proy-galeria) { margin-top: 1rem; }   /* la galería, con su 2.4rem: con 1rem el <figure> pisaba el </p> de arriba */
 [data-tinte="html"] .etq {
   color: var(--text-secondary);
   font: 400 0.72rem/1.3 var(--font-text);
@@ -1559,11 +1560,20 @@ html.js #seo-prerender {
 [data-tinte="html"] .etq::before { content: "<" attr(data-etq) ">"; }
 [data-tinte="html"] .etq-cierra::before,
 [data-tinte="html"] .etq-caja::after { content: "</" attr(data-etq) ">"; }
+[data-tinte="html"] .etq[data-cierra]::after { content: "</" attr(data-cierra) ">"; }   /* la de una web de la fila: </video></a> */
+[data-tinte="html"] .etq-vacia::after { content: none; }   /* <img>, que no se cierra */
 /* La de una caja ocupa su caja entera y cuelga de ella las dos etiquetas. */
 [data-tinte="html"] .etq-caja { position: absolute; inset: 0; }
 [data-tinte="html"] .etq-caja::before { position: absolute; left: 0; bottom: calc(100% + 1px); }
 [data-tinte="html"] .etq-caja::after { position: absolute; right: 0; top: calc(100% + 1px); }
-[data-tinte="html"] .con-caja { outline: 1px dashed var(--border-hover); outline-offset: 0.35rem; }
+[data-tinte="html"] .con-caja { outline: 1px dashed var(--border-hover); outline-offset: -1px; }
+/* Sitio dentro para la etiqueta de lo primero y de lo último (si no, el </p>
+   caía debajo del </section>), y hueco entre dos cajas seguidas. Las tablas
+   no: sus filas llevan el borde por fuera, como antes. */
+[data-tinte="html"] main .con-caja:is(section, address, nav, header, footer, ol, li) { padding: 1.5rem 0.7rem; }
+[data-tinte="html"] main .con-caja + .con-caja:not(tr) { margin-top: 1.2rem; }
+[data-tinte="html"] main .scroll-content.con-caja { padding-inline: 0.7rem; }
+[data-tinte="html"] :is(table, tr).con-caja { outline-offset: 0.35rem; }
 /* La etiqueta va al final de su caja: lo que era su último hijo ya no lo es, y
    las reglas de «el último párrafo» se repiten aquí para el penúltimo. */
 [data-tinte="html"] .footer-seccion > p:has(+ .etq:last-child) { margin-bottom: 0; color: var(--text-muted); font-size: 0.88em; }
@@ -1572,11 +1582,32 @@ html.js #seo-prerender {
 [data-tinte="html"] .plista-fila > .etq, [data-tinte="html"] #portfolio-lista .plista-fila > .etq { grid-column: 1 / -1; }   /* la de una <tr>, de lado a lado de la fila */
 /* Lo primero de una caja, más abajo: si no, su etiqueta caía encima de la de la caja. */
 [data-tinte="html"] main .con-caja > .etq-rel:first-child { margin-top: 1.4rem; }
-[data-tinte="html"] .etq-borde { position: absolute; inset: -0.35rem; }
+[data-tinte="html"] main .con-caja:is(section, address, nav, header, footer, ol, li) > .etq-rel:first-child,
+[data-tinte="html"] main nav.con-caja > .etq-rel { margin-top: 0; }   /* ya está el padding; y en fila, todas a la misma altura */
+[data-tinte="html"] .etq-borde { position: absolute; inset: 0; }
+[data-tinte="html"] :is(table, tr) > .etq-borde { inset: -0.35rem; }
 [data-tinte="html"] .etq-borde::before,
 [data-tinte="html"] .etq-borde::after { position: absolute; padding: 0 0.3em; line-height: 1; background: var(--bg); }
 [data-tinte="html"] .etq-borde::before { left: 0.6em; top: -0.5em; }
 [data-tinte="html"] .etq-borde::after { content: "</" attr(data-etq) ">"; right: 0.6em; bottom: -0.5em; }
+/* El <article> que hace scroll: sus dos etiquetas, en el texto (js/modos/html.js). */
+[data-tinte="html"] .etq-flujo { display: block; grid-column: 1 / -1; }
+/* Lo de fuera del contenido (js/modos/html.js, SIEMPRE). La fila de webs, sin
+   recuadro: las capturas traen margen transparente y dibujaba otro más grande. */
+[data-tinte="html"] .wp.con-etq { outline: none; }
+/* El nombre y la frase: su caja recorta lo que se sale, así que las etiquetas
+   van a los lados de su renglón y el texto pasa por debajo. */
+[data-tinte="html"] body > .welcome-content > .con-etq { outline-offset: -1px; }
+[data-tinte="html"] body > .welcome-content .etq-caja::before,
+[data-tinte="html"] body > .welcome-content .etq-caja::after { top: 50%; bottom: auto; translate: 0 -50%; padding-inline: 0.3em; background: var(--bg); }
+[data-tinte="html"] .controles { column-gap: 1.8rem; }   /* las etiquetas son más anchas que «zoom»: si no, se pisaban */
+/* Los emojis: la etiqueta, derecha y de su tamaño (`.huevo-rino span:first-child` la agrandaba). */
+[data-tinte="html"] :is(.bloque-emoji, .huevo-rino) i .etq { font-size: 0.72rem; rotate: 0deg; }
+@media (max-width: 1024px) {
+  /* En el móvil el hueco es el emoji mismo: solo su <i>. */
+  [data-tinte="html"] .bloque-emoji.con-caja { outline: none; }
+  [data-tinte="html"] .bloque-emoji > .etq { display: none; }
+}
 
 /* hora: el cielo de la hora de quien mira (`data-hora`, que pone
    js/controles.js con el sol de verdad: alba, dia, tarde y noche). El fondo es
