@@ -35,9 +35,9 @@ const COSAS = "h1, h2, h3, p, a, button, strong, em";
 const CAJAS = "article, section, header, footer, nav, address, figure, ol, li, table, tr";
 // Lo que va fuera del contenido: la barra (un <div> con el <nav> de las páginas
 // dentro, que no ocupa: display: contents), el contacto, el nombre y la frase
-// de la portada, los controles (el <summary>: lo demás del <details> no se ve
-// cerrado) y los emojis, los del hueco y los que pasean.
-const SIEMPRE = "body > .header-topright, body > .contacto-portada a, body > .welcome-content > a, .controles summary, .bloque-emoji i, .huevo-rino i, .huevo-bm-bicho > i";
+// de la portada, los controles (el <summary>, y al abrirlo lo que ofrece:
+// <button>, <a> y el <span> del zoom) y los emojis, los del hueco y los que pasean.
+const SIEMPRE = "body > .header-topright, body > .contacto-portada a, body > .welcome-content > a, .controles summary, .desplegable-opciones > *, .bloque-emoji i, .huevo-rino i, .huevo-bm-bicho > i";
 const NOMBRE = { ".header-topright": "nav" };
 const FUERA = ".wp, .bm-tablero, .nav-slot, .menu-btn, .controles, .skip-link, .bloque-emoji, [data-letras], .plista :is(th, td), .menu-vecinos";
 const VACIAS = ["img", "source"];   // las que no se cierran

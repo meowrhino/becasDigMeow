@@ -1601,6 +1601,14 @@ html.js #seo-prerender {
 [data-tinte="html"] body > .welcome-content .etq-caja::before,
 [data-tinte="html"] body > .welcome-content .etq-caja::after { top: 50%; bottom: auto; translate: 0 -50%; padding-inline: 0.3em; background: var(--bg); }
 [data-tinte="html"] .controles { column-gap: 1.8rem; }   /* las etiquetas son más anchas que «zoom»: si no, se pisaban */
+/* Lo que sale al abrir un control: sin el bocadillo negro, como el contenido
+   de un <details> sin estilo, y con hueco para las etiquetas de cada opción
+   (más anchas que «−» o «es») y para las de los <summary> de debajo. */
+[data-tinte="html"] .desplegable-opciones { bottom: calc(100% + 1.8rem); gap: 1.9rem 2.9rem; padding: 1.3rem 3rem;   /* de lado, lo que la etiqueta de «−» o «+» sobresale */  background: var(--bg); outline: 1px solid var(--border-hover); }
+[data-tinte="html"] .desplegable-opciones::after { content: none; }
+[data-tinte="html"] .desplegable-opciones .menu-btn { color: #0000ee; text-decoration: underline; }
+[data-tinte="html"] .desplegable-opciones .menu-btn.is-active { color: #551a8b; }
+[data-tinte="html"] .desplegable-opciones .zoom-pct { color: var(--text); text-decoration: none; }
 /* Los emojis: la etiqueta, derecha y de su tamaño (`.huevo-rino span:first-child` la agrandaba). */
 [data-tinte="html"] :is(.bloque-emoji, .huevo-rino) i .etq { font-size: 0.72rem; rotate: 0deg; }
 @media (max-width: 1024px) {
