@@ -1080,7 +1080,7 @@ html.easy, html.easy body {
    pero no se dibuja — el título que se VE es el zone label gigante del fondo,
    que vive fuera de la celda y es decorativo. Patrón estándar de
    oculto-visualmente: sigue siendo accesible y enfocable, no se pinta. */
-.celda-h {
+.celda-h, .solo-lector {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -1564,6 +1564,12 @@ html.js #seo-prerender {
 [data-tinte="html"] .etq-caja::before { position: absolute; left: 0; bottom: calc(100% + 1px); }
 [data-tinte="html"] .etq-caja::after { position: absolute; right: 0; top: calc(100% + 1px); }
 [data-tinte="html"] .con-caja { outline: 1px dashed var(--border-hover); outline-offset: 0.35rem; }
+/* La etiqueta va al final de su caja: lo que era su último hijo ya no lo es, y
+   las reglas de «el último párrafo» se repiten aquí para el penúltimo. */
+[data-tinte="html"] .footer-seccion > p:has(+ .etq:last-child) { margin-bottom: 0; color: var(--text-muted); font-size: 0.88em; }
+[data-tinte="html"] :is(.about-entrada, .about-seccion, .metodologia-paso) p:has(+ .etq:last-child) { margin-bottom: 0; }
+[data-tinte="html"] #portfolio-lista .plista-fila > td:has(+ .etq:last-child) { grid-column: 3 / -1; }
+[data-tinte="html"] .plista-fila > .etq, [data-tinte="html"] #portfolio-lista .plista-fila > .etq { grid-column: 1 / -1; }   /* la de una <tr>, de lado a lado de la fila */
 /* Lo primero de una caja, más abajo: si no, su etiqueta caía encima de la de la caja. */
 [data-tinte="html"] main .con-caja > .etq-rel:first-child { margin-top: 1.4rem; }
 [data-tinte="html"] .etq-borde { position: absolute; inset: -0.35rem; }

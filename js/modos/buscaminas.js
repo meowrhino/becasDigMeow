@@ -35,8 +35,13 @@ function partir(el) {
     el.append(s);
   });
   // Un lector de pantalla sigue leyendo la palabra entera, no letra a letra:
-  // el nombre va en el título o en el enlace que la lleva.
+  // el nombre va en el título o en el enlace que la lleva. Si no hay ninguno
+  // (el titular de un paso de la metodología es un <p>, que no admite nombre),
+  // la palabra entera va dentro, escondida a la vista.
   const dueño = el.closest("a, button, summary, h1, h2, h3");
+  if (!dueño && !el.closest("[aria-hidden='true']")) {
+    el.append(Object.assign(document.createElement("span"), { className: "solo-lector", textContent: texto }));
+  }
   // Con el texto de todas sus hojas partidas y al día si cambia (zoom(115%)).
   if (dueño && !el.closest("[aria-hidden='true']") && (!dueño.hasAttribute("aria-label") || dueño.dataset.letrasNombre)) {
     const hojas = dueño.dataset.letras ? [dueño] : dueño.querySelectorAll("[data-letras]");

@@ -202,7 +202,7 @@ export function renderMetodologia(data) {
   // uno quedaba enterrado en mitad de la frase.
   const buildContent = (lang) => {
     const pasos = (data.metodologia[lang] || data.metodologia.es)?.pasos || [];
-    const lista = `<ol class="metodologia-pasos">${pasos.map((paso, i) => `
+    const lista = `<ol class="metodologia-pasos" role="list">${pasos.map((paso, i) => `
       <li class="metodologia-paso"${emojiHTML(paso.emoji)}>
         <span class="metodologia-num">${String(i + 1).padStart(2, "0")}</span>
         <p class="metodologia-titular">${escapeHTML(paso.titular)}</p>
@@ -355,7 +355,7 @@ export function renderAbout(data) {
       <section class="about-entrada"${emojiHTML(d.emoji)}>${(d.entrada || []).map(parrafo).join("")}</section>
       <address class="about-contacto">
         <a class="contacto-email" href="${escapeHTML(buildMailto(lang))}">${escapeHTML(email)}</a>
-        <nav class="contacto-row">
+        <p class="contacto-row">
           ${(redes || []).map(a => {
             // /archive es nuestro y se abre en la misma pestaña; el resto es
             // de fuera y se va a la suya (en móvil, a la misma: ver esMovil).
@@ -363,7 +363,7 @@ export function renderAbout(data) {
             const blank = externo && !esMovil ? ' target="_blank"' : "";
             return `<a class="contacto-link${externo ? "" : " contacto-archive"}" href="${escapeHTML(a.url)}"${blank} rel="noopener">${escapeHTML(a.nombre)}</a>`;
           }).join("")}
-        </nav>
+        </p>
       </address>
       <nav class="about-enlaces">${enlaces(lang)}</nav>`;
   };

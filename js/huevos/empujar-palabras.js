@@ -74,7 +74,8 @@ function recoger() {
   palabras.forEach(({ el }) => {
     if (!el.parentNode) return;   // la página se ha repintado (otro idioma) y ya no está
     padres.add(el.parentNode);
-    el.replaceWith(...el.childNodes);
+    // Si el modo buscaminas la partió en letras a media pelea (js/modos/buscaminas.js), vuelve su texto: sus letras sueltas se quedarían.
+    el.replaceWith(...(el.dataset.letras !== undefined ? [el.dataset.letras] : el.childNodes));
   });
   padres.forEach(padre => padre.normalize());   // los trozos, otra vez un solo texto
   palabras = [];

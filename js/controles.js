@@ -73,10 +73,9 @@ export const franjaHora = (d = new Date(), sol) => {
  * tres que busca quien quiere una web, una por pregunta: cómo son vuestras webs
  * (portfolio), quién está detrás y cómo le escribo (about, con el correo) y
  * cómo funciona y cuánto cuesta (metodología, la reunión gratis y el
- * presupuesto). La portada y el resto, en «menú». También en el móvil, donde
- * caben en una línea (antes allí solo salía «menú»). Se probaron las nueve en
- * pantalla grande y eran demasiadas. `nombre` es la celda; sin `texto`, su
- * nombre traducido.
+ * presupuesto). La portada y el resto, en «menú». En el teléfono (hasta 600 px)
+ * solo sale «menú» (style.css). Se probaron las nueve en pantalla grande y eran
+ * demasiadas. `nombre` es la celda; sin `texto`, su nombre traducido.
  */
 export const BARRA = [{ nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
 export const etiquetaMenu = (lang) => (lang === "en" ? "menu" : "menú");
@@ -91,8 +90,8 @@ export const etiquetaIdioma = (lang) => (lang === "en" ? "language" : "idioma");
 export const etiquetaVista = (lang) => (lang === "en" ? "view" : "vista");
 /**
  * El texto de un control, `modo(claro)`, en dos trozos: el nombre y, aparte, el
- * valor, que en el móvil no sale (style.css, .control-valor; manu, 2 dic 2026:
- * abajo solo «zoom modo idioma», y el valor se ve al desplegar). `rotuloHTML`
+ * valor, que no se ve (style.css, .control-valor; manu, 2 dic 2026: abajo solo
+ * «zoom modo idioma», y el valor se ve al desplegar; lo lee un lector de pantalla). `rotuloHTML`
  * es para el HTML escrito de antemano (build-seo.js, con el texto ya escapado);
  * `rotular`, para el que se pinta en la página.
  */
