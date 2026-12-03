@@ -23,6 +23,22 @@ const SITIOS = "a, button:not(.bm-casilla), summary, h1, h2, h3, .about-pregunta
 const MARQUEE = ".marquee-pista";
 const color = () => { const r = Math.random(); return r < 0.68 ? "#0000ff" : r < 0.94 ? "#008000" : "#ff0000"; };
 
+// Al barajarse, cada letra pasa unos colores al azar antes de quedarse, como si
+// lo estuviera calculando; cada una para en su vuelta (manu, 3 dic 2026; a 45 ms
+// era «un poco epiléptico»: a 120, ocho cambios por segundo como mucho).
+const PASO = 120, VUELTAS = 3, SOBRA = 4;   // ms por vuelta; vueltas mínimas y de más al azar
+const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+function barajar(spans, finales = spans.map(color)) {
+  if (quieto.matches) return spans.forEach((s, i) => { s.style.color = finales[i]; });
+  const para = spans.map(() => VUELTAS + Math.floor(Math.random() * SOBRA));
+  let vuelta = 0;
+  const reloj = setInterval(() => {
+    vuelta++;
+    spans.forEach((s, i) => { if (vuelta <= para[i]) s.style.color = vuelta === para[i] ? finales[i] : color(); });
+    if (vuelta >= VUELTAS + SOBRA) clearInterval(reloj);
+  }, PASO);
+}
+
 function partir(el) {
   const texto = el.textContent;
   // En el marquee las copias van iguales de dos en dos: la pista corre justo
@@ -85,7 +101,7 @@ const letras = (el) => el.querySelectorAll("[data-letras] > span, :scope[data-le
 document.addEventListener("pointerover", (e) => {
   if (raiz.dataset.tinte !== "noventa" || e.pointerType !== "mouse") return;
   const sitio = e.target.closest?.(SITIOS);
-  if (sitio && !sitio.closest(MARQUEE)) letras(sitio).forEach(s => { s.style.color = color(); });
+  if (sitio && !sitio.closest(MARQUEE)) barajar([...letras(sitio)]);
 });
 
 // El marquee no recibe el ratón (pointer-events: none, para que la fila de webs
@@ -101,16 +117,33 @@ document.addEventListener("pointermove", (e) => {
     mirando = 0;
     if (!document.querySelector(".celda.welcome.activa")) return;
     const pista = [...document.querySelectorAll(PISTAS)].find(p => [...p.children].some(s => dentroDe(s.getBoundingClientRect(), raton.x, raton.y))) || null;
-    if (pista && pista !== sobre) {
-      const copias = [...pista.children];
-      copias.forEach((copia, k) => {
-        const gemela = k >= 2 ? [...letras(copias[k - 2])] : [];
-        letras(copia).forEach((s, i) => { s.style.color = gemela[i]?.style.color || color(); });
-      });
-    }
+    if (pista && pista !== sobre) barajarPista(pista);
     sobre = pista;
   });
 }, { passive: true });
+
+// Los colores finales se eligen antes, cada copia los de su gemela; el baile, todas a la vez.
+function barajarPista(pista) {
+  const porCopia = [];
+  [...pista.children].forEach((copia, k) => {
+    porCopia[k] = [...letras(copia)].map((_, i) => porCopia[k - 2]?.[i] || color());
+  });
+  barajar([...pista.children].flatMap(c => [...letras(c)]), porCopia.flat());
+}
+
+// Sin ratón también: cada SOLO ms, un título, un enlace o un marquee de los que
+// se ven se baraja por su cuenta (manu, 3 dic 2026: «más lento cuando no hay hover»).
+const SOLO = 2500;
+setInterval(() => {
+  if (raiz.dataset.tinte !== "noventa" || document.hidden || quieto.matches) return;
+  const visibles = [...document.querySelectorAll(`[data-letras], ${PISTAS}`)].filter(el => {
+    if (el.closest(MARQUEE) && !el.matches(PISTAS)) return false;   // las copias del marquee van con su pista
+    const r = el.getBoundingClientRect();
+    return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  });
+  const el = visibles[Math.floor(Math.random() * visibles.length)];
+  if (el) el.matches(PISTAS) ? barajarPista(el) : barajar([...letras(el)]);
+}, SOLO);
 
 // Al cambiar de modo y cada vez que el lienzo pinta algo (otra página, otro
 // idioma); fuera del modo, solo para deshacerlo (vigilar.js).

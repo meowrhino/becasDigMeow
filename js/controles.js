@@ -73,11 +73,11 @@ export const franjaHora = (d = new Date(), sol) => {
  * tres que busca quien quiere una web, una por pregunta: cómo son vuestras webs
  * (portfolio), quién está detrás y cómo le escribo (about, con el correo) y
  * cómo funciona y cuánto cuesta (metodología, la reunión gratis y el
- * presupuesto). La portada y el resto, en «menú». En el teléfono (hasta 600 px)
+ * presupuesto), y antes la portada, «home» (manu, 3 dic 2026). El resto, en «menú». En el teléfono (hasta 600 px)
  * solo sale «menú» (style.css). Se probaron las nueve en pantalla grande y eran
  * demasiadas. `nombre` es la celda; sin `texto`, su nombre traducido.
  */
-export const BARRA = [{ nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
+export const BARRA = [{ nombre: "welcome" }, { nombre: "portfolio" }, { nombre: "about" }, { nombre: "metodología" }];
 export const etiquetaMenu = (lang) => (lang === "en" ? "menu" : "menú");
 
 /** Los pasos de `zoom(…)`, en %. La letra la escala `--zoom` (style.css). */
