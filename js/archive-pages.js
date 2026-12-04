@@ -32,7 +32,7 @@ function renderItem(item) {
   // nombre se llevaba links[0] y la lista lo repetía justo al lado. Ahora el
   // nombre solo enlaza si tiene destino propio, y los links se pintan enteros;
   // cuando no hay `url`, el nombre es el rótulo de su fila de enlaces.
-  // La fila es un <div> y no un <a> como en links: dentro van otros enlaces.
+  // La fila es un <li> de una lista (no un <a>: dentro van otros enlaces).
   const linksHtml = (item.links || []).map(l =>
     `<a href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${escapeHTML(l.label)}</a>`
   ).join(" ");
@@ -42,7 +42,7 @@ function renderItem(item) {
     : `<span>${escapeHTML(item.nombre)}</span>`;
 
   return `
-          <div class="plista-fila">${nombre}<span>${linksHtml}</span></div>`;
+          <li class="plista-fila">${nombre}<span>${linksHtml}</span></li>`;
 }
 
 /**
@@ -53,11 +53,11 @@ function renderItem(item) {
 export function seccionHTML(key, items) {
   return `
     <div class="scroll-wrapper archive-scroll-wrapper">
-      <div class="scroll-content archive-content">
+      <article class="scroll-content archive-content">
         <h2 class="about-pregunta archive-titulo">${escapeHTML(key)}</h2>
-        <div class="plista plista-archive">${items.map(renderItem).join("")}
-        </div>
-      </div>
+        <ul class="plista plista-archive">${items.map(renderItem).join("")}
+        </ul>
+      </article>
     </div>
   `;
 }

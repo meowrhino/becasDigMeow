@@ -197,7 +197,7 @@ export function portfolioHTML(data, lang) {
     const href = `${rutaProyectos(lang)}/${slugify(p.nombre)}`;
 
     return `
-        <div class="pgrid-item">
+        <li class="pgrid-item">
           <a class="pgrid-thumb" href="${esc(href)}"><img class="pgrid-img pgrid-img-a" src="/${esc(p.imagen)}"
                  alt="${esc(altFor(p))}" width="1600" height="1049"
                  loading="lazy" decoding="async"></a>
@@ -205,14 +205,14 @@ export function portfolioHTML(data, lang) {
             <a class="pgrid-nombre" href="${esc(href)}">${esc(p.nombre)}</a>
             <a class="pgrid-caso" href="${esc(href)}">${esc(t.caso)}</a>
           </div>
-        </div>`;
+        </li>`;
   }).join("");
 
   return `
     <section class="easy-section easy-portfolio" id="portfolio">
       <h2 class="easy-h">${esc(t.portfolio)}</h2>
-      <div class="portfolio-grid">${fichas}
-      </div>
+      <ul class="portfolio-grid">${fichas}
+      </ul>
     </section>`;
 }
 
@@ -220,20 +220,20 @@ export function metodologiaHTML(data, lang) {
   const pasos = (data.metodologia?.[lang] || data.metodologia?.es || {}).pasos || [];
   const items = pasos.map((paso, i) => `
     <li class="easy-step">
-      <span class="easy-step-num">${String(i + 1).padStart(2, "0")}</span>
+      <span class="easy-step-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <div class="easy-step-text">
-        <p class="easy-step-titular">${esc(paso.titular)}</p>
+        <h2 class="easy-step-titular">${esc(paso.titular)}</h2>
         ${(paso.parrafos || []).map(t => `<p>${esc(t)}</p>`).join("")}
       </div>
     </li>`).join("");
 
   const imp = (data.metodologia?.[lang] || data.metodologia?.es || {}).importante;
   const importante = imp ? `
-      <div class="easy-importante">
-        <h3 class="easy-h3">${esc(imp.titular)}</h3>
+      <section class="easy-importante">
+        <h2 class="easy-h3">${esc(imp.titular)}</h2>
         ${(imp.parrafos || []).map(t => `<p>${esc(t)}</p>`).join("")}
         ${imp.enlace ? `<p><a href="${esc(rutaCelda("condiciones", lang))}">${esc(imp.enlace)}</a></p>` : ""}
-      </div>` : "";
+      </section>` : "";
 
   return `
     <section class="easy-section" id="metodologia">
@@ -273,16 +273,16 @@ export function aboutHTML(data, lang) {
     <section class="easy-section easy-about" id="about">
       <h1 class="easy-about-pregunta">${esc(d.pregunta || "")}</h1>
       <div class="easy-about-entrada">${(d.entrada || []).map(p).join("")}</div>
-      <p class="easy-about-enlaces">
+      <nav class="easy-about-enlaces">
         ${enlace("portfolio", cta.portfolio || "portfolio")}
         ${cta.statement ? enlace("statement", cta.statement) : ""}
-      </p>
-      <p class="easy-about-contacto">
+      </nav>
+      <address class="easy-about-contacto">
         <a href="mailto:${esc(co.email)}?subject=${asunto}">${esc(co.email)}</a>
         ${(co.redes || []).map(a => a.url.startsWith("/")
           ? `<a href="${esc(a.url)}">${esc(a.nombre)}</a>`
           : `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nombre)}</a>`).join("\n        ")}
-      </p>
+      </address>
     </section>`;
 }
 
@@ -300,8 +300,10 @@ export function statementHTML(data, lang) {
       <h1 class="easy-about-pregunta">${esc(d.titulo || "")}</h1>
       <div class="easy-about-entrada">${(d.entrada || []).map(p).join("")}</div>
       ${(d.secciones || []).map(sec => `
-      <h2 class="easy-h3">${esc(sec.titular)}</h2>
-      ${(sec.parrafos || []).map(p).join("")}`).join("")}
+      <section>
+        <h2 class="easy-h3">${esc(sec.titular)}</h2>
+        ${(sec.parrafos || []).map(p).join("")}
+      </section>`).join("")}
       ${llamadaDe(data, lang)}
     </section>`;
 }
@@ -347,20 +349,20 @@ export function condicionesHTML(data, lang) {
         `<img class="easy-logo" src="/img/LOGOS/NEGRO/${esc(l.name)}.webp" alt="${esc(l.alt || "")}"
               data-logo-name="${esc(l.name)}" loading="lazy" decoding="async">`).join("");
       return `
-      <div class="easy-legal-bloque" id="financiacion">
+      <section class="easy-legal-bloque" id="financiacion">
         <h2 class="easy-h">${esc(sec.label)}</h2>
         <p>${esc(sec.intro || "")}</p>
         <div class="easy-logos">${logos}</div>
         <p class="easy-legal-frase">${esc(sec.frase || "")}</p>
-      </div>`;
+      </section>`;
     }
     return `
-      <div class="easy-legal-bloque">
+      <section class="easy-legal-bloque">
         <h2 class="easy-h">${esc(sec.label)}</h2>
         ${(sec.apartados || []).map(a => `<h3 class="easy-h">${esc(a.titulo)}</h3>${(a.parrafos || []).map(t => `<p>${t}</p>`).join("")}`).join("")}
         ${(sec.parrafos || []).map(t => `<p>${t}</p>`).join("")}
         ${sec.nota ? `<p class="easy-legal-nota">${esc(sec.nota)}</p>` : ""}
-      </div>`;
+      </section>`;
   }).join("");
 
   return `
@@ -417,10 +419,10 @@ export function linksHTML(data, lang) {
         .filter(i => i?.url)
         .map(enlace).join("");
       return `
-      <div class="easy-links-grupo">
+      <section class="easy-links-grupo">
         <h2 class="easy-h">${esc(g.titulo)}</h2>
         <ul class="easy-links-lista">${items}</ul>
-      </div>`;
+      </section>`;
     }).join("");
 
   return `

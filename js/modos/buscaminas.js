@@ -55,7 +55,7 @@ function partir(el) {
   });
   // Un lector de pantalla sigue leyendo la palabra entera, no letra a letra:
   // el nombre va en el título o en el enlace que la lleva. Si no hay ninguno
-  // (el titular de un paso de la metodología es un <p>, que no admite nombre),
+  // (un <p> no admite nombre),
   // la palabra entera va dentro, escondida a la vista.
   const dueño = el.closest("a, button, summary, h1, h2, h3");
   if (!dueño && !el.closest("[aria-hidden='true']")) {

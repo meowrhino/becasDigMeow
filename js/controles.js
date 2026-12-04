@@ -33,11 +33,11 @@ export const MODOS = {
 
 // «hora» se llama cielo desde el 2 dic 2026 (manu); la clave sigue siendo hora para no perder lo guardado.
 // Y «1990», buscaminas (mismo día): se gana jugando al buscaminas y lleva sus colores; la clave sigue siendo noventa.
-// «html» sale como html(beta) (manu, 2 dic 2026): sus cajas con etiquetas (js/modos/html.js) están a prueba.
+// «html» salió como html(beta) del 2 al 4 dic 2026, mientras sus etiquetas (js/modos/html.js) estaban a prueba.
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html(beta)", hora: "cielo", noventa: "buscaminas" },
-  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html(beta)", hora: "sky", noventa: "minesweeper" },
-  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html(beta)", hora: "cel", noventa: "buscamines" },
+  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html", hora: "cielo", noventa: "buscaminas" },
+  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html", hora: "sky", noventa: "minesweeper" },
+  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html", hora: "cel", noventa: "buscamines" },
 };
 
 /**

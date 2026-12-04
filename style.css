@@ -679,6 +679,8 @@ address { font-style: normal; }
 
 .portfolio-grid {
   margin: 0 auto;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -694,7 +696,7 @@ address { font-style: normal; }
   transition: transform 0.25s ease;
 }
 
-/* `.pgrid-item[href]` no puede casar nunca: el item es siempre un <div> desde
+/* `.pgrid-item[href]` no puede casar nunca: el item es siempre un <li> desde
    que el enlace bajó al thumb. Quedaba que pasar por encima de la captura no
    levantaba la ficha y por encima de la url sí. */
 .pgrid-item:hover {
@@ -830,6 +832,7 @@ address { font-style: normal; }
 
 /* La fila es un <div> (dentro van enlaces), así que el número y el apagado al
    pasar, que en links cuelgan de tbody .plista-fila, se repiten aquí. */
+ul.plista-archive { list-style: none; margin: 0; padding: 0; }
 .plista-archive .plista-fila { grid-template-columns: 2.2rem minmax(0, 1fr) minmax(0, 1fr); }
 .plista-archive .plista-fila::before { counter-increment: fila; content: counter(fila, decimal-leading-zero); color: var(--text-muted); }
 .plista-archive:hover .plista-fila:not(:hover) { opacity: 0.4; }
@@ -952,6 +955,7 @@ html.easy, html.easy body {
   font-size: 0.92rem; font-weight: 600; color: var(--text); line-height: 1;
   transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
 }
+.easy-step-titular { font: inherit; }   /* un <h2> que se ve como antes, cuando era un <p> */
 .easy-step-text { font-size: 1.05rem; color: var(--text-content); line-height: 1.65; padding-top: 0.35rem; }
 
 /* Conector entre insignias: vive SOLO en el hueco (de debajo de una insignia a la
@@ -1407,7 +1411,7 @@ html.js #seo-prerender {
   --chico: 0.92rem;   /* la de palo es más estrecha que la Inknut: a 0.78rem la barra se quedaba diminuta */
   font-size-adjust: var(--ojo-inknut);
 }
-:root[data-tinte="ebook"] :is(p, li:not(.metodologia-paso)) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
+:root[data-tinte="ebook"] :is(p, li:not(.metodologia-paso), .metodologia-titular) { letter-spacing: 0.05em; word-spacing: 0.16em; line-height: 1.8; }
 /* Y sin color, como una pantalla de tinta: fotos, vídeos, pegatinas, el gato y el
    rinoceronte, en grises (manu, 2 dic 2026). En el <i> y no en su caja: un
    `filter` en la caja cambiaría desde dónde se colocan los que van dentro. */

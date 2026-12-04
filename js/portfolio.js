@@ -175,7 +175,7 @@ export function renderPortfolio(data) {
         ${celdaHeadingHTML(data, "portfolio", currentLang, "about-pregunta")}
         <table class="plista" id="portfolio-lista"></table>
         <img class="plista-captura" alt="" decoding="async">
-        <div class="portfolio-grid" id="portfolio-grid" hidden></div>
+        <ul class="portfolio-grid" id="portfolio-grid" hidden></ul>
       </article>
     </div>
   `;
@@ -238,11 +238,11 @@ function renderGridProyectos(proyectos) {
     const imagenes = obtenerImagenesProyecto(proyecto).filter(Boolean);
     const tieneCiclo = imagenes.length > 1;
 
-    // El item es SIEMPRE un div y la imagen va dentro de su propio <a>. Antes el
+    // El item es SIEMPRE un <li> (la rejilla es una lista) y la imagen va dentro de su propio <a>. Antes el
     // item entero era el enlace, pero desde que la ficha lleva también un enlace
     // al caso de estudio quedarían anclas anidadas, que el navegador desarma y
     // rompe la maqueta.
-    const item = document.createElement("div");
+    const item = document.createElement("li");
     item.classList.add("pgrid-item");
 
     // La captura va SIEMPRE a la ficha del proyecto, nunca a la web del cliente.
