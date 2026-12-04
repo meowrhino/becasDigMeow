@@ -152,7 +152,6 @@ configurarNavegacion({
     "condiciones": ["footer"],
   },
   posInicial: { y: 3, x: 3 },   // welcome
-  editable: "meowrhino-constelacion",
   // Solo las páginas de texto llevan `zoom(…)` en la barra.
   conZoom: ["about", "statement", "reseña", "metodología", "condiciones"],
   // Cada idioma es una URL: cambiar de idioma es ir a esta celda en el otro.

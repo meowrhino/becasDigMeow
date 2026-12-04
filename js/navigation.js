@@ -65,7 +65,7 @@ export const nombreVisible = (nombre) => traducirNombre(nombre);
  * `redirects` mapea destino → [aliases]. Resuelve en cadena:
  * { macarrones: ["links"], links: ["tools"] } hace que #tools → #links → #macarrones.
  */
-export function configurarNavegacion({ nombres, clasesCss, posInicial, onUpdate, redirects, rutas, editable, conZoom, idioma, barra }) {
+export function configurarNavegacion({ nombres, clasesCss, posInicial, onUpdate, redirects, rutas, conZoom, idioma, barra }) {
   NOMBRES_CELDAS = nombres;
   CLASE_CSS = clasesCss || {};
   REDIRECTS = redirects || {};
@@ -75,7 +75,7 @@ export function configurarNavegacion({ nombres, clasesCss, posInicial, onUpdate,
   rutaDe = typeof rutas?.de === "function" ? rutas.de : null;
   celdaDeRutaFn = typeof rutas?.celdaDe === "function" ? rutas.celdaDe : null;
   configurarBarra({ conZoom, idioma, barra });
-  configurarMapa({ nombres, editable });
+  configurarMapa({ nombres });
 
   // Volver atrás tiene que deshacer el último deslizamiento, no sacarte del
   // sitio: con rutas, cada celda es una entrada de historial.

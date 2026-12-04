@@ -4,13 +4,12 @@
 //
 // Cada página es una estrella (un punto y su nombre) y cada conexión una línea.
 // Se colocan en porcentajes sobre `.constelacion`, así que redimensionar no
-// pide recalcular nada. Con «editar mapa» las estrellas se arrastran y, pulsando
-// dos, se unen o se separan; se guarda mientras dure la pestaña.
+// pide recalcular nada.
 //
 // Las celdas siguen teniendo su casilla (`pos_Y_X`, que es solo un selector),
-// pero a dónde se va desde cada una ya no lo decide la rejilla: lo deciden las
-// conexiones. De fábrica salen de la rejilla (cada celda con las de al lado), y
-// quien visita puede mover las estrellas y unirlas a su gusto en «menú».
+// pero a dónde se va desde cada una lo deciden las conexiones, que salen de la
+// rejilla (cada celda con las de al lado). Hubo un «editar mapa» para moverlas y
+// unirlas a mano; se quitó el 4 dic 2026 (manu: de momento no va).
 
 import { casillas, getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible, hrefDe } from "./navigation.js";
 import { pintarVecinosHeader } from "./barra.js";
@@ -18,15 +17,11 @@ import { pintarVecinosHeader } from "./barra.js";
 let NOMBRES_CELDAS = {};
 let POS = {};        // nombre → [x, y] en unidades de casilla, con decimales
 let CONEX = [];      // pares [a, b] de nombres de celda
-let FABRICA = null;  // { pos, conex } sin tocar, para «restablecer»
-let GUARDADO = null; // clave de sessionStorage; sin ella el mapa no se edita
 
-/** Lo llama configurarNavegacion(): las celdas y, si el mapa se edita, dónde guardarlo. */
-export function configurarMapa({ nombres, editable }) {
+/** Lo llama configurarNavegacion(): las celdas. */
+export function configurarMapa({ nombres }) {
   NOMBRES_CELDAS = nombres;
-  GUARDADO = editable || null;
-  FABRICA = deFabrica();
-  ({ pos: POS, conex: CONEX } = leerConstelacion() || structuredClone(FABRICA));
+  ({ pos: POS, conex: CONEX } = deFabrica());
 }
 
 /** Dónde está la estrella de una celda, [x, y] en casillas. */
@@ -55,27 +50,6 @@ function deFabrica() {
 }
 
 /**
- * Lo que dejó esta pestaña al editar el mapa, si sigue valiendo. En
- * sessionStorage y no en localStorage: un mapa desordenado hace meses, en una
- * visita que no tiene nada que ver, se lee como que el sitio está roto.
- */
-function leerConstelacion() {
-  if (!GUARDADO) return null;
-  try {
-    const g = JSON.parse(sessionStorage.getItem(GUARDADO));
-    const nombres = Object.values(NOMBRES_CELDAS);
-    const vale = g && nombres.every(n => Array.isArray(g.pos?.[n])) &&
-      g.conex.every(par => par.every(n => nombres.includes(n)));
-    return vale ? g : null;
-  } catch { return null; }
-}
-
-function guardarConstelacion() {
-  try { sessionStorage.setItem(GUARDADO, JSON.stringify({ pos: POS, conex: CONEX })); }
-  catch { /* modo privado o sin espacio: se pierde al recargar y ya está */ }
-}
-
-/**
  * Las celdas unidas a `nombre`, con hacia dónde cae cada una. En el sentido del
  * reloj empezando por arriba (arriba, derecha, abajo, izquierda): es el orden de
  * la barra. El octavo de vuelta de más es para que «arriba» siga siendo la
@@ -91,41 +65,15 @@ export function conectadas(nombre = getNombrePagina()) {
 }
 
 const TEXTOS = {
-  es: { menu: "menú", cerrar: "cerrar", editar: "editar mapa", hecho: "hecho", restablecer: "restablecer",
-        ayuda: "arrastra una página para moverla · pulsa dos para unirlas o separarlas" },
-  en: { menu: "menu", cerrar: "close", editar: "edit map", hecho: "done", restablecer: "reset",
-        ayuda: "drag a page to move it · tap two to join or split them" },
-  ca: { menu: "menú", cerrar: "tancar", editar: "editar mapa", hecho: "fet", restablecer: "restablir",
-        ayuda: "arrossega una pàgina per moure-la · prem-ne dues per unir-les o separar-les" },
+  es: { menu: "menú", cerrar: "cerrar" },
+  en: { menu: "menu", cerrar: "close" },
+  ca: { menu: "menú", cerrar: "tancar" },
 };
 export const textos = () => TEXTOS[document.documentElement.lang] || TEXTOS.es;
 
 let overlayEl = null;
 let cieloEl = null;
-let ayudaEl = null;
-let editando = false;
-let elegida = null;      // en edición: la estrella pulsada, esperando pareja
-let saltarClic = false;  // el clic que llega al soltar un arrastre no cuenta
-
 export const mapaAbierto = () => !!overlayEl?.classList.contains("visible");
-
-/**
- * Lo del mapa que va en la fila de los controles con «menú» abierto: editar, o
- * restablecer y hecho. Sin clave donde guardarlo (el archive), nada.
- */
-export function controlesDelMapa() {
-  if (!GUARDADO) return [];
-  const t = textos();
-  const cambiar = (hacer) => () => { hacer(); elegida = null; pintarConstelacion(); pintarVecinosHeader(); };
-  if (!editando) return [{ texto: t.editar, alPulsar: cambiar(() => { editando = true; }) }];
-  return [
-    { texto: t.restablecer, alPulsar: cambiar(() => {
-      ({ pos: POS, conex: CONEX } = structuredClone(FABRICA));
-      try { sessionStorage.removeItem(GUARDADO); } catch { /* sin storage no había nada guardado */ }
-    }) },
-    { texto: t.hecho, alPulsar: cambiar(() => { editando = false; }) },
-  ];
-}
 
 /** El rectángulo que de verdad tiene celdas: el marco del mapa de «menú». */
 function marcoOcupado() {
@@ -182,9 +130,7 @@ export function pintarConstelacion() {
   // Lo que ocupa un nombre, a ojo: basta para saber si pisa algo o se sale.
   const letra = window.innerWidth <= 768 ? 11.2 : 12.5;
 
-  cieloEl.classList.toggle("editando", editando);
   cieloEl.classList.remove("con-foco");
-  if (ayudaEl) { ayudaEl.textContent = textos().ayuda; ayudaEl.hidden = !editando; }
 
   cieloEl.innerHTML = `<svg aria-hidden="true">${CONEX.map(([a, b]) => {
     const [x1, y1] = pct(POS[a]), [x2, y2] = pct(POS[b]);
@@ -195,15 +141,12 @@ export function pintarConstelacion() {
   for (const nombre of Object.values(NOMBRES_CELDAS)) {
     const [x, y] = pct(POS[nombre]);
     const visible = nombreVisible(nombre);
-    // Un enlace a su página (el clic lo lleva crearOverlay: en el lienzo, o
-    // elegir y unir al editar); sin arrastre del navegador, que la mueve el nuestro.
+    // Un enlace a su página (el clic lo lleva crearOverlay: en el lienzo).
     const estrella = document.createElement("a");
     estrella.href = hrefDe(nombre);
-    estrella.draggable = false;
     const medida = [visible.length * letra * 0.62 + 8, letra * 1.5];
     estrella.className = `estrella ${ladoEtiqueta(nombre, enPantalla(nombre), medida, casilla, puestas, puntos)}`;
     estrella.classList.toggle("activa", nombre === actual);
-    estrella.classList.toggle("elegida", nombre === elegida);
     estrella.dataset.nombre = nombre;
     estrella.style.left = `${x}%`;
     estrella.style.top = `${y}%`;
@@ -223,59 +166,9 @@ function enfocar(nombre) {
 }
 
 function alPulsarEstrella(nombre) {
-  if (!editando) {
-    irACeldaLlamada(nombre);
-    actualizarVista();
-    setTimeout(cerrarMinimapExpandido, 650);
-    return;
-  }
-  // En edición: la primera se queda elegida; la segunda se une a ella, o se
-  // separa si ya lo estaban.
-  if (elegida && elegida !== nombre) {
-    const i = CONEX.findIndex(par => par.includes(elegida) && par.includes(nombre));
-    if (i >= 0) CONEX.splice(i, 1); else CONEX.push([elegida, nombre]);
-    guardarConstelacion();
-    elegida = null;
-  } else {
-    elegida = elegida ? null : nombre;
-  }
-  pintarConstelacion();
-}
-
-/** En edición, arrastrar una estrella la mueve; las líneas la siguen. */
-function empezarArrastre(e) {
-  const estrella = e.target.closest(".estrella");
-  if (!editando || !estrella) return;
-  const nombre = estrella.dataset.nombre;
-  const caja = cieloEl.getBoundingClientRect(), m = marcoCielo();
-  let movida = false;
-
-  const mover = (ev) => {
-    if (!movida && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
-    movida = true;
-    const fx = Math.min(1, Math.max(0, (ev.clientX - caja.left) / caja.width));
-    const fy = Math.min(1, Math.max(0, (ev.clientY - caja.top) / caja.height));
-    POS[nombre] = [m.x0 + fx * m.ancho, m.y0 + fy * m.alto];
-    estrella.style.left = `${fx * 100}%`;
-    estrella.style.top = `${fy * 100}%`;
-    cieloEl.querySelectorAll("line").forEach(l => {
-      if (l.dataset.a === nombre) { l.setAttribute("x1", `${fx * 100}%`); l.setAttribute("y1", `${fy * 100}%`); }
-      if (l.dataset.b === nombre) { l.setAttribute("x2", `${fx * 100}%`); l.setAttribute("y2", `${fy * 100}%`); }
-    });
-  };
-  const soltar = () => {
-    window.removeEventListener("pointermove", mover);
-    window.removeEventListener("pointerup", soltar);
-    window.removeEventListener("pointercancel", soltar);
-    if (!movida) return;   // fue un toque: lo lleva el `click`
-    saltarClic = true;
-    setTimeout(() => { saltarClic = false; }, 0);
-    guardarConstelacion();
-    pintarConstelacion();
-  };
-  window.addEventListener("pointermove", mover);
-  window.addEventListener("pointerup", soltar);
-  window.addEventListener("pointercancel", soltar);
+  irACeldaLlamada(nombre);
+  actualizarVista();
+  setTimeout(cerrarMinimapExpandido, 650);
 }
 
 export function crearOverlay() {
@@ -284,20 +177,14 @@ export function crearOverlay() {
   // El mapa es navegación: un <nav> con un enlace por página (las líneas, un <svg>).
   cieloEl = document.createElement("nav");
   cieloEl.classList.add("constelacion");
-  ayudaEl = document.createElement("p");
-  ayudaEl.classList.add("constelacion-ayuda");
-  ayudaEl.hidden = true;
-  overlayEl.append(ayudaEl, cieloEl);
+  overlayEl.append(cieloEl);
 
   overlayEl.addEventListener("click", (e) => {
-    if (saltarClic) return;
     const estrella = e.target.closest(".estrella");
-    if (estrella && !editando && (e.metaKey || e.ctrlKey || e.shiftKey)) return;   // en otra pestaña, como cualquier enlace
+    if (estrella && (e.metaKey || e.ctrlKey || e.shiftKey)) return;   // en otra pestaña, como cualquier enlace
     if (estrella) { e.preventDefault(); alPulsarEstrella(estrella.dataset.nombre); }
-    else if (editando) { elegida = null; pintarConstelacion(); }
     else cerrarMinimapExpandido();
   });
-  cieloEl.addEventListener("pointerdown", empezarArrastre);
   const foco = (e) => enfocar(e.target.closest?.(".estrella")?.dataset.nombre);
   cieloEl.addEventListener("mouseover", foco);
   cieloEl.addEventListener("focusin", foco);
@@ -312,15 +199,13 @@ export function abrirMinimapExpandido() {
   document.body.classList.add("menu-abierto");
   pintarConstelacion();
   // Al abrir, las líneas se trazan; la clase se quita para que repintar (ir a
-  // otra página, editar) no las vuelva a trazar.
+  // otra página) no las vuelva a trazar.
   cieloEl.classList.add("abriendo");
   setTimeout(() => cieloEl.classList.remove("abriendo"), 900);
   pintarVecinosHeader();
 }
 
 export function cerrarMinimapExpandido() {
-  editando = false;
-  elegida = null;
   overlayEl.classList.remove("visible");
   document.body.classList.remove("menu-abierto");
   pintarVecinosHeader();

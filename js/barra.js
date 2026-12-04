@@ -9,7 +9,7 @@
 import { aplicarModo, nombreModo } from "./theme.js";
 import { ZOOMS, pasoZoom, modoActual, modosVisibles, fundirModo, etiquetaModo, etiquetaIdioma, textosZoom, rotular, cerrarAlClicarFuera } from "./controles.js";
 import { getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible, hrefDe } from "./navigation.js";
-import { mapaAbierto, textos, controlesDelMapa, conectadas, abrirMinimapExpandido, cerrarMinimapExpandido } from "./mapa.js";
+import { mapaAbierto, textos, conectadas, abrirMinimapExpandido, cerrarMinimapExpandido } from "./mapa.js";
 
 let vecinosEl = null;
 let menuBtn = null;
@@ -78,16 +78,6 @@ function desplegable(etiqueta, opciones) {
   caja.append(resumen, lista);
   controlesEl.appendChild(caja);
   return caja;
-}
-
-/** Un botón suelto entre los controles de abajo (los del mapa, con «menú» abierto). */
-function botonControl(texto, alPulsar) {
-  const boton = document.createElement("button");
-  boton.type = "button";
-  boton.classList.add("menu-btn", "control-btn");
-  boton.textContent = texto;
-  boton.addEventListener("click", alPulsar);
-  controlesEl.appendChild(boton);
 }
 
 /**
@@ -185,10 +175,8 @@ export function pintarVecinosHeader() {
   const abierto = mapaAbierto();
   if (menuBtn) menuBtn.textContent = textos()[abierto ? "cerrar" : "menu"];
 
-  // Con «menú» abierto, lo del mapa va aquí, en la fila de los controles; y
-  // vista y zoom se quitan, que son de la página que queda tapada.
-  if (abierto) controlesDelMapa().forEach(({ texto, alPulsar }) => botonControl(texto, alPulsar));
-  else { desplegablesDeCelda(); desplegableZoom(); }
+  // Con «menú» abierto, vista y zoom se quitan: son de la página que queda tapada.
+  if (!abierto) { desplegablesDeCelda(); desplegableZoom(); }
   desplegableModo(abierto);
   desplegableIdioma();
   // Las páginas de la barra. Con el mapa abierto sobran: están en el mapa.
