@@ -199,10 +199,9 @@ export function renderMetodologia(data) {
   // párrafo por paso, y los seis se leían como un muro: lo importante de cada
   // uno quedaba enterrado en mitad de la frase.
   const d = data.metodologia[currentLang] || data.metodologia.es;
-  const lista = `<ol class="metodologia-pasos" role="list">${(d?.pasos || []).map((paso, i) => `
+  const lista = `<ol class="metodologia-pasos" role="list">${(d?.pasos || []).map(paso => `
       <li class="metodologia-paso"${emojiHTML(paso.emoji)}>
-        <span class="metodologia-num">${String(i + 1).padStart(2, "0")}</span>
-        <p class="metodologia-titular">${escapeHTML(paso.titular)}</p>
+        <h3 class="metodologia-titular">${escapeHTML(paso.titular)}</h3>
         ${(paso.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
       </li>`).join("")}</ol>`;
 
@@ -212,7 +211,7 @@ export function renderMetodologia(data) {
   const imp = d?.importante;
   const importante = imp ? `
       <section class="metodologia-importante"${emojiHTML(imp.emoji)}>
-        <h2 class="metodologia-importante-titular">${escapeHTML(imp.titular)}</h2>
+        <h3 class="metodologia-importante-titular">${escapeHTML(imp.titular)}</h3>
         ${(imp.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
         ${imp.enlace ? `<a class="metodologia-enlace" href="${escapeHTML(rutaCelda("condiciones", currentLang))}">${escapeHTML(imp.enlace)}</a>` : ""}
       </section>` : "";
@@ -253,7 +252,7 @@ export function renderCondiciones(data) {
       // en vez de once párrafos seguidos.
       const parrafos = (ps) => (ps || []).map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
       body = s.apartados
-        ? s.apartados.map(a => `<div class="footer-apartado"${emojiHTML(a.emoji)}><h3 class="footer-apartado-titular">${escapeHTML(a.titulo)}</h3>${parrafos(a.parrafos)}</div>`).join("")
+        ? s.apartados.map(a => `<section class="footer-apartado"${emojiHTML(a.emoji)}><h3 class="footer-apartado-titular">${escapeHTML(a.titulo)}</h3>${parrafos(a.parrafos)}</section>`).join("")
         : parrafos(s.parrafos);
       if (s.nota) body += `<p class="footer-nota">${escapeHTML(s.nota)}</p>`;
     } else if (s.tipo === "subvencion") {
@@ -362,7 +361,7 @@ export function renderStatement(data) {
   const d = data.statement[currentLang] || data.statement.es;
   const secciones = (d?.secciones || []).map(sec => `
       <section class="about-seccion"${emojiHTML(sec.emoji)}>
-        <h2 class="about-seccion-titular">${escapeHTML(sec.titular)}</h2>
+        <h3 class="about-seccion-titular">${escapeHTML(sec.titular)}</h3>
         ${(sec.parrafos || []).map(parrafo).join("")}
       </section>`).join("");
   montarCeldaTexto(el, "about", d ? `

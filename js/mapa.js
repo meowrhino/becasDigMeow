@@ -12,7 +12,7 @@
 // conexiones. De fábrica salen de la rejilla (cada celda con las de al lado), y
 // quien visita puede mover las estrellas y unirlas a su gusto en «menú».
 
-import { casillas, getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible } from "./navigation.js";
+import { casillas, getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible, hrefDe } from "./navigation.js";
 import { pintarVecinosHeader } from "./barra.js";
 
 let NOMBRES_CELDAS = {};
@@ -195,8 +195,11 @@ export function pintarConstelacion() {
   for (const nombre of Object.values(NOMBRES_CELDAS)) {
     const [x, y] = pct(POS[nombre]);
     const visible = nombreVisible(nombre);
-    const estrella = document.createElement("button");
-    estrella.type = "button";
+    // Un enlace a su página (el clic lo lleva crearOverlay: en el lienzo, o
+    // elegir y unir al editar); sin arrastre del navegador, que la mueve el nuestro.
+    const estrella = document.createElement("a");
+    estrella.href = hrefDe(nombre);
+    estrella.draggable = false;
     const medida = [visible.length * letra * 0.62 + 8, letra * 1.5];
     estrella.className = `estrella ${ladoEtiqueta(nombre, enPantalla(nombre), medida, casilla, puestas, puntos)}`;
     estrella.classList.toggle("activa", nombre === actual);
@@ -278,7 +281,8 @@ function empezarArrastre(e) {
 export function crearOverlay() {
   overlayEl = document.createElement("div");
   overlayEl.classList.add("minimap-overlay");
-  cieloEl = document.createElement("div");
+  // El mapa es navegación: un <nav> con un enlace por página (las líneas, un <svg>).
+  cieloEl = document.createElement("nav");
   cieloEl.classList.add("constelacion");
   ayudaEl = document.createElement("p");
   ayudaEl.classList.add("constelacion-ayuda");
@@ -288,7 +292,8 @@ export function crearOverlay() {
   overlayEl.addEventListener("click", (e) => {
     if (saltarClic) return;
     const estrella = e.target.closest(".estrella");
-    if (estrella) alPulsarEstrella(estrella.dataset.nombre);
+    if (estrella && !editando && (e.metaKey || e.ctrlKey || e.shiftKey)) return;   // en otra pestaña, como cualquier enlace
+    if (estrella) { e.preventDefault(); alPulsarEstrella(estrella.dataset.nombre); }
     else if (editando) { elegida = null; pintarConstelacion(); }
     else cerrarMinimapExpandido();
   });

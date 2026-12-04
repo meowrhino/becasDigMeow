@@ -15,7 +15,7 @@
 /** Un número al azar entre `a` y `b`. */
 export const azar = (a, b) => a + Math.random() * (b - a);
 
-const TEXTO = ":is(.celda.activa .scroll-content, .proy-ficha) :is(p, h1, h2, h3, li, td, a, button, .metodologia-num)";   // el contenido de una página del lienzo o de una ficha: párrafos, títulos, enlaces sueltos (el correo, las redes, las filas de una lista), botones (las cabeceras de una lista, las casillas del buscaminas) y los números de la metodología
+const TEXTO = ":is(.celda.activa .scroll-content, .proy-ficha) :is(p, h1, h2, h3, li, td, a, button)";   // el contenido de una página del lienzo o de una ficha: párrafos, títulos, enlaces sueltos (el correo, las redes, las filas de una lista), botones (las cabeceras de una lista, las casillas del buscaminas)
 const EN_PORTADA = "body:has(.celda.welcome.activa) >";   // lo que cuelga del body y solo se ve en la portada (en las demás sigue ahí, invisible)
 const BARRAS = `.header-topright .menu-btn, .controles summary, ${EN_PORTADA} .contacto-portada .menu-btn`;   // el menú, los controles y el contacto
 /**

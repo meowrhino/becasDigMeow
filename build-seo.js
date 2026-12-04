@@ -598,9 +598,9 @@ ${scriptTemaHTML()}
 </head>
 <body class="easy-mode">
   <div class="fondo" aria-hidden="true"></div>
-  <div class="header-topright">
+  <nav class="header-topright">
     ${barraHTML(data, idioma)}
-  </div>
+  </nav>
   <main id="easy" role="main">
 ${cuerpo}
   </main>
@@ -621,7 +621,7 @@ function barraHTML(data, idioma) {
   const tabla = RUTA_CELDAS[idioma.code];
   const paginas = BARRA.map(({ nombre, texto }) =>
     `<a class="menu-btn barra-pagina" href="${esc(tabla[nombre])}">${esc(texto || pick(zonas[nombre], idioma.code) || nombre)}</a>`).join("");
-  return `<nav class="menu-vecinos">${paginas}</nav>
+  return `<div class="menu-vecinos">${paginas}</div>
     <a class="menu-btn" href="${esc(tabla.welcome)}#menu">${etiquetaMenu(idioma.code)}</a>`;
 }
 

@@ -349,7 +349,7 @@ export function renderBuscaminas() {
   el.innerHTML = `
     <h2 class="celda-h">${t(lang).titulo}</h2>
     <div class="bm-juego">
-      <div class="bm-tablero" role="grid"></div>
+      <div class="bm-tablero"></div>
       <div class="bm-pie">
         <p class="bm-ayuda"></p>
         <div class="bm-modos">
@@ -368,8 +368,8 @@ export function renderBuscaminas() {
   // Los controles, a sus bordes.
   bordeCelda(el, "top").insertAdjacentHTML("beforeend", `
     <div class="bm-marcador">
-      <span class="bm-dato"><i class="bm-dato-label"></i> <b class="bm-minas">0</b></span>
-      <span class="bm-dato"><i class="bm-dato-label"></i> <b class="bm-tiempo">0</b></span>
+      <p class="bm-dato"><span class="bm-dato-label"></span> <output class="bm-minas">0</output></p>
+      <p class="bm-dato"><span class="bm-dato-label"></span> <output class="bm-tiempo">0</output></p>
     </div>`);
 
   bordeCelda(el, "bottom").insertAdjacentHTML("beforeend", `

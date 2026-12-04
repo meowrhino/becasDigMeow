@@ -489,8 +489,8 @@ address { font-style: normal; }
   display: flex;
   gap: 1.4em;
 }
-.bm-dato i { font-style: normal; }
-.bm-dato b { color: var(--text); font-weight: 400; }
+.bm-dato { margin: 0; }
+.bm-dato output { color: var(--text); }
 
 /* Los tres niveles, en el borde de abajo. */
 .bm-niveles {
@@ -1447,7 +1447,7 @@ html.js #seo-prerender {
   --fusion: #3d9dff;
   --fondo-trama: none;
 }
-[data-tinte="contraste"] a:not(.menu-btn, .control-btn),
+[data-tinte="contraste"] a:not(.menu-btn, .control-btn, .estrella),
 [data-tinte="contraste"] .header-topright .menu-btn { color: #3d9dff; text-decoration: underline; text-underline-offset: 0.2em; }
 [data-tinte="contraste"] .menu-vecinos [aria-current] { color: #00ffff; }
 [data-tinte="contraste"] .desplegable > summary,
@@ -1518,7 +1518,6 @@ html.js #seo-prerender {
 [data-tinte="html"] main .con-caja:is(section, address, nav, header, footer, ol, li) { padding: 1.5rem 0.7rem; }
 [data-tinte="html"] main .con-caja + .con-caja:not(tr) { margin-top: 1.2rem; }
 [data-tinte="html"] main .scroll-content.con-caja { padding-inline: 0.7rem; }
-[data-tinte="html"] :is(table, tr).con-caja { outline-offset: 0.35rem; }
 /* La etiqueta va al final de su caja: lo que era su último hijo ya no lo es, y
    las reglas de «el último párrafo» se repiten aquí para el penúltimo. */
 [data-tinte="html"] .footer-seccion > p:has(+ .etq:last-child) { margin-bottom: 0; color: var(--text-muted); font-size: 0.88em; }
@@ -1530,7 +1529,6 @@ html.js #seo-prerender {
 [data-tinte="html"] main .con-caja:is(section, address, nav, header, footer, ol, li) > .etq-rel:first-child,
 [data-tinte="html"] main nav.con-caja > .etq-rel { margin-top: 0; }   /* ya está el padding; y en fila, todas a la misma altura */
 [data-tinte="html"] .etq-borde { position: absolute; inset: 0; }
-[data-tinte="html"] :is(table, tr) > .etq-borde { inset: -0.35rem; }
 [data-tinte="html"] .etq-borde::before,
 [data-tinte="html"] .etq-borde::after { position: absolute; padding: 0 0.3em; line-height: 1; background: var(--bg); }
 [data-tinte="html"] .etq-borde::before { left: 0.6em; top: -0.5em; }
@@ -1545,7 +1543,36 @@ html.js #seo-prerender {
 [data-tinte="html"] body > .welcome-content > .con-etq { outline-offset: -1px; }
 [data-tinte="html"] body > .welcome-content .etq-caja::before,
 [data-tinte="html"] body > .welcome-content .etq-caja::after { top: 50%; bottom: auto; translate: 0 -50%; padding-inline: 0.3em; background: var(--bg); }
-[data-tinte="html"] .controles { column-gap: 1.8rem; }   /* las etiquetas son más anchas que «zoom»: si no, se pisaban */
+[data-tinte="html"] .controles { column-gap: 1.8rem; row-gap: 2.4rem; }   /* en el móvil no caben en una fila: sitio entre las dos para las etiquetas */
+/* La barra es un <nav>: sitio dentro para su etiqueta y, entre página y
+   página, para las de cierre (</a> se montaba con </button>). */
+[data-tinte="html"] .header-topright.con-caja { padding: 1.5rem 0.7rem; column-gap: 1.4rem; translate: 0.7rem -0.6rem; }
+/* El <main> ocupa la pantalla: su borde y sus etiquetas, un poco hacia dentro. */
+[data-tinte="html"] main.con-caja { outline-offset: -0.5rem; }
+[data-tinte="html"] main > .etq-borde { inset: 0.5rem; }
+/* El <article> de una ficha empieza donde el <main>: el suyo, más adentro aún. */
+[data-tinte="html"] article.proy.con-caja { outline-offset: -1.2rem; }
+[data-tinte="html"] article.proy > .etq-borde { inset: 1.2rem; }
+/* Tablas: la tabla por fuera, sus grupos en el borde y las filas por dentro,
+   que si no los tres bordes (y sus etiquetas) caían en la misma línea. */
+[data-tinte="html"] table.con-caja { outline-offset: 0.7rem; }
+[data-tinte="html"] table > .etq-borde { inset: -0.7rem; }
+[data-tinte="html"] :is(thead, tbody).con-caja { outline-offset: 0; padding: 0.9rem 0.5rem; }
+[data-tinte="html"] tr.con-caja { outline-offset: 0; padding: 1.1rem 0.5rem; }
+[data-tinte="html"] tr > .etq-borde { inset: 0; }
+[data-tinte="html"] main .plista :is(th, td).con-etq { margin-top: 0; width: auto; }
+/* El tablero del buscaminas se desplaza si no cabe, y eso recortaba sus
+   etiquetas: en este modo no se desplaza. */
+[data-tinte="html"] .bm-tablero.con-etq { overflow: visible; }
+[data-tinte="html"] .bm-niveles { gap: 2em; }   /* <button><button> se montaban */
+/* En el móvil los niveles van abajo a la izquierda, junto a los controles: con
+   las etiquetas no caben en la misma línea y suben una. */
+@media (max-width: 768px) { [data-tinte="html"] .celda.buscaminas > .nav-slot.bottom { bottom: calc(3dvh + 4rem); } }
+/* El número de un paso de la metodología (lo pone el <ol>) va encima del <h3>: sitio para su etiqueta. */
+[data-tinte="html"] main .metodologia-paso.con-caja > .metodologia-titular.etq-rel:first-child { margin-top: 1rem; }
+/* Las líneas del mapa: un <svg>, que cubre todo el <nav>; su borde, un poco dentro para que no se monten. */
+[data-tinte="html"] svg.con-caja { outline-offset: -1.2rem; }
+[data-tinte="html"] svg.con-caja + .etq-borde { inset: 1.2rem; }   /* las etiquetas son más anchas que «zoom»: si no, se pisaban */
 /* Lo que sale al abrir un control: sin el bocadillo negro, como el contenido
    de un <details> sin estilo, y con hueco para las etiquetas de cada opción
    (más anchas que «−» o «es») y para las de los <summary> de debajo. */
@@ -1664,11 +1691,11 @@ html.js #seo-prerender {
   --overlay-bg: rgba(192, 192, 192, 0.97);
   --fusion: #0000ff;
 }
-[data-tinte="noventa"] a:not(.menu-btn, .control-btn),
+[data-tinte="noventa"] a:not(.menu-btn, .control-btn, .estrella),
 [data-tinte="noventa"] .desplegable > summary,
 [data-tinte="noventa"] .control-btn,
 [data-tinte="noventa"] body > .welcome-content .welcome-title { color: #0000ff; }
-[data-tinte="noventa"] a:not(.menu-btn, .control-btn):nth-of-type(4n + 2),
+[data-tinte="noventa"] a:not(.menu-btn, .control-btn, .estrella):nth-of-type(4n + 2),
 [data-tinte="noventa"] .menu-vecinos .menu-btn:nth-child(3n),
 [data-tinte="noventa"] .controles > :nth-last-child(2) > summary,
 [data-tinte="noventa"] body > .welcome-content .welcome-title .marquee-pista > span:nth-child(2n) { color: #008000; }
@@ -1958,7 +1985,7 @@ html.js #seo-prerender {
    38rem eran más de 90). En em y no en rem: la columna crece con la letra. */
 .about-content > *, .about-seccion > *, .metodologia-paso > *, .metodologia-importante > *, .footer-seccion > * { grid-column: 1; max-width: var(--columna); }
 .about-content > .about-texto { grid-column: 1 / -1; max-width: none; }
-.about-pregunta, .about-seccion-titular, .metodologia-num, .metodologia-titular,
+.about-pregunta, .about-seccion-titular, .metodologia-paso::before, .metodologia-titular,
 .metodologia-importante-titular, .footer-apartado-titular {
   grid-column: 1;
   margin: 0;
@@ -1970,7 +1997,10 @@ html.js #seo-prerender {
   text-transform: none;
   color: var(--text);
 }
-.metodologia-num { color: var(--text-muted); }
+/* El número de cada paso lo pone la lista (es un <ol>), no un <span> más. */
+.metodologia-pasos { counter-reset: paso; }
+.metodologia-paso { counter-increment: paso; }
+.metodologia-paso::before { content: counter(paso, decimal-leading-zero); color: var(--text-muted); }
 /* Los títulos, grandes: salen del margen izquierdo e invaden la columna del
    texto, que empieza debajo. Dos tamaños: el de la página y el de cada
    apartado. */
@@ -1991,10 +2021,10 @@ html.js #seo-prerender {
 /* Un solo ritmo en las cinco páginas: mismo interlineado y mismo aire entre
    párrafos (había 0.6em en las entradas y 1.4em en los apartados). */
 .about-content, .metodologia-content, .footer-content { line-height: 1.6; }
-.about-entrada p, .about-texto p, .metodologia-content p:not(.metodologia-titular), .footer-content p { margin: 0 0 0.8em; }
+.about-entrada p, .about-texto p, .metodologia-content p, .footer-content p { margin: 0 0 0.8em; }
 .about-entrada p:last-child, .about-seccion p:last-child, .metodologia-paso p:last-child { margin-bottom: 0; }
 /* con `p` delante, para ganar también a la de móvil (más abajo, 0.6rem) */
-.metodologia-content p.metodologia-titular { margin-bottom: 0.7rem; }
+.metodologia-content .metodologia-titular { margin-bottom: 0.7rem; }
 .about-enlaces, .about-contacto { margin-top: 2.4rem; }
 /* Cada apartado se separa del anterior solo con aire, sin línea (manu, 21 nov 2026). */
 .about-seccion, .about-seccion:first-child, .metodologia-paso, .metodologia-importante, .footer-apartado-titular {
@@ -2033,7 +2063,7 @@ html.js #seo-prerender {
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent var(--funde), transparent calc(100% - var(--funde)), #000);
   mask-image: linear-gradient(to bottom, #000, transparent var(--funde), transparent calc(100% - var(--funde)), #000);
 }
-.about-entrada, .about-seccion p, .metodologia-content p:not(.metodologia-titular), .footer-content p { font-family: var(--font-text); }
+.about-entrada, .about-seccion p, .metodologia-content p, .footer-content p { font-family: var(--font-text); }
 /* Entrada y apartados, la misma letra y el mismo gris: es una sola columna. */
 .about-entrada, .about-texto p { font-size: 1em; color: var(--text-content); }
 .about-enlaces { justify-content: flex-start; }

@@ -37,6 +37,9 @@ let rutaDe = null;
 // vengas del idioma que vengas, y de hecho es la URL la que decide el idioma.
 let celdaDeRutaFn = null;
 
+/** La URL de una celda, para un enlace: su ruta o, sin rutas (el archive), su hash. */
+export const hrefDe = (nombre) => rutaDe?.(nombre) ?? `#${String(nombre).toLowerCase()}`;
+
 // Traductor del TEXTO VISIBLE de las celdas (la barra y los nombres del mapa).
 // Por defecto es la identidad: se muestra el propio identificador de la celda.
 // Los identificadores internos (NOMBRES_CELDAS: ruta, alias, clase css, dataset)

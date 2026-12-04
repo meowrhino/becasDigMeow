@@ -8,7 +8,7 @@
 
 import { aplicarModo, nombreModo } from "./theme.js";
 import { ZOOMS, pasoZoom, modoActual, modosVisibles, fundirModo, etiquetaModo, etiquetaIdioma, textosZoom, rotular, cerrarAlClicarFuera } from "./controles.js";
-import { getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible } from "./navigation.js";
+import { getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible, hrefDe } from "./navigation.js";
 import { mapaAbierto, textos, controlesDelMapa, conectadas, abrirMinimapExpandido, cerrarMinimapExpandido } from "./mapa.js";
 
 let vecinosEl = null;
@@ -90,14 +90,22 @@ function botonControl(texto, alPulsar) {
   controlesEl.appendChild(boton);
 }
 
-/** Un botón de la barra. `grupo` separa los controles de las páginas. */
-function botonBarra(texto, grupo, alPulsar) {
-  const boton = document.createElement("button");
-  boton.classList.add("menu-btn", `barra-${grupo}`);
-  boton.textContent = texto;
-  boton.addEventListener("click", alPulsar);
-  vecinosEl.appendChild(boton);
-  return boton;
+/**
+ * Una página de la barra: un enlace de verdad a su URL (se abre en otra
+ * pestaña, un buscador lo sigue); el clic normal se queda en el lienzo.
+ */
+function enlaceBarra(texto, href, alPulsar) {
+  const enlace = document.createElement("a");
+  enlace.classList.add("menu-btn", "barra-pagina");
+  enlace.href = href;
+  enlace.textContent = texto;
+  enlace.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    alPulsar();
+  });
+  vecinosEl.appendChild(enlace);
+  return enlace;
 }
 
 /** Los de la celda: vista(lista) en el portfolio. */
@@ -158,11 +166,11 @@ function desplegableIdioma() {
 /** Las páginas de la barra: las fijas, o las unidas a esta. */
 function pintarPaginas() {
   (BARRA_FIJA || conectadas()).forEach(({ nombre, texto }) => {
-    const boton = botonBarra(texto || nombreVisible(nombre), "pagina", () => {
+    const enlace = enlaceBarra(texto || nombreVisible(nombre), hrefDe(nombre), () => {
       irACeldaLlamada(nombre);
       actualizarVista();
     });
-    if (BARRA_FIJA && nombre === getNombrePagina()) boton.setAttribute("aria-current", "page");
+    if (BARRA_FIJA && nombre === getNombrePagina()) enlace.setAttribute("aria-current", "page");
   });
 }
 
@@ -188,11 +196,12 @@ export function pintarVecinosHeader() {
 }
 
 export function crearHeader() {
-  const headerEl = document.createElement("div");
+  // En la esquina, las páginas unidas a esta y «menú», que abre y cierra el
+  // mapa: todo es navegar, así que la esquina entera es el <nav>.
+  const headerEl = document.createElement("nav");
   headerEl.classList.add("header-topright");
 
-  // En la esquina, las páginas unidas a esta y «menú», que abre y cierra el mapa.
-  vecinosEl = document.createElement("nav");
+  vecinosEl = document.createElement("div");
   vecinosEl.classList.add("menu-vecinos");
   headerEl.appendChild(vecinosEl);
   menuBtn = document.createElement("button");
