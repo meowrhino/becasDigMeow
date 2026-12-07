@@ -2346,6 +2346,15 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
 .portfolio-grid { gap: 3.5rem 2rem; }
 @media (min-width: 720px)  { .pgrid-item { flex-basis: calc((100% - 2rem) / 2); max-width: calc((100% - 2rem) / 2); } }
 @media (min-width: 1700px) { .pgrid-item { flex-basis: calc((100% - 4rem) / 3); max-width: calc((100% - 4rem) / 3); } }
+/* La del portfolio, en ordenador: más columnas y más aire a los lados (manu,
+   7 dic 2026; a dos columnas de borde a borde cabían dos webs y media). La de
+   «otros proyectos» de las fichas sigue con lo de arriba. */
+#portfolio-grid { --cols: 2; }
+@media (min-width: 1000px) {
+  #portfolio-grid { --cols: 3; gap: 3rem 1.5rem; padding-inline: calc(9dvw - var(--margen)); }
+  #portfolio-grid .pgrid-item { flex-basis: calc((100% - (var(--cols) - 1) * 1.5rem) / var(--cols)); max-width: calc((100% - (var(--cols) - 1) * 1.5rem) / var(--cols)); }
+}
+@media (min-width: 1700px) { #portfolio-grid { --cols: 4; } }
 
 /* --- Entrada: al cargar, las cosas llegan de una en una y sin prisa. Primero
    el fondo; después el nombre, la ventana (o el contenido de
