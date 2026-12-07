@@ -2326,6 +2326,8 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
   color: color-mix(in srgb, var(--text) 5%, transparent);
 }
 [data-tinte="html"] .fondo::after { content: none; }
+/* En la portada, arriba a la izquierda: abajo la taparían el nombre y la fila de webs. */
+body:has(.celda.welcome.activa) .fondo::after { top: 3dvh; left: var(--margen); translate: none; }
 /* Donde el título dice lo mismo que la palabra, sobra a la vista (sigue para
    lectores de pantalla y buscadores). En html no hay palabra. */
 :root:not([data-tinte="html"]) .es-palabra {
