@@ -75,7 +75,7 @@ export function renderTools(data) {
   el.innerHTML = `
     <div class="scroll-wrapper tools-scroll-wrapper">
       <article class="scroll-content tools-content">
-        ${celdaHeadingHTML(data, "links", currentLang, "about-pregunta")}
+        ${celdaHeadingHTML(data, "links", currentLang, "about-pregunta es-palabra")}
         <table class="plista plista-links"></table>
         <img class="plista-captura" alt="" decoding="async">
       </article>
@@ -218,7 +218,7 @@ export function renderMetodologia(data) {
 
   // El nombre de la página, grande, como el título del about (manu, 21 nov 2026).
   montarCeldaTexto(el, "metodologia",
-    `<h2 class="about-pregunta">${escapeHTML(tituloCelda(data, "metodología", currentLang))}</h2>` + lista + importante + llamadaDe(data, currentLang));
+    `<h2 class="about-pregunta es-palabra">${escapeHTML(tituloCelda(data, "metodología", currentLang))}</h2>` + lista + importante + llamadaDe(data, currentLang));
 }
 
 // --- Footer ---
@@ -276,7 +276,7 @@ export function renderCondiciones(data) {
   };
   // El título va dentro del texto (el about-pregunta), así que sin el h2 oculto: se leería dos veces.
   montarCeldaTexto(el, "footer",
-    `<h2 class="about-pregunta">${escapeHTML(tituloCelda(data, "condiciones", currentLang))}</h2>` +
+    `<h2 class="about-pregunta es-palabra">${escapeHTML(tituloCelda(data, "condiciones", currentLang))}</h2>` +
     ((data.footer[currentLang] || data.footer.es)?.secciones || []).map(buildSeccion).join(""));
 }
 

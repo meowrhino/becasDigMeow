@@ -225,3 +225,15 @@ function ponerFondo() {
   fondo.setAttribute("aria-hidden", "true");
   document.body.prepend(fondo);
 }
+
+/**
+ * El nombre de la sección, en grande y muy tenue, al fondo (como en la v2;
+ * manu, 7 dic 2026). Sin texto, se quita. El dibujo, en style.css (`.fondo::after`);
+ * `--letras` es para que una palabra larga quepa entera.
+ */
+export function palabraDeFondo(texto = "") {
+  const fondo = document.querySelector(".fondo");
+  if (!fondo) return;
+  fondo.dataset.palabra = texto;
+  fondo.style.setProperty("--letras", texto.length || 1);
+}

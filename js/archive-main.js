@@ -11,7 +11,7 @@ import {
   leerHash,
   actualizarVista,
 } from "./navigation.js";
-import { crearHeader } from "./barra.js";
+import { crearHeader, palabraDeFondo } from "./barra.js";
 import { crearOverlay } from "./mapa.js";
 import { renderSeccion, SECCIONES } from "./archive-pages.js";
 import { fetchJson, errorDeCarga } from "./utils.js";
@@ -76,6 +76,7 @@ configurarNavegacion({
 
 crearCeldas();
 crearHeader();
+palabraDeFondo("archive");
 // «studio», la vuelta a la web, va en la barra de arriba, entre las páginas
 // vecinas y «menú». Fuera de .menu-vecinos: esa la rehace barra.js cada
 // vez que cambias de celda.

@@ -2304,6 +2304,43 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
     radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px) 0 0 / 10px 10px;
 }
 
+/* El nombre de la sección, en grande y muy tenue, abajo (como en la v2; manu,
+   7 dic 2026). Lo pone palabraDeFondo (js/barra.js) o build-seo.js en las
+   fichas. `--letras` encoge las palabras largas para que quepan enteras
+   (cada letra de Inknut ocupa unos 0,6 em). En html no: no tendría etiqueta. */
+.fondo::after {
+  content: attr(data-palabra);
+  position: absolute;
+  top: 80%;
+  left: 50%;
+  translate: -50% -50%;
+  font-family: var(--font-serif);
+  font-size: min(16rem, 18dvw, 150dvw / var(--letras, 9));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--text) 5%, transparent);
+}
+[data-tinte="html"] .fondo::after { content: none; }
+/* Donde el título dice lo mismo que la palabra, sobra a la vista (sigue para
+   lectores de pantalla y buscadores). En html no hay palabra. */
+:root:not([data-tinte="html"]) .es-palabra {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+/* En teléfono, en vertical por el borde izquierdo y de arriba abajo, como se
+   baja por la página: a la derecha ya están «menú», los controles y la barra
+   de scroll (manu, 7 dic 2026). El tamaño sale del alto, para que quepa. */
+@media (max-width: 600px) {
+  .fondo::after {
+    writing-mode: vertical-rl;
+    top: 13dvh;
+    left: 0;
+    translate: none;
+    font-size: min(8rem, 125dvh / var(--letras, 9));
+  }
+}
+
 /* --- Rejilla del portfolio: piezas más grandes --- */
 .portfolio-grid { gap: 3.5rem 2rem; }
 @media (min-width: 720px)  { .pgrid-item { flex-basis: calc((100% - 2rem) / 2); max-width: calc((100% - 2rem) / 2); } }

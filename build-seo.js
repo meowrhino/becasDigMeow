@@ -562,7 +562,7 @@ function scriptLdHTML(schema) {
  * idioma, y la trama de puntos de fondo. Los modos los mueve js/ficha.js.
  */
 function paginaLinealHTML({ data, title, description, url, imagen, jsonLd, cuerpo, idioma, hreflang,
-                           ogType = "article", idiomas = [], noindex = false, zoom = true }) {
+                           ogType = "article", idiomas = [], noindex = false, zoom = true, palabra = "" }) {
   return `<!DOCTYPE html>
 <html lang="${idioma.htmlLang}" class="easy">
 <head>
@@ -597,7 +597,7 @@ ${jsonLd}
 ${scriptTemaHTML()}
 </head>
 <body class="easy-mode">
-  <div class="fondo" aria-hidden="true"></div>
+  <div class="fondo" aria-hidden="true"${palabra ? ` data-palabra="${esc(palabra)}" style="--letras: ${palabra.length}"` : ""}></div>
   <nav class="header-topright">
     ${barraHTML(data, idioma)}
   </nav>
@@ -697,7 +697,7 @@ function paginaProyecto(data, { proyecto, seo }, idioma, vecinos = {}) {
     siguiente: vecino(vecinos.siguiente),
   };
   return paginaLinealHTML({
-    data, idioma,
+    data, idioma, palabra: "portfolio",
     title: exigir(seo, "title", idioma.code, donde),
     description: exigir(seo, "description", idioma.code, donde),
     url: `${SITE}${rutaFichaEn(seo.slug)(idioma)}`,

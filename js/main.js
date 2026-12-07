@@ -13,7 +13,7 @@ import {
   setTraductorNombres,
   getNombrePagina,
 } from "./navigation.js";
-import { crearHeader } from "./barra.js";
+import { crearHeader, palabraDeFondo } from "./barra.js";
 import { crearOverlay, abrirMinimapExpandido } from "./mapa.js";
 import { BARRA } from "./controles.js";
 import {
@@ -81,6 +81,7 @@ function sincronizarCabecera() {
   // En la pestaña, tras el primer gesto, el nombre de la celda como en el menú (js/titulo-corto.js).
   const nombre = tituloCelda(data, celda, currentLang);
   if (titulo) ponerTitulo(titulo, celda === "welcome" ? "meowrhino studio" : `${nombre} · meowrhino`);
+  palabraDeFondo(celda === "welcome" ? "" : nombre);   // la portada ya lleva el nombre en grande
   const meta = document.querySelector('meta[name="description"]');
   if (meta && descripcion) meta.setAttribute("content", descripcion);
 }
