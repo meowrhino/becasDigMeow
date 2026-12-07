@@ -1694,6 +1694,10 @@ html.js #seo-prerender {
   --border-hover: rgba(0, 0, 0, 0.6);
   --overlay-bg: rgba(192, 192, 192, 0.97);
   --fusion: #0000ff;
+  /* Los puntos de claro (al 9 %) sobre este gris casi no se veían y el fondo parecía liso. */
+  --fondo-trama:
+    radial-gradient(ellipse at center, var(--bg), transparent),
+    radial-gradient(color-mix(in srgb, var(--text) 24%, transparent) 1px, transparent 1px) 0 0 / 10px 10px;
 }
 [data-tinte="noventa"] a:not(.menu-btn, .control-btn, .estrella),
 [data-tinte="noventa"] .desplegable > summary,
