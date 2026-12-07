@@ -2328,17 +2328,18 @@ tbody .plista-fila::before { counter-increment: fila; content: counter(fila, dec
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-/* En teléfono, en vertical por el borde izquierdo y de arriba abajo, como se
-   baja por la página: a la derecha ya están «menú», los controles y la barra
-   de scroll (manu, 7 dic 2026). El tamaño sale del alto, para que quepa. */
+/* En teléfono, arriba, en el hueco a la izquierda de «menú»: es el único
+   sitio sin texto encima (manu, 7 dic 2026; en vertical por un borde no
+   convenció). Los 7rem son el sitio de «menú»; 0.59, el ancho de una letra. */
 @media (max-width: 600px) {
   .fondo::after {
-    writing-mode: vertical-rl;
-    top: 13dvh;
-    left: 0;
+    top: 3.2dvh;
+    left: var(--margen);
     translate: none;
-    font-size: min(8rem, 125dvh / var(--letras, 9));
+    font-size: min(4rem, (100dvw - 7rem) / var(--letras, 9) / 0.59);
   }
+  /* En el buscaminas ese hueco es del marcador (minas y tiempo). */
+  body:has(.celda.buscaminas.activa) .fondo::after { content: none; }
 }
 
 /* --- Rejilla del portfolio: piezas más grandes --- */
