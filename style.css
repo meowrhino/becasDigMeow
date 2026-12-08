@@ -2038,7 +2038,9 @@ html.js #seo-prerender {
 .metodologia-paso.paso-reunion::before { content: "○"; }
 .metodologia-paso.paso-pago::before { content: "€"; }
 .metodologia-paso.paso-entrega::before { content: "◆"; }
-.metodologia-paso[data-marca]::before { content: attr(data-marca); }   /* con emoji, el punto es el emoji */
+/* con emoji, el punto es el emoji, algo más grande que la letra (manu, 8 dic 2026);
+   line-height 1 para que no le dé más alto a la fila del titular */
+.metodologia-paso[data-marca]::before { content: attr(data-marca); font-size: 1.4em; line-height: 1; }
 /* la raya: desde debajo del titular hasta casi el signo siguiente (las 20
    filas de más no existen: miden cero y solo sirven para llegar al final) */
 .metodologia-paso::after {
@@ -2056,7 +2058,7 @@ html.js #seo-prerender {
 .metodologia-pasos + .metodologia-enlace { margin-top: 3rem; justify-self: start; }
 /* En teléfono no cabe la columna de las fechas: el cuándo sube encima del titular. */
 @media (max-width: 768px) {
-  .metodologia-pasos > .metodologia-paso { grid-template-columns: 1.4em minmax(0, 1fr); column-gap: 0.5em; }
+  .metodologia-pasos > .metodologia-paso { grid-template-columns: 1.7em minmax(0, 1fr); column-gap: 0.5em; }
   .metodologia-pasos > .metodologia-paso > * { grid-column: 2; }
   .metodologia-paso::before { grid-column: 1; }
   .metodologia-paso::after { grid-column: 1; }
