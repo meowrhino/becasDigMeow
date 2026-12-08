@@ -195,30 +195,27 @@ export function renderMetodologia(data) {
   const el = document.querySelector(".celda.metodologia");
   if (!el || !data?.metodologia) return;
 
-  // Cada paso es un titular con lo que pasa y debajo el detalle. Antes era un
-  // párrafo por paso, y los seis se leían como un muro: lo importante de cada
-  // uno quedaba enterrado en mitad de la frase.
+  // Una línea del tiempo: cada momento lleva cuándo pasa, qué pasa y, debajo,
+  // el detalle. Antes eran cinco pasos y una caja aparte con los plazos y el
+  // dinero, y para saber cuándo se paga había que juntar las dos de cabeza
+  // (manu, 8 dic 2026). El punto de cada momento es su emoji, el último de la
+  // lista (los otros dos son el gato y el rinoceronte); sin emoji, el CSS pone
+  // un signo según el `tipo`.
+  // El titular va primero: el modo html le cuelga la etiqueta al primer hijo.
   const d = data.metodologia[currentLang] || data.metodologia.es;
+  const resumen = d?.resumen ? `<p class="metodologia-resumen">${escapeHTML(d.resumen)}</p>` : "";
   const lista = `<ol class="metodologia-pasos" role="list">${(d?.pasos || []).map(paso => `
-      <li class="metodologia-paso"${emojiHTML(paso.emoji)}>
+      <li class="metodologia-paso paso-${escapeHTML(paso.tipo)}"${emojiHTML(paso.emoji)}${paso.emoji?.length ? ` data-marca="${escapeHTML(paso.emoji.at(-1))}"` : ""}>
         <h3 class="metodologia-titular">${escapeHTML(paso.titular)}</h3>
+        <span class="paso-cuando">${escapeHTML(paso.cuando)}</span>
+        ${paso.bajada ? `<span class="paso-bajada">${escapeHTML(paso.bajada)}</span>` : ""}
         ${(paso.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
       </li>`).join("")}</ol>`;
-
-  // Los plazos, el dinero y lo que pasa si algo se para. Iba repartido entre
-  // los pasos y convertía el segundo en una advertencia; aquí abajo es lo que
-  // es: la información que necesitas para decidir, junta y sin tono de aviso.
-  const imp = d?.importante;
-  const importante = imp ? `
-      <section class="metodologia-importante"${emojiHTML(imp.emoji)}>
-        <h3 class="metodologia-importante-titular">${escapeHTML(imp.titular)}</h3>
-        ${(imp.parrafos || []).map(t => `<p>${escapeHTML(t)}</p>`).join("")}
-        ${imp.enlace ? `<a class="metodologia-enlace" href="${escapeHTML(rutaCelda("condiciones", currentLang))}">${escapeHTML(imp.enlace)}</a>` : ""}
-      </section>` : "";
+  const enlace = d?.enlace ? `<a class="metodologia-enlace" href="${escapeHTML(rutaCelda("condiciones", currentLang))}">${escapeHTML(d.enlace)}</a>` : "";
 
   // El nombre de la página, grande, como el título del about (manu, 21 nov 2026).
   montarCeldaTexto(el, "metodologia",
-    `<h2 class="about-pregunta es-palabra">${escapeHTML(tituloCelda(data, "metodología", currentLang))}</h2>` + lista + importante + llamadaDe(data, currentLang));
+    `<h2 class="about-pregunta es-palabra">${escapeHTML(tituloCelda(data, "metodología", currentLang))}</h2>` + resumen + lista + enlace + llamadaDe(data, currentLang));
 }
 
 // --- Footer ---

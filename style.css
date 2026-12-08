@@ -973,8 +973,7 @@ html.easy, html.easy body {
   font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--text-muted); font-weight: 400; margin: 2.6rem 0 1.2rem;
 }
-.easy-importante { margin-top: 3rem; padding-top: 2rem; max-width: 46rem; }
-.easy-importante .easy-h3 { margin-top: 0; }
+.easy-step-cuando { color: var(--text-muted); }
 
 /* ============================================
    PORTFOLIO — Skeleton + blur-up (preloader)
@@ -1456,7 +1455,7 @@ html.js #seo-prerender {
 [data-tinte="contraste"] .menu-vecinos [aria-current] { color: #00ffff; }
 [data-tinte="contraste"] .desplegable > summary,
 [data-tinte="contraste"] .control-btn { color: #ffff00; text-decoration: underline; text-underline-offset: 0.25em; }
-[data-tinte="contraste"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular),
+[data-tinte="contraste"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .footer-apartado-titular),
 [data-tinte="contraste"] body > .welcome-content .welcome-title { color: #40c090; text-decoration: none; }
 [data-tinte="contraste"] body > .welcome-content .welcome-tagline { color: #ffffff; text-decoration: none; }
 
@@ -1481,7 +1480,7 @@ html.js #seo-prerender {
 [data-tinte="html"] .desplegable > summary,
 [data-tinte="html"] .control-btn { color: #0000ee; text-decoration: underline; }
 [data-tinte="html"] .menu-vecinos [aria-current] { color: #551a8b; }
-[data-tinte="html"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular) { font-weight: 700; }
+[data-tinte="html"] :is(h1, h2, h3, .about-pregunta, .about-seccion-titular, .metodologia-titular, .footer-apartado-titular) { font-weight: 700; }
 [data-tinte="html"] body > .welcome-content :is(.welcome-title, .welcome-tagline) { color: #000000; text-decoration: none; }
 [data-tinte="html"] body > .welcome-content .welcome-title { font-weight: 700; }
 /* Lo suyo: cada cosa con la etiqueta de HTML que es de verdad (js/modos/html.js,
@@ -1963,7 +1962,7 @@ html.js #seo-prerender {
 .about-content, .metodologia-content, .footer-content { padding-top: 18dvh; padding-bottom: 24dvh; }
 /* Links, portfolio y archive: el título a la misma altura que en las páginas de texto. */
 .tools-scroll-wrapper > .scroll-content { padding-top: 18dvh; padding-bottom: 24dvh; }
-.about-content, .about-seccion, .metodologia-paso, .metodologia-importante, .footer-seccion {
+.about-content, .about-seccion, .metodologia-paso, .footer-seccion {
   display: grid;
   /* Una sola columna en todas las páginas: hubo una segunda para el texto, con
      el contacto del about en la de la izquierda, y se leía sangrado (manu,
@@ -1976,10 +1975,10 @@ html.js #seo-prerender {
 }
 /* El texto, a 33em: unas 70 letras por línea a cualquier tamaño de letra (a
    38rem eran más de 90). En em y no en rem: la columna crece con la letra. */
-.about-content > *, .about-seccion > *, .metodologia-paso > *, .metodologia-importante > *, .footer-seccion > * { grid-column: 1; max-width: var(--columna); }
+.about-content > *, .about-seccion > *, .metodologia-paso > *, .footer-seccion > * { grid-column: 1; max-width: var(--columna); }
 .about-content > .about-texto { grid-column: 1 / -1; max-width: none; }
 .about-pregunta, .about-seccion-titular, .metodologia-paso::before, .metodologia-titular,
-.metodologia-importante-titular, .footer-apartado-titular {
+.footer-apartado-titular {
   grid-column: 1;
   margin: 0;
   font-family: var(--font-serif);
@@ -1990,15 +1989,11 @@ html.js #seo-prerender {
   text-transform: none;
   color: var(--text);
 }
-/* El número de cada paso lo pone la lista (es un <ol>), no un <span> más. */
-.metodologia-pasos { counter-reset: paso; }
-.metodologia-paso { counter-increment: paso; }
-.metodologia-paso::before { content: counter(paso, decimal-leading-zero); color: var(--text-muted); }
 /* Los títulos, grandes: salen del margen izquierdo e invaden la columna del
    texto, que empieza debajo. Dos tamaños: el de la página y el de cada
    apartado. */
 .about-pregunta,
-.about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular {
+.about-seccion-titular, .metodologia-titular, .footer-apartado-titular {
   grid-column: 1 / -1;
   max-width: none;
   font-family: var(--font-serif);
@@ -2007,7 +2002,7 @@ html.js #seo-prerender {
   color: var(--text);
 }
 .about-pregunta { font-size: clamp(1.7rem, 3.2dvw, 2.8rem); line-height: 1.15; margin: 0 0 1.6rem; }
-.about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular {
+.about-seccion-titular, .metodologia-titular, .footer-apartado-titular {
   font-size: clamp(1.2rem, 1.9dvw, 1.7rem); line-height: 1.25; margin-bottom: 0.7rem;
 }
 .footer-seccion + .footer-seccion { margin-top: 5rem; }
@@ -2020,11 +2015,54 @@ html.js #seo-prerender {
 .metodologia-content .metodologia-titular { margin-bottom: 0.7rem; }
 .about-enlaces, .about-contacto { margin-top: 2.4rem; }
 /* Cada apartado se separa del anterior solo con aire, sin línea (manu, 21 nov 2026). */
-.about-seccion, .about-seccion:first-child, .metodologia-paso, .metodologia-importante, .footer-apartado-titular {
+.about-seccion, .about-seccion:first-child, .metodologia-paso, .footer-apartado-titular {
   padding-top: 1.1rem;
   margin-top: 2.6rem;
 }
 .about-pregunta + .metodologia-pasos > .metodologia-paso:first-child, .about-pregunta + .footer-seccion > .footer-apartado:first-child > .footer-apartado-titular { margin-top: 0; }
+/* Metodología es una línea del tiempo (manu, 8 dic 2026): a la izquierda
+   cuándo pasa, en medio el signo del momento (○ reunión, € pago, ◆ entrega,
+   · plazo) y a la derecha qué pasa. El signo es el ::before y la raya que baja
+   hasta el momento siguiente, el ::after: los dos son celdas de la rejilla,
+   así se colocan solos a cualquier tamaño de letra. */
+.metodologia-resumen { color: var(--text-muted); margin-bottom: 3rem !important; }
+.metodologia-pasos > .metodologia-paso {
+  grid-template-columns: 9em 1.6em minmax(0, var(--columna));
+  column-gap: 0.7em;
+  align-items: baseline;
+  margin-top: 0;
+  padding: 0 0 2.6rem;
+}
+.metodologia-pasos > .metodologia-paso > * { grid-column: 3; }
+.metodologia-paso::before { content: "·"; grid-column: 2; grid-row: 1; text-align: center; font-size: inherit; color: var(--text); }
+.metodologia-paso.paso-reunion::before { content: "○"; }
+.metodologia-paso.paso-pago::before { content: "€"; }
+.metodologia-paso.paso-entrega::before { content: "◆"; }
+.metodologia-paso[data-marca]::before { content: attr(data-marca); }   /* con emoji, el punto es el emoji */
+/* la raya: desde debajo del titular hasta casi el signo siguiente (las 20
+   filas de más no existen: miden cero y solo sirven para llegar al final) */
+.metodologia-paso::after {
+  content: ""; grid-column: 2; grid-row: 2 / span 20; align-self: stretch; justify-self: center;
+  margin: 0.3rem 0 -2.2rem; border-left: 1px solid var(--text-muted); opacity: 0.45;
+}
+/* :last-of-type y no :last-child: el modo html cuelga su etiqueta detrás del último <li> */
+.metodologia-paso:last-of-type { padding-bottom: 0; }
+.metodologia-paso:last-of-type::after { display: none; }
+.metodologia-pasos > .metodologia-paso > .paso-cuando { grid-column: 1; grid-row: 1 / span 2; text-align: right; color: var(--text-muted); font-family: var(--font-serif); }
+.metodologia-pasos > .metodologia-paso > .metodologia-titular { grid-row: 1; margin-bottom: 0; }
+.paso-bajada { font-family: var(--font-serif); color: var(--text-muted); margin: 0.15rem 0 0.7rem; }
+.paso-cuando + p { margin-top: 0.7rem; }   /* un momento sin bajada: el aire lo pone el primer párrafo */
+.paso-pago .paso-bajada { font-style: italic; color: var(--text); }
+.metodologia-pasos + .metodologia-enlace { margin-top: 3rem; justify-self: start; }
+/* En teléfono no cabe la columna de las fechas: el cuándo sube encima del titular. */
+@media (max-width: 768px) {
+  .metodologia-pasos > .metodologia-paso { grid-template-columns: 1.4em minmax(0, 1fr); column-gap: 0.5em; }
+  .metodologia-pasos > .metodologia-paso > * { grid-column: 2; }
+  .metodologia-paso::before { grid-column: 1; }
+  .metodologia-paso::after { grid-column: 1; }
+  .metodologia-pasos > .metodologia-paso > .paso-cuando { grid-column: 2; grid-row: 1; text-align: left; }
+  .metodologia-pasos > .metodologia-paso > .metodologia-titular { grid-row: 2; }
+}
 /* La lista va de arriba abajo y se funde justo en el borde (manu, 21 nov
    2026): el degradado empieza en el mismo borde y acaba pasados los menús, así
    lo que pasa por debajo de ellos se ve medio transparente y el menú se lee. */
@@ -2066,7 +2104,7 @@ html.js #seo-prerender {
 .about-contacto .contacto-email { white-space: nowrap; font-size: min(clamp(1.2rem, 2dvw, 1.6rem), 5.6dvw); }   /* desde 1.2rem: en móvil sigue siendo lo más grande del pie de una ficha */
 .about-contacto .contacto-row { justify-content: flex-start; }
 @media (max-width: 768px) {
-  .about-pregunta, .about-seccion-titular, .metodologia-titular, .metodologia-importante-titular, .footer-apartado-titular { margin-bottom: 0.6rem; }
+  .about-pregunta, .about-seccion-titular, .metodologia-titular, .footer-apartado-titular { margin-bottom: 0.6rem; }
 }
 .proy-texto { font-family: var(--font-text); }
 

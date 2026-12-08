@@ -495,45 +495,95 @@
   },
   "metodologia": {
     "es": {
+      "resumen": "un mes · 3 entregas · 1 ronda de cambios por entrega · 2 pagos",
       "pasos": [
         {
+          "cuando": "día 1",
+          "tipo": "reunion",
           "titular": "hablamos",
+          "bajada": "primera reunión · gratis",
           "parrafos": [
-            "la primera reunión es gratis y no compromete a nada. empezamos por entender qué haces, qué necesitas y qué te gustaría que fuese tu web.",
-            "trae 3–5 referentes de cosas que te gusten o que no: webs, carteles, videojuegos, interfaces que hayas visto por ahí. los miramos contigo y hablamos de estructura, estética y dinero.",
-            "no tenemos tarifa fija: el presupuesto lo cerramos contigo en esa reunión, según lo que necesita el proyecto.",
-            "salimos con un primer boceto de lo que podría ser, una lista de lo que necesitamos de ti —textos, imágenes y tu identidad visual si la tienes— y una fecha para pasárnoslo."
+            "no compromete a nada. empezamos por entender qué haces, qué necesitas y qué te gustaría que fuese tu web.",
+            "trae 3–5 referentes de cosas que te gusten o que no: webs, carteles, videojuegos, interfaces que hayas visto por ahí.",
+            "no tenemos tarifa fija: el presupuesto lo cerramos contigo ahí, según lo que necesita el proyecto. sales con un primer boceto, la lista de lo que necesitamos de ti y una fecha para traerlo."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
-          "titular": "diseñamos",
+          "cuando": "si te cuadra",
+          "tipo": "pago",
+          "titular": "confirmas",
+          "bajada": "primer pago · entre el 40 y el 60 %",
           "parrafos": [
-            "el mes empieza el día que llega tu material. con tus textos y tus imágenes de verdad delante, el boceto se convierte en un diseño: estructura, contenidos, estética y funcionamiento. diseñamos contigo, no para ti.",
-            "en una o dos semanas tienes la primera entrega. la comentamos juntos y recoges todos tus cambios en una ronda: varios a la vez, sin problema, pero de una vez.",
+            "el reparto entre los dos pagos lo eliges tú, como te vaya mejor. con este te guardamos un mes de agenda."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🤝"]
+        },
+        {
+          "cuando": "el día que fijamos",
+          "tipo": "reunion",
+          "titular": "traes tu material",
+          "bajada": "segunda reunión · gratis también",
+          "parrafos": [
+            "textos, imágenes y tu identidad visual si la tienes. el mes empieza ese día: el diseño se hace con tu material de verdad, no con rellenos.",
+            "si pasan más de dos semanas de la fecha y el material no ha llegado, tu hueco en la agenda se pierde y hay que buscar otro: retomarlo cuesta un 10 % más."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "📦"]
+        },
+        {
+          "cuando": "semanas 1–2",
+          "tipo": "entrega",
+          "titular": "diseñamos",
+          "bajada": "entrega 1 · con su ronda de cambios",
+          "parrafos": [
+            "el boceto se convierte en un diseño: estructura, contenidos, estética y funcionamiento. diseñamos contigo, no para ti.",
+            "la comentamos juntos y recoges todos tus cambios en una ronda: varios a la vez, sin problema, pero de una vez.",
             "tómate el tiempo que necesites para decidirte. es mucho más fácil cambiar de dirección aquí que cuando ya estamos programando."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
+          "cuando": "semanas 3–4",
+          "tipo": "entrega",
           "titular": "construimos",
+          "bajada": "entregas 2 y 3 · cada una con su ronda",
           "parrafos": [
-            "con el diseño aprobado empezamos a escribir código y la web empieza a existir de verdad.",
-            "el diseño evolucionará al adaptarlo a móvil y a otras resoluciones posibles: hay que hacerlo funcionar y resolver lo que aparece al construirlo. eso es parte del trabajo, no una ronda de cambios.",
-            "aquí van la segunda y la tercera entrega —la web a medias y la web acabada—, cada una con su ronda. solemos tardar otras una o dos semanas: con el diseño y la programación seguidos, sale el mes."
+            "empezamos a escribir código y la web empieza a existir de verdad. primero la web a medias, luego la web acabada.",
+            "el diseño evolucionará al adaptarlo a móvil y a otras pantallas: eso es parte del trabajo, no una ronda de cambios."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
+          "cuando": "con la web acabada",
+          "tipo": "pago",
+          "titular": "segundo pago",
+          "bajada": "el resto · antes de publicarla",
+          "emoji": ["🐈‍⬛", "🦏", "💸"]
+        },
+        {
+          "cuando": "el último día",
+          "tipo": "reunion",
           "titular": "te la entregamos",
+          "bajada": "reunión final · delante de tu ordenador",
           "parrafos": [
-            "nos vemos una última vez delante de tu ordenador. sales de esa reunión sabiendo actualizar tu web por tu cuenta: ese es el objetivo, no un extra.",
-            "la web se queda en tu cuenta de github, a tu nombre, con una copia entera del proyecto. y configuramos el dominio: lo mejor es que esperes a comprarlo en esa reunión —recomendamos cloudflare— y queda siempre a tu nombre."
+            "sales sabiendo actualizar tu web por tu cuenta: ese es el objetivo, no un extra.",
+            "la web se queda en tu cuenta de github, a tu nombre. y configuramos el dominio: lo mejor es que esperes a comprarlo ese día —recomendamos cloudflare— y queda siempre a tu nombre."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
-          "titular": "y después",
+          "cuando": "2 semanas más",
+          "tipo": "plazo",
+          "titular": "la revisas con calma",
+          "parrafos": [
+            "si falla algo de lo que hemos entregado, lo arreglamos."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🔍"]
+        },
+        {
+          "cuando": "y después",
+          "tipo": "plazo",
+          "titular": "es tuya",
           "parrafos": [
             "el código es tuyo. puedes seguir por tu cuenta o pedirnos ayuda cuando la necesites.",
             "no necesitas pagarnos una cuota mensual para tener una web funcionando."
@@ -541,59 +591,98 @@
           "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
-      "importante": {
-        "titular": "algunas cosas importantes",
-        "parrafos": [
-          "el proyecto dura aproximadamente un mes desde que recibimos todo el material. el diseño final se hace con tus textos y tus imágenes, no con rellenos.",
-          "3 entregas · 1 ronda de cambios por entrega. en cada ronda puedes pedir varios cambios a la vez. los que lleguen después van a la ronda siguiente.",
-          "el pago va en dos partes: una al confirmar el proyecto y otra antes de la entrega final. entre el 40 y el 60% en cada una, como te vaya mejor. la primera reserva tu mes en la agenda; la segunda se hace con la web terminada, antes de publicarla.",
-          "cuando confirmas, te guardamos un mes de agenda. si el proyecto se queda parado más de dos semanas esperando material, ese hueco se pierde y hay que buscar otro: retomarlo cuesta un 10% más.",
-          "2 semanas después de la entrega para revisar la web con calma: si falla algo de lo que hemos entregado, lo arreglamos."
-        ],
-        "enlace": "todo esto, con más detalle, en condiciones",
-        "emoji": ["🐈‍⬛", "🦏", "‼️"]
-      }
+      "enlace": "todo esto, con más detalle, en condiciones"
     },
     "en": {
+      "resumen": "one month · 3 deliveries · 1 round of changes per delivery · 2 payments",
       "pasos": [
         {
+          "cuando": "day 1",
+          "tipo": "reunion",
           "titular": "we talk",
+          "bajada": "first meeting · free",
           "parrafos": [
-            "the first meeting is free and commits you to nothing. we start by understanding what you do, what you need and what you would like your website to be.",
-            "bring 3–5 references of things you like or don't: websites, posters, video games, interfaces you've come across anywhere. we go through them together and talk about structure, look and money.",
-            "we have no fixed rate: we settle the budget with you in that meeting, according to what the project needs.",
-            "we leave with a first sketch of what it could be, a list of what we need from you —texts, images and your visual identity if you have one— and a date to send it over."
+            "it commits you to nothing. we start by understanding what you do, what you need and what you would like your website to be.",
+            "bring 3–5 references of things you like or don't: websites, posters, video games, interfaces you've come across anywhere.",
+            "we have no fixed rate: we settle the budget with you there, according to what the project needs. you leave with a first sketch, the list of what we need from you and a date to bring it."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
-          "titular": "we design",
+          "cuando": "if it suits you",
+          "tipo": "pago",
+          "titular": "you confirm",
+          "bajada": "first payment · between 40 and 60%",
           "parrafos": [
-            "the month starts the day your material arrives. with your real texts and images in front of us, the sketch becomes a design: structure, contents, look and behaviour. we design with you, not for you.",
-            "in a week or two you have the first delivery. we go through it together and you gather all your changes in one round: several at once is fine, but in one go.",
+            "how the two payments are split is up to you, whichever suits you. with this one we set aside a month of our calendar for you."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🤝"]
+        },
+        {
+          "cuando": "the day we agreed",
+          "tipo": "reunion",
+          "titular": "you bring your material",
+          "bajada": "second meeting · free too",
+          "parrafos": [
+            "texts, images and your visual identity if you have one. the month starts that day: the design is made with your real material, not with placeholders.",
+            "if more than two weeks go by after that date and the material hasn't arrived, your slot in our calendar is lost and we have to find another: picking it up again costs 10% more."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "📦"]
+        },
+        {
+          "cuando": "weeks 1–2",
+          "tipo": "entrega",
+          "titular": "we design",
+          "bajada": "delivery 1 · with its round of changes",
+          "parrafos": [
+            "the sketch becomes a design: structure, contents, look and behaviour. we design with you, not for you.",
+            "we go through it together and you gather all your changes in one round: several at once is fine, but in one go.",
             "take as long as you need to decide. it is much easier to change direction here than once we are already coding."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
+          "cuando": "weeks 3–4",
+          "tipo": "entrega",
           "titular": "we build",
+          "bajada": "deliveries 2 and 3 · each with its round",
           "parrafos": [
-            "with the design approved we start writing code and the website begins to exist for real.",
-            "the design will evolve as we adapt it to phones and other possible screens: it has to work, and whatever comes up while building it has to be solved. that is part of the job, not a round of changes.",
-            "this is where the second and third deliveries happen —the half-built website and the finished one—, each with its round. it usually takes another week or two: design and code back to back, and there is your month."
+            "we start writing code and the website begins to exist for real. first the half-built website, then the finished one.",
+            "the design will evolve as we adapt it to phones and other screens: that is part of the job, not a round of changes."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
+          "cuando": "with the website finished",
+          "tipo": "pago",
+          "titular": "second payment",
+          "bajada": "the rest · before it goes live",
+          "emoji": ["🐈‍⬛", "🦏", "💸"]
+        },
+        {
+          "cuando": "the last day",
+          "tipo": "reunion",
           "titular": "we hand it over",
+          "bajada": "final meeting · in front of your computer",
           "parrafos": [
-            "we meet one last time, in front of your computer. you leave that meeting knowing how to update your website without us: that is the point, not an extra.",
-            "the website stays in your github account, in your name, with a full copy of the project. and we set up the domain: it is best if you wait and buy it in that meeting —we recommend cloudflare— and it always stays in your name."
+            "you leave knowing how to update your website without us: that is the point, not an extra.",
+            "the website stays in your github account, in your name. and we set up the domain: it is best if you wait and buy it that day —we recommend cloudflare— and it always stays in your name."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
-          "titular": "and after that",
+          "cuando": "2 more weeks",
+          "tipo": "plazo",
+          "titular": "you check it in your own time",
+          "parrafos": [
+            "if anything we delivered breaks, we fix it."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🔍"]
+        },
+        {
+          "cuando": "and after that",
+          "tipo": "plazo",
+          "titular": "it's yours",
           "parrafos": [
             "the code is yours. you can carry on by yourself or ask us for help whenever you need it.",
             "you don't need to pay us a monthly fee to keep a website running."
@@ -601,59 +690,98 @@
           "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
-      "importante": {
-        "titular": "a few things worth knowing",
-        "parrafos": [
-          "the project takes roughly a month from the day we receive all the material. the final design is made with your texts and your images, not with placeholders.",
-          "3 deliveries · 1 round of changes per delivery. in each round you can ask for several changes at once. any that arrive later go into the next round.",
-          "payment comes in two parts: one when the project is confirmed and one before the final delivery. between 40 and 60% each, whichever suits you. the first reserves your month in our calendar; the second happens once the website is finished, before it goes live.",
-          "when you confirm, we set aside a month of our calendar for you. if the project sits still for more than two weeks waiting for material, that slot is lost and we have to find another: picking it up again costs 10% more.",
-          "2 weeks after delivery to check the website in your own time: if anything we delivered breaks, we fix it."
-        ],
-        "enlace": "all of this, in more detail, in terms",
-        "emoji": ["🐈‍⬛", "🦏", "‼️"]
-      }
+      "enlace": "all of this, in more detail, in terms"
     },
     "cat": {
+      "resumen": "un mes · 3 lliuraments · 1 ronda de canvis per lliurament · 2 pagaments",
       "pasos": [
         {
+          "cuando": "dia 1",
+          "tipo": "reunion",
           "titular": "parlem",
+          "bajada": "primera reunió · gratis",
           "parrafos": [
-            "la primera reunió és gratis i no compromet a res. comencem per entendre què fas, què necessites i què t'agradaria que fos la teva web.",
-            "porta 3–5 referents de coses que t'agradin o que no: webs, cartells, videojocs, interfícies que hagis vist per aquí i per allà. els mirem amb tu i parlem d'estructura, estètica i diners.",
-            "no tenim tarifa fixa: el pressupost el tanquem amb tu en aquella reunió, segons el que necessita el projecte.",
-            "en sortim amb un primer esbós del que podria ser, una llista del que necessitem de tu —textos, imatges i la teva identitat visual si en tens— i una data per passar-nos-ho."
+            "no compromet a res. comencem per entendre què fas, què necessites i què t'agradaria que fos la teva web.",
+            "porta 3–5 referents de coses que t'agradin o que no: webs, cartells, videojocs, interfícies que hagis vist per aquí i per allà.",
+            "no tenim tarifa fixa: el pressupost el tanquem amb tu allà mateix, segons el que necessita el projecte. en surts amb un primer esbós, la llista del que necessitem de tu i una data per portar-ho."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💬"]
         },
         {
-          "titular": "dissenyem",
+          "cuando": "si et quadra",
+          "tipo": "pago",
+          "titular": "confirmes",
+          "bajada": "primer pagament · entre el 40 i el 60 %",
           "parrafos": [
-            "el mes comença el dia que arriba el teu material. amb els teus textos i les teves imatges de veritat al davant, l'esbós es converteix en un disseny: estructura, continguts, estètica i funcionament. dissenyem amb tu, no per a tu.",
-            "en una o dues setmanes tens el primer lliurament. el comentem junts i reculls tots els teus canvis en una ronda: diversos alhora, cap problema, però d'una vegada.",
+            "el repartiment entre els dos pagaments el tries tu, com et vagi millor. amb aquest et guardem un mes d'agenda."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🤝"]
+        },
+        {
+          "cuando": "el dia que fixem",
+          "tipo": "reunion",
+          "titular": "portes el teu material",
+          "bajada": "segona reunió · gratis també",
+          "parrafos": [
+            "textos, imatges i la teva identitat visual si en tens. el mes comença aquell dia: el disseny es fa amb el teu material de veritat, no amb farciments.",
+            "si passen més de dues setmanes de la data i el material no ha arribat, el teu forat a l'agenda es perd i cal buscar-ne un altre: reprendre'l costa un 10 % més."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "📦"]
+        },
+        {
+          "cuando": "setmanes 1–2",
+          "tipo": "entrega",
+          "titular": "dissenyem",
+          "bajada": "lliurament 1 · amb la seva ronda de canvis",
+          "parrafos": [
+            "l'esbós es converteix en un disseny: estructura, continguts, estètica i funcionament. dissenyem amb tu, no per a tu.",
+            "el comentem junts i reculls tots els teus canvis en una ronda: diversos alhora, cap problema, però d'una vegada.",
             "pren-te el temps que necessitis per decidir-te. és molt més fàcil canviar de direcció aquí que quan ja estem programant."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🖌️"]
         },
         {
+          "cuando": "setmanes 3–4",
+          "tipo": "entrega",
           "titular": "construïm",
+          "bajada": "lliuraments 2 i 3 · cadascun amb la seva ronda",
           "parrafos": [
-            "amb el disseny aprovat comencem a escriure codi i la web comença a existir de veritat.",
-            "el disseny evolucionarà en adaptar-lo al mòbil i a altres resolucions possibles: cal fer-lo funcionar i resoldre el que apareix en construir-lo. això forma part de la feina, no és una ronda de canvis.",
-            "aquí van el segon i el tercer lliurament —la web a mitges i la web acabada—, cadascun amb la seva ronda. solem trigar una o dues setmanes més: amb el disseny i la programació seguits, surt el mes."
+            "comencem a escriure codi i la web comença a existir de veritat. primer la web a mitges, després la web acabada.",
+            "el disseny evolucionarà en adaptar-lo al mòbil i a altres pantalles: això forma part de la feina, no és una ronda de canvis."
           ],
           "emoji": ["🐈‍⬛", "🦏", "💻"]
         },
         {
+          "cuando": "amb la web acabada",
+          "tipo": "pago",
+          "titular": "segon pagament",
+          "bajada": "la resta · abans de publicar-la",
+          "emoji": ["🐈‍⬛", "🦏", "💸"]
+        },
+        {
+          "cuando": "l'últim dia",
+          "tipo": "reunion",
           "titular": "te l'entreguem",
+          "bajada": "reunió final · davant del teu ordinador",
           "parrafos": [
-            "ens veiem una última vegada davant del teu ordinador. surts d'aquesta reunió sabent actualitzar la teva web pel teu compte: aquest és l'objectiu, no un extra.",
-            "la web es queda al teu compte de github, al teu nom, amb una còpia sencera del projecte. i configurem el domini: el millor és que esperis a comprar-lo en aquella reunió —recomanem cloudflare— i queda sempre al teu nom."
+            "en surts sabent actualitzar la teva web pel teu compte: aquest és l'objectiu, no un extra.",
+            "la web es queda al teu compte de github, al teu nom. i configurem el domini: el millor és que esperis a comprar-lo aquell dia —recomanem cloudflare— i queda sempre al teu nom."
           ],
           "emoji": ["🐈‍⬛", "🦏", "🫰"]
         },
         {
-          "titular": "i després",
+          "cuando": "2 setmanes més",
+          "tipo": "plazo",
+          "titular": "la revises amb calma",
+          "parrafos": [
+            "si falla alguna cosa del que hem entregat, ho arreglem."
+          ],
+          "emoji": ["🐈‍⬛", "🦏", "🔍"]
+        },
+        {
+          "cuando": "i després",
+          "tipo": "plazo",
+          "titular": "és teva",
           "parrafos": [
             "el codi és teu. pots seguir pel teu compte o demanar-nos ajuda quan la necessitis.",
             "no necessites pagar-nos una quota mensual per tenir una web funcionant."
@@ -661,18 +789,7 @@
           "emoji": ["🐈‍⬛", "🦏", "🐣"]
         }
       ],
-      "importante": {
-        "titular": "algunes coses importants",
-        "parrafos": [
-          "el projecte dura aproximadament un mes des que rebem tot el material. el disseny final es fa amb els teus textos i les teves imatges, no amb farciments.",
-          "3 lliuraments · 1 ronda de canvis per lliurament. a cada ronda pots demanar diversos canvis alhora. els que arribin després van a la ronda següent.",
-          "el pagament va en dues parts: una en confirmar el projecte i una altra abans del lliurament final. entre el 40 i el 60% a cadascuna, com et vagi millor. la primera reserva el teu mes a l'agenda; la segona es fa amb la web acabada, abans de publicar-la.",
-          "quan confirmes, et guardem un mes d'agenda. si el projecte es queda aturat més de dues setmanes esperant material, aquest forat es perd i cal buscar-ne un altre: reprendre'l costa un 10% més.",
-          "2 setmanes després del lliurament per revisar la web amb calma: si falla alguna cosa del que hem entregat, ho arreglem."
-        ],
-        "enlace": "tot això, amb més detall, a condicions",
-        "emoji": ["🐈‍⬛", "🦏", "‼️"]
-      }
+      "enlace": "tot això, amb més detall, a condicions"
     }
   },
   "about": {

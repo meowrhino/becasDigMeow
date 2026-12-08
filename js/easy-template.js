@@ -217,34 +217,26 @@ export function portfolioHTML(data, lang) {
 }
 
 export function metodologiaHTML(data, lang) {
-  const pasos = (data.metodologia?.[lang] || data.metodologia?.es || {}).pasos || [];
-  const items = pasos.map((paso, i) => `
+  const d = data.metodologia?.[lang] || data.metodologia?.es || {};
+  const items = (d.pasos || []).map((paso, i) => `
     <li class="easy-step">
       <span class="easy-step-num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
       <div class="easy-step-text">
         <h2 class="easy-step-titular">${esc(paso.titular)}</h2>
+        <p class="easy-step-cuando">${esc([paso.cuando, paso.bajada].filter(Boolean).join(" · "))}</p>
         ${(paso.parrafos || []).map(t => `<p>${esc(t)}</p>`).join("")}
       </div>
     </li>`).join("");
 
-  const imp = (data.metodologia?.[lang] || data.metodologia?.es || {}).importante;
-  const importante = imp ? `
-      <section class="easy-importante">
-        <h2 class="easy-h3">${esc(imp.titular)}</h2>
-        ${(imp.parrafos || []).map(t => `<p>${esc(t)}</p>`).join("")}
-        ${imp.enlace ? `<p><a href="${esc(rutaCelda("condiciones", lang))}">${esc(imp.enlace)}</a></p>` : ""}
-      </section>` : "";
-
   return `
     <section class="easy-section" id="metodologia">
       <h1 class="easy-h">${esc(titularCelda("metodología", lang))}</h1>
+      ${d.resumen ? `<p class="easy-step-cuando">${esc(d.resumen)}</p>` : ""}
       <ol class="easy-steps">${items}</ol>
-      ${importante}
+      ${d.enlace ? `<p><a href="${esc(rutaCelda("condiciones", lang))}">${esc(d.enlace)}</a></p>` : ""}
       ${llamadaDe(data, lang)}
     </section>`;
 }
-
-
 
 /**
  * La llamada que cierra metodología y statement: la pregunta del about y el
