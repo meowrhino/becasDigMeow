@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>manu latour — cv</title>
+  <!-- El cv en A4. No se publica (build-seo.js solo copia los .pdf de la raíz):
+       se abre a mano, index.html?v=ca|es|en|3cat, y se imprime a PDF
+       (Cmd+P → Guardar como PDF, márgenes: ninguno, gráficos de fondo: sí)
+       o se sacan todos de golpe con `node cv/build-pdf.mjs`.
+       Los textos están en data.js. -->
+  <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+  <main class="page">
+    <aside class="side">
+      <header class="name">
+        <h1>manu<br>latour</h1>
+        <p class="role" id="role"></p>
+      </header>
+      <div id="side"></div>
+    </aside>
+    <section class="main" id="main"></section>
+  </main>
+  <script src="data.js"></script>
+  <script src="render.js"></script>
+</body>
+</html>
