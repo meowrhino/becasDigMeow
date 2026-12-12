@@ -36,11 +36,11 @@ perquè la clientela n'actualitzi el contingut sense tocar el disseny. Eines pr�
 per automatitzar peces gràfiques (imatges per a xarxes generades amb codi,
 compressió d'imatge i vídeo). Treball en català, castellà i anglès.
 
-**Disseny UX/UI i direcció creativa** — Grup MAYO — 2021–2023
+**Disseny UX/UI i direcció creativa** — Grup MAYO — setembre 2021–febrer 2024
 Maquetació de revistes i publicacions. Disseny de landings per a esdeveniments i
 cursos formatius. Redacció de brífings, butlletins i comunicació visual digital.
 
-**Comunicació gràfica** — Centre Cultural Can Felipa — 2022–2024
+**Comunicació gràfica** — Centre Cultural Can Felipa — novembre 2021–novembre 2024
 Disseny gràfic de 3 exposicions i de la publicació de tancament.
 
 **Disseny i comunicació** — Fundació Esplai — 2024–2025
