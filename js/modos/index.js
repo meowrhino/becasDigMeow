@@ -11,7 +11,9 @@
 //
 // Sin archivo: claro y oscuro (no llevan nada), contraste (lo suyo es que se
 // lee: todo por encima de 7:1) y calma (lo suyo es que todo va más tranquilo;
-// lo hacen style.css, js/pegatinas.js y js/huevos/ausencia.js).
+// lo hacen style.css, js/pegatinas.js y js/huevos/ausencia.js). rpgmaker.js
+// está en esta carpeta pero no aquí: no es un color, y lo llama quien pinta la
+// lista (js/barra.js y js/ficha.js) cuando se elige.
 
 import "./html.js";         // html: cada cosa en su caja, con sus etiquetas
 import "./cielo.js";        // cielo: la luz por donde está el sol y el día que pasa al elegirlo

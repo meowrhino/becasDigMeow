@@ -18,6 +18,10 @@
  * cambian. Cada tinte sirve para algo: calma (todo va más tranquilo), ebook (letra
  * legible y aire), contraste (contraste alto), html (la web sin estilo) y hora
  * (el cielo de la hora de quien mira). La clave es también el `data-tinte`.
+ * El último, rpgmaker, no es un color sino otra página (`abre`, su ruta): no
+ * pasa por ponerModo ni se recuerda; al elegirlo se pregunta y se abre en otra
+ * pestaña (js/modos/rpgmaker.js). Quien recorra los modos para ponerlos, que se
+ * salte los que tienen `abre`.
  */
 export const MODOS = {
   claro:   { base: "light" },
@@ -29,15 +33,16 @@ export const MODOS = {
   hora:    { base: "light", tinte: "hora" },   // de noche cuelga del oscuro: ver ponerModo
   // Secreto: no sale en la lista hasta que ganas al buscaminas (js/huevos/modo-secreto.js).
   noventa: { base: "light", tinte: "noventa", secreto: true },
+  rpgmaker: { abre: "/rpgmaker" },
 };
 
 // «hora» se llama cielo desde el 2 dic 2026 (manu); la clave sigue siendo hora para no perder lo guardado.
 // Y «1990», buscaminas (mismo día): se gana jugando al buscaminas y lleva sus colores; la clave sigue siendo noventa.
 // «html» salió como html(beta) del 2 al 4 dic 2026, mientras sus etiquetas (js/modos/html.js) estaban a prueba.
 export const NOMBRES_MODO = {
-  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html", hora: "cielo", noventa: "buscaminas" },
-  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html", hora: "sky", noventa: "minesweeper" },
-  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html", hora: "cel", noventa: "buscamines" },
+  es:  { claro: "claro", oscuro: "oscuro", calma: "calma", ebook: "ebook", contraste: "contraste", html: "html", hora: "cielo", noventa: "buscaminas", rpgmaker: "rpgmaker" },
+  en:  { claro: "light", oscuro: "dark",   calma: "calm",  ebook: "ebook", contraste: "contrast", html: "html", hora: "sky", noventa: "minesweeper", rpgmaker: "rpgmaker" },
+  cat: { claro: "clar",  oscuro: "fosc",   calma: "calma", ebook: "ebook", contraste: "contrast",  html: "html", hora: "cel", noventa: "buscamines", rpgmaker: "rpgmaker" },
 };
 
 /**

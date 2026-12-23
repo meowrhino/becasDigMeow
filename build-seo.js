@@ -630,7 +630,7 @@ function barraHTML(data, idioma) {
  * `zoom(…)` (en las que tienen texto que leer), `modo(…)` con todos los modos
  * e `idioma(…)` con las tres versiones de esta página. Mismos <details>,
  * mismas clases y mismas etiquetas (js/controles.js), así que se ven igual.
- * Les da vida js/ficha.js.
+ * Les da vida js/ficha.js (rpgmaker, que no es un color, también es un botón: pregunta antes de abrir).
  */
 function controlesHTML(idioma, idiomas, zoom = true) {
   const nombres = NOMBRES_MODO[idioma.code] || NOMBRES_MODO.es;

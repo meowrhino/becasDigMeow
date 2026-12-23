@@ -9,7 +9,8 @@
 
 import { montarFila } from "./fila.js";
 import { emojiAlCentro, enMovil } from "./pegatinas.js";
-import { pasoZoom, modoActual, ponerModo, fundirModo, modosVisibles, rotular, cerrarAlClicarFuera } from "./controles.js";
+import { MODOS, pasoZoom, modoActual, ponerModo, fundirModo, modosVisibles, rotular, cerrarAlClicarFuera } from "./controles.js";
+import { preguntarRpgmaker } from "./modos/rpgmaker.js";
 import "./modos/index.js";   // se arrancan solas: lo suyo de cada modo de color (html, cielo, ebook y buscaminas)
 import { ponerTitulo } from "./titulo-corto.js";
 
@@ -18,10 +19,12 @@ const h1 = document.querySelector("h1")?.textContent.replace(/\s+/g, " ").trim()
 if (h1) ponerTitulo(document.title, `${h1} · meowrhino`);
 
 // El modo secreto nace oculto en el HTML: sale si ya lo has desbloqueado.
+// rpgmaker no se pone: pregunta si abrir su página (js/modos/rpgmaker.js).
 const visibles = modosVisibles();
 document.querySelectorAll(".controles [data-modo]").forEach(boton => {
   boton.hidden = !visibles.includes(boton.dataset.modo);
-  boton.addEventListener("click", () => fundirModo(boton.dataset.modo, () => { ponerModo(boton.dataset.modo); marcarModo(); }));
+  boton.addEventListener("click", MODOS[boton.dataset.modo].abre ? preguntarRpgmaker
+    : () => fundirModo(boton.dataset.modo, () => { ponerModo(boton.dataset.modo); marcarModo(); }));
 });
 
 /** El modo activo, subrayado, y su nombre en `modo(…)`. */

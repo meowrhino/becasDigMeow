@@ -1722,6 +1722,82 @@ html.js #seo-prerender {
 [data-tinte="noventa"] .bm-casilla[data-n="5"] { color: #800000; }
 [data-tinte="noventa"] .bm-casilla[data-n="6"] { color: #008080; }
 
+/* rpgmaker: no es un color, es una pregunta (js/modos/rpgmaker.js). La ventana
+   de mensaje de RPG Maker MZ, dibujada aquí a mano: azul muy oscuro que se ve a
+   través, marco blanco de esquinas redondas con un filo oscuro por dentro y por
+   fuera, letra blanca con contorno. Sus colores son fijos: es la misma en todos
+   los modos. Las medidas de allí: 816 px de ancho, cuatro renglones, letra de 26
+   y renglón de 36. La letra es la redonda que tenga el sistema, sin cargar nada. */
+.mz {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem 0 max(1rem, env(safe-area-inset-bottom));
+  border: 0;
+  outline: none;
+  overflow: hidden;
+  background: none;
+  color: #fff;
+  font: 400 clamp(1.25rem, 0.95rem + 1.4vw, 1.625rem) / 1.385 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  font-size-adjust: none;   /* la de ebook la agrandaría */
+  text-shadow: 1px 1px 1px #000, -1px 1px 1px #000, 1px -1px 1px #000, -1px -1px 1px #000, 0 0 3px rgba(0, 0, 0, 0.8);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pinch-zoom;
+}
+.mz::backdrop { background: rgba(0, 0, 0, 0.55); }
+.mz-ventana {
+  border: 3px solid #fff;
+  border-radius: 10px;
+  background: linear-gradient(rgba(16, 24, 64, 0.85), rgba(0, 0, 16, 0.85)) padding-box;
+  box-shadow: 0 0 0 1px rgba(0, 0, 16, 0.7), inset 0 0 0 2px rgba(0, 0, 16, 0.75), inset 0 0 0 3px rgba(255, 255, 255, 0.18);
+  animation: mz-abrirse 0.15s linear both;   /* lo mismo que ABRIRSE, en el JS */
+}
+@keyframes mz-abrirse { from { transform: scaleY(0); } }
+.mz-mensaje { width: min(92vw, 816px); min-height: min(calc(4lh + 2.2rem), 45vh); padding: 1.1rem 1.4rem; }
+.mz-falta { visibility: hidden; }
+/* La de elegir, encima y pegada a la derecha del mensaje. */
+.mz-eleccion { align-self: flex-end; min-width: 7.5rem; margin-right: calc((100% - min(92vw, 816px)) / 2); padding: 0.7rem; }
+.mz-eleccion[hidden] { display: none; }
+.mz-opcion {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;   /* que quepa un dedo */
+  margin: 0;
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  isolation: isolate;   /* el cursor, detrás de la letra y delante del fondo */
+  text-align: left;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.mz-opcion:focus-visible { outline: none; }   /* el foco lo enseña el cursor, que va con él */
+/* El cursor: baja hasta casi un tercio y vuelve, en 40 fotogramas, como allí. */
+.mz-opcion.elegida::before {
+  content: "";
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 6px;
+  background: rgba(190, 215, 255, 0.28);
+  animation: mz-cursor 0.333s linear infinite alternate;
+}
+@keyframes mz-cursor { to { opacity: 0.375; } }
+
 /* ============================================
    LA V3 (desde el 19 nov 2026) — aire más sobrio.
    Todo pequeño y en su sitio: arriba la barra (páginas vecinas y «menú»),

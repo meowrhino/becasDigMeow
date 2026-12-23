@@ -7,7 +7,8 @@
 // build-seo.js escribe lo mismo en el HTML de las fichas (js/ficha.js).
 
 import { aplicarModo, nombreModo } from "./theme.js";
-import { ZOOMS, pasoZoom, modoActual, modosVisibles, fundirModo, etiquetaModo, etiquetaIdioma, textosZoom, rotular, cerrarAlClicarFuera } from "./controles.js";
+import { MODOS, ZOOMS, pasoZoom, modoActual, modosVisibles, fundirModo, etiquetaModo, etiquetaIdioma, textosZoom, rotular, cerrarAlClicarFuera } from "./controles.js";
+import { preguntarRpgmaker } from "./modos/rpgmaker.js";
 import { getNombrePagina, irACeldaLlamada, actualizarVista, nombreVisible, hrefDe } from "./navigation.js";
 import { mapaAbierto, textos, conectadas, abrirMinimapExpandido, cerrarMinimapExpandido } from "./mapa.js";
 
@@ -127,7 +128,8 @@ function desplegableZoom() {
 
 /**
  * modo(claro): claro, oscuro y los tintes (js/theme.js). En el mapa, solo
- * claro y oscuro, y de tercero el tinte que llevas, si llevas uno.
+ * claro y oscuro, y de tercero el tinte que llevas, si llevas uno. rpgmaker no
+ * se pone: pregunta si abrir su página (js/modos/rpgmaker.js).
  */
 function desplegableModo(abierto) {
   const modo = modoActual();
@@ -135,7 +137,7 @@ function desplegableModo(abierto) {
   desplegable(`${etiquetaModo(document.documentElement.lang)}(${nombreModo(modo)})`, modos.map(m => ({
     texto: nombreModo(m),
     activa: m === modo,
-    alPulsar: () => fundirModo(m, () => { aplicarModo(m); pintarVecinosHeader(); }),
+    alPulsar: MODOS[m].abre ? preguntarRpgmaker : () => fundirModo(m, () => { aplicarModo(m); pintarVecinosHeader(); }),
   })));
 }
 

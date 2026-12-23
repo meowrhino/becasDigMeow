@@ -47,8 +47,9 @@ import { vigilar } from "./vigilar.js";
 const raiz = document.documentElement;
 // Lo único que no se marca: lo que no se ve (el loader, el texto para los
 // buscadores, las otras páginas del lienzo, el mapa de «menú» cerrado, el
-// «saltar al contenido» sin foco) y las etiquetas mismas.
-const NO = ".cargador, #seo-prerender, .celda:not(.activa), .minimap-overlay:not(.visible), .skip-link:not(:focus), .etq";
+// «saltar al contenido» sin foco), la ventana de rpgmaker (es de otro juego:
+// js/modos/rpgmaker.js) y las etiquetas mismas.
+const NO = ".cargador, #seo-prerender, .celda:not(.activa), .minimap-overlay:not(.visible), .skip-link:not(:focus), .mz, .etq";
 // Las CAJAS: lo que contiene otras cosas y quiere decir algo. Un <div> o un
 // <span> que solo envuelven (maquetan) no dicen nada y no salen; con texto
 // suyo, sí, como cualquier otra cosa.

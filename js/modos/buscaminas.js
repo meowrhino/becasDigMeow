@@ -19,7 +19,7 @@ import { dentroDe } from "../utils.js";
 
 const raiz = document.documentElement;
 // Los titulares de los pasos de la metodología son <p>: van aparte (manu, 2 dic 2026: «en los títulos no está»).
-const SITIOS = "a, button:not(.bm-casilla), summary, h1, h2, h3, .about-pregunta, .metodologia-titular, body > .welcome-content .marquee-pista > span";
+const SITIOS = "a, button:not(.bm-casilla, .mz-opcion), summary, h1, h2, h3, .about-pregunta, .metodologia-titular, body > .welcome-content .marquee-pista > span";
 const MARQUEE = ".marquee-pista";
 const color = () => { const r = Math.random(); return r < 0.68 ? "#0000ff" : r < 0.94 ? "#008000" : "#ff0000"; };
 

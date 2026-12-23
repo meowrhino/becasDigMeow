@@ -7,7 +7,7 @@
 // (js/barra.js); en una ficha el golpe no cambia nada.
 
 import { alAusentarse } from "./ausencia.js";
-import { modoActual, modosVisibles } from "../controles.js";
+import { MODOS, modoActual, modosVisibles } from "../controles.js";
 import { dentroDe } from "../utils.js";
 
 let ausente = false;
@@ -34,7 +34,8 @@ document.addEventListener("huevo:golpe", ({ detail: g }) => {
   g.tocadas++;
   suyo ??= modoActual();
   fundir(FUNDIDO);
-  const modos = modosVisibles().filter(m => m !== "calma");   // a calma no se salta: ahí nadie embiste (rinoceronte.js) y la fiesta se acabaría
+  // A calma no se salta: ahí nadie embiste (rinoceronte.js) y la fiesta se acabaría. A rpgmaker tampoco: no es un color, abre otra página.
+  const modos = modosVisibles().filter(m => m !== "calma" && !MODOS[m].abre);
   poner(modos[(modos.indexOf(modoActual()) + 1) % modos.length]);
 });
 
