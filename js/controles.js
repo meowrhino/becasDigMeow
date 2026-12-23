@@ -33,7 +33,7 @@ export const MODOS = {
   hora:    { base: "light", tinte: "hora" },   // de noche cuelga del oscuro: ver ponerModo
   // Secreto: no sale en la lista hasta que ganas al buscaminas (js/huevos/modo-secreto.js).
   noventa: { base: "light", tinte: "noventa", secreto: true },
-  rpgmaker: { abre: "/rpgmaker" },
+  rpgmaker: { abre: "https://rpgmaker.meowrhino.studio" },   // el juego vive aparte (repo privado meowrhino-rpgmaker): /rpgmaker lleva ahí (_redirects)
 };
 
 // «hora» se llama cielo desde el 2 dic 2026 (manu); la clave sigue siendo hora para no perder lo guardado.

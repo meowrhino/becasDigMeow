@@ -36,3 +36,9 @@
 /en/portfolio/mokakopa-twins.html /en/portfolio/mokakopa 301
 /ca/portfolio/mokakopa-twins /ca/portfolio/mokakopa 301
 /ca/portfolio/mokakopa-twins.html /ca/portfolio/mokakopa 301
+
+# El modo rpgmaker (js/modos/rpgmaker.js) es un juego que vive en su propio
+# Worker (repo privado meowrhino-rpgmaker): /rpgmaker lleva ahí, por si alguien
+# escribe la ruta a mano. 302 y no 301, mientras sea una prueba.
+/rpgmaker https://rpgmaker.meowrhino.studio 302
+/rpgmaker/* https://rpgmaker.meowrhino.studio 302
